@@ -272,3 +272,75 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+/* "Local search? Check your Google Maps ranking" card in the results. */
+.fs-maps-suggest {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ebf1ff 0%, #f6f9ff 100%);
+  border: 1px solid rgba(4, 84, 255, 0.18);
+  text-decoration: none;
+  color: #000;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.fs-maps-suggest:hover {
+  border-color: rgba(4, 84, 255, 0.4);
+  box-shadow: 0 8px 22px rgba(4, 84, 255, 0.12);
+  transform: translateY(-1px);
+}
+.fs-maps-suggest-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0454ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(4, 84, 255, 0.15);
+}
+.fs-maps-suggest-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fs-maps-suggest-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  line-height: 1.3;
+}
+.fs-maps-suggest-why {
+  font-size: 13px;
+  color: #6d6d6d;
+  line-height: 1.45;
+}
+.fs-maps-suggest-btn {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #0454ff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Phones: icon + text on top, full-width button underneath. */
+@media (max-width: 640px) {
+  .fs-maps-suggest {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .fs-maps-suggest-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

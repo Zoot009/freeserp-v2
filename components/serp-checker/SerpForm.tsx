@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { BACKEND_URL, COLORS } from "@/components/site/constants";
 import { useAppUrl } from "@/lib/useAppUrl";
 import { POPULAR_LOCATIONS, ALL_LOCATIONS, flagFor, countryName } from "@/components/site/locations";
-import { LockIcon, GoogleLogo } from "@/components/site/icons";
+import { LockIcon, GoogleLogo, MapPinIcon } from "@/components/site/icons";
 import { pushDataLayer } from "@/lib/gtm";
 import { track } from "@/lib/analytics";
 import { trackLanding } from "@/components/landing/track";
 import { TrackKeyword } from "./TrackKeyword";
+import { isCity, localIntent } from "./localIntent";
 
 type Device = "desktop" | "mobile";
 
@@ -882,6 +883,8 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
           <StatTile label="Results scanned">{resultsScanned}</StatTile>
         </div>
 
+        <MapsSuggestion keyword={keyword} domain={domain} country={country} />
+
         {/* Top results */}
         <h3 style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: COLORS.black }}>
           Top {visible.length || FREE_RESULTS} results right now
@@ -1016,6 +1019,31 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
 }
 
 // ── Results-panel sub-parts ──────────────────────────────────────────────────
+
+/** For a local keyword ("dentist in Mumbai", "near me"), point at the Maps pack too. */
+function MapsSuggestion({ keyword, domain, country }: { keyword: string; domain: string; country: string }) {
+  const term = localIntent(keyword);
+  if (!term) return null;
+  const why = isCity(term)
+    ? `Searches in ${term.replace(/\b\w/g, (c) => c.toUpperCase())} show a Google Maps pack, often above these results. See where ${domain} ranks on the map.`
+    : `“${term}” searches show a Google Maps pack first. See where ${domain} ranks on the map.`;
+  return (
+    <a
+      href="/google-maps-rank-tracker"
+      className="fs-maps-suggest"
+      onClick={() => track("serp_maps_suggestion_click", { keyword, country, term })}
+    >
+      <span className="fs-maps-suggest-icon">
+        <MapPinIcon size={20} />
+      </span>
+      <span className="fs-maps-suggest-text">
+        <span className="fs-maps-suggest-title">Local search? Check your Google Maps ranking</span>
+        <span className="fs-maps-suggest-why">{why}</span>
+      </span>
+      <span className="fs-maps-suggest-btn">Check Maps ranking &rarr;</span>
+    </a>
+  );
+}
 
 function StatTile({ label, children }: { label: string; children: React.ReactNode }) {
   return (
