@@ -72,11 +72,12 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: content.meta.title,
   description: content.meta.description,
-  // Paid-traffic destination, kept out of the index on purpose — it restates
-  // the /serp-checker page, and letting Google choose between them is how a
-  // site ends up ranking its ad copy instead of its content. Google Ads does
-  // not need the page indexed.
-  robots: { index: false, follow: false },
+  // Paid-traffic destination that restates /serp-checker, so it names that page
+  // as canonical: Google shows /serp-checker and credits it with this page's
+  // links, rather than choosing between them and ranking the ad copy. No
+  // noindex alongside: noindex plus a canonical to another page is a conflicting
+  // signal, and Google can carry the noindex over to /serp-checker itself.
+  alternates: { canonical: "/serp-checker" },
 };
 
 const WRAP = "mx-auto w-full max-w-[1120px] px-5 sm:px-8";

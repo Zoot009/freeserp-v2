@@ -94,7 +94,9 @@ export const metadata: Metadata = {
   title: "SEO Audit Tools for UK Websites — FreeSERP",
   description:
     "Audit your whole website, run any page through 63 checks, analyse competitors, map internal links and track rankings — multiple SEO tools on one credit balance. Start free with Google rank tracking, no credit card.",
-  alternates: { canonical: "/audit-suite/uk" },
+  // Country copy of /audit-suite: that page is canonical. Both stay noindex
+  // (below), so no noindex can be carried over to anything indexed.
+  alternates: { canonical: "/audit-suite" },
   openGraph: {
     title: "Your SEO Co-Pilot for Every Search Move",
     description:

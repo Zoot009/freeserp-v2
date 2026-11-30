@@ -30,7 +30,9 @@ export async function generateMetadata({
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    robots: { index: false, follow: false },
+    // The /en, /es, /fr, /nl ad landers restate /serp-checker: canonical to it
+    // (see free-serp-checker/US/page.tsx for why there is no noindex with it).
+    alternates: { canonical: "/serp-checker" },
   };
 }
 
