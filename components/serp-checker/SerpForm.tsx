@@ -8,6 +8,7 @@ import { LockIcon, GoogleLogo } from "@/components/site/icons";
 import { pushDataLayer } from "@/lib/gtm";
 import { track } from "@/lib/analytics";
 import { trackLanding } from "@/components/landing/track";
+import { TrackKeyword } from "./TrackKeyword";
 
 type Device = "desktop" | "mobile";
 
@@ -860,6 +861,8 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
         <p style={{ margin: "0 0 14px", fontSize: 13, color: COLORS.subtle }}>
           {countryName(country)} · {device === "mobile" ? "Mobile" : "Desktop"} · scanned {timeAgo(checkedAt)}
         </p>
+
+        <TrackKeyword domain={domain} keyword={keyword} country={country} device={device} />
 
         {/* Stat tiles */}
         <div

@@ -39,11 +39,26 @@ function cookieDomain(): string | null {
  * gets the full preview, they just land on a normal empty dashboard afterwards.
  */
 export function savePendingDomain(domain: string): void {
+  writeCookie(PENDING_DOMAIN_COOKIE, domain)
+}
+
+/**
+ * The keyword checked alongside that domain ("Track this keyword free"), so the
+ * first project starts tracking it. The app reads it with readPendingKeyword
+ * (freeserp-frontend-v2 lib/pendingDomain.ts) and validates every field.
+ */
+export const PENDING_KEYWORD_COOKIE = "fs_pending_keyword"
+
+export function savePendingKeyword(p: { keyword: string; location: string; device: "desktop" | "mobile" }): void {
+  writeCookie(PENDING_KEYWORD_COOKIE, JSON.stringify(p))
+}
+
+function writeCookie(name: string, value: string): void {
   if (typeof document === "undefined") return
   try {
     const scope = cookieDomain()
     const parts = [
-      `${PENDING_DOMAIN_COOKIE}=${encodeURIComponent(domain)}`,
+      `${name}=${encodeURIComponent(value)}`,
       "path=/",
       `max-age=${MAX_AGE_SECONDS}`,
       // Lax, not Strict: the visitor reaches the app via a top-level link from
