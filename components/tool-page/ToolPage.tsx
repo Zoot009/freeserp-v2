@@ -48,9 +48,31 @@ export function ToolPage({ slug }: { slug: ToolSlug }) {
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
+  // These tools come with any paid plan (the free plan is Google rank tracking
+  // only), so the offer is the cheapest plan that unlocks them: Lite, $12 a
+  // year. No aggregateRating: there are no real ratings to cite, and invented
+  // ones break Google's structured-data rules.
+  const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: `FreeSERP ${p.metaTitle.split(/ — | \| /)[0]}`,
+    description: p.metaDescription,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    url: `https://freeserp.com${p.path}`,
+    offers: {
+      "@type": "Offer",
+      price: "12",
+      priceCurrency: "USD",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: "12", priceCurrency: "USD", unitCode: "ANN" },
+      description: `Included in every paid plan, from Lite at $12 a year. Cost: ${p.cost}.`,
+    },
+    featureList: p.points,
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Nav />
 
