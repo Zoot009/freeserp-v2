@@ -70,7 +70,8 @@ export const LITE_PLAN = { slug: "lite-annual", label: "Lite", annual: 1, credit
 export const FREE_MONTHS = 3;
 
 /** Any amount in range, subscribers only, lasts a month (backend catalog TOPUP). */
-export const TOPUP = { min: 5, creditsPerDollar: 50, presets: [5, 100, 200, 500, 1_000] };
+// Mirrors TOPUP in the backend's credits/catalog.ts, which is what is charged.
+export const TOPUP = { min: 5, creditsPerDollar: 10, presets: [5, 100, 200, 500, 1_000] };
 
 /**
  * What a balance buys, in the things people actually do. A credit count is
