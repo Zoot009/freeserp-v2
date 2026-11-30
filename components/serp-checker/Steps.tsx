@@ -45,37 +45,28 @@ function PlayIcon() {
 export function Steps({ title, sub }: { title?: string; sub?: string }) {
   const [active, setActive] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const pausedRef = useRef(false);
+  // Bumped on every manual jump so the progress bar restarts even on the same step.
+  const [cycle, setCycle] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [cooling, setCooling] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Auto-advance: a rAF loop drives the progress bar and flips to the next
-  // step when the interval elapses. Re-runs whenever `active` changes so a
-  // manual jump (or the previous step finishing) restarts the timer cleanly.
+  // Auto-advance is a CSS animation on the progress bar (.fs-tour-progress):
+  // when it ends, the next step shows. It used to be a requestAnimationFrame
+  // loop calling setState 60 times a second, forever, on screen or not: a full
+  // re-render per frame on cheap phones, and thousands of DOM writes in every
+  // session replay. Off-screen, hovered or just clicked, the bar is paused.
+  const running = autoPlay && onScreen && !hovered && !cooling;
+
   useEffect(() => {
-    if (!autoPlay) return;
-    let rafId = 0;
-    let start = performance.now();
-    let prog = 0;
-    const tick = (now: number) => {
-      if (pausedRef.current) {
-        // freeze: keep `start` aligned to the current progress
-        start = now - (prog / 100) * INTERVAL_MS;
-        rafId = requestAnimationFrame(tick);
-        return;
-      }
-      const elapsed = now - start;
-      prog = Math.min(100, (elapsed / INTERVAL_MS) * 100);
-      setProgress(prog);
-      if (elapsed >= INTERVAL_MS) {
-        setActive((p) => (p + 1) % STEPS.length);
-        return;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [active, autoPlay]);
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -86,24 +77,21 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
   // Pause auto-advance briefly after any manual interaction.
   const userInteracted = () => {
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    pausedRef.current = true;
+    setCooling(true);
     resumeTimerRef.current = setTimeout(() => {
-      pausedRef.current = false;
+      setCooling(false);
       resumeTimerRef.current = null;
     }, 4000);
   };
 
   const goTo = (i: number) => {
     setActive(i);
-    setProgress(0);
+    setCycle((c) => c + 1);
     userInteracted();
   };
   const next = () => goTo((active + 1) % STEPS.length);
   const prev = () => goTo((active - 1 + STEPS.length) % STEPS.length);
-  const toggleAutoPlay = () => {
-    setAutoPlay((p) => !p);
-    setProgress(0);
-  };
+  const toggleAutoPlay = () => setAutoPlay((p) => !p);
 
   const step = STEPS[active];
 
@@ -128,6 +116,7 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
 
   return (
     <section
+      ref={sectionRef}
       id="how-it-works"
       className="fs-steps-section"
       style={{
@@ -149,12 +138,8 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
 
         <Reveal style={{ margin: "24px auto 0", maxWidth: 1360, padding: "0 60px" }}>
           <div
-            onMouseEnter={() => {
-              pausedRef.current = true;
-            }}
-            onMouseLeave={() => {
-              if (!resumeTimerRef.current) pausedRef.current = false;
-            }}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
             style={{ position: "relative" }}
           >
 
@@ -319,16 +304,14 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
                       background: isActive ? COLORS.blueBg : "#fff",
                     }}
                   >
-                    {isActive && (
+                    {isActive && autoPlay && (
                       <span
+                        key={`${active}-${cycle}`}
+                        className="fs-tour-progress"
+                        onAnimationEnd={() => setActive((p) => (p + 1) % STEPS.length)}
                         style={{
-                          position: "absolute",
-                          left: 0,
-                          bottom: 0,
-                          height: 2,
-                          width: `${progress}%`,
-                          background: COLORS.blue,
-                          transition: "width 100ms linear",
+                          animationDuration: `${INTERVAL_MS}ms`,
+                          animationPlayState: running ? "running" : "paused",
                         }}
                       />
                     )}

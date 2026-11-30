@@ -169,7 +169,7 @@ export function SerpForm({
     e.preventDefault();
     const kw = keyword.trim();
     const dom = domain.trim();
-    if (!kw || !dom) return;
+    if (!kw || !dom || looksLikeUrl(kw)) return;
 
     // The CTA itself: recorded here, at the click, so it counts the intent even
     // when the check below rate-limits, times out or errors. Only on the ad
@@ -285,7 +285,10 @@ export function SerpForm({
   };
 
   const isChecking = phase.kind === "loading";
-  const submitDisabled = isChecking || !keyword.trim() || !domain.trim();
+  // A URL as the keyword checks nothing useful (and costs a check), so it is
+  // refused with an explanation under the field instead.
+  const keywordIsUrl = looksLikeUrl(keyword.trim());
+  const submitDisabled = isChecking || !keyword.trim() || !domain.trim() || keywordIsUrl;
 
   // ─── Form (always visible) + results panel rendered below it once done ────
   return (
@@ -340,6 +343,16 @@ export function SerpForm({
                 className="fs-serp-input"
                 style={inputStyle}
               />
+              {/* Replays: one visitor put their URL here, another clicked in three
+                  times, typed nothing and left. Say what a keyword is. */}
+              {keywordIsUrl ? (
+                <span style={{ ...hintStyle, color: COLORS.red }}>
+                  That&apos;s a website. Put it under Your website, and here type what people search for, e.g.
+                  &ldquo;dentist in Mumbai&rdquo;.
+                </span>
+              ) : (
+                <span style={hintStyle}>What your customers type into Google to find you.</span>
+              )}
             </label>
           </div>
 
@@ -814,16 +827,13 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
   const loginHref = (kw: string) =>
     appUrl(`/login?keyword=${encodeURIComponent(kw)}&country=${encodeURIComponent(country)}`);
 
-  // Card-wide click-through to signup. The locked competitor preview pulls more
-  // clicks than the CTA button does, so a click on any inert part of the card
-  // falls through to the same destination. Anything that is already a control
-  // (CTA, "people also check" pills, the reset button) keeps its own behaviour,
-  // and a click that ends a text selection is left alone.
-  const onCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target instanceof Element && e.target.closest("a, button, input, select, textarea, label")) return;
-    if (window.getSelection()?.toString()) return;
+  // The blurred 11–100 preview pulls more clicks than the CTA button, so it
+  // leads to sign-up too. Only it: the whole card used to, and on phones the
+  // taps of someone reading their results kept throwing them onto the sign-up
+  // page (a replay shows a visitor sent there twice, who then left).
+  const onLockedClick = () => {
     pushDataLayer({ event: "cta_click" });
-    track("serp_card_click_through", { keyword, country, device });
+    track("serp_locked_click_through", { keyword, country, device });
     window.location.href = signupHref(keyword);
   };
 
@@ -832,9 +842,7 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
       <div className="fs-serp-halo" aria-hidden="true" />
       <div
         className="fs-serp-card"
-        onClick={onCardClick}
         style={{
-          cursor: "pointer",
           position: "relative",
           background: "#fff",
           borderRadius: 20,
@@ -904,7 +912,7 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
 
         {/* Locked 11–100 — the signup unlock, blurred behind the gate */}
         {visible.length > 0 && (
-          <div style={{ position: "relative", marginBottom: 16 }}>
+          <div onClick={onLockedClick} style={{ position: "relative", marginBottom: 16, cursor: "pointer" }}>
             <div className="fs-serp-locked" inert>
               {LOCKED_PLACEHOLDERS.map((row, i) => (
                 <ResultRow key={row.position} row={row} rank={visible.length + i + 1} own={false} />
@@ -1110,6 +1118,14 @@ function ResultRow({ row, rank, own }: { row: Competitor; rank: number; own: boo
     </div>
   );
 }
+
+const hintStyle: React.CSSProperties = {
+  display: "block",
+  marginTop: 6,
+  fontSize: 12.5,
+  lineHeight: 1.4,
+  color: COLORS.subtle,
+};
 
 const labelStyle: React.CSSProperties = {
   fontSize: 12,

@@ -344,3 +344,25 @@
     text-align: center;
   }
 }
+
+/* "How it works" tour: the active chip's progress bar. A CSS animation, so the
+   browser draws it without React re-rendering every frame; Steps.tsx advances
+   on animationend and pauses it with animation-play-state. */
+.fs-tour-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: #0454ff;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation-name: fs-tour-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes fs-tour-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
