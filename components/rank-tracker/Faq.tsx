@@ -1,9 +1,9 @@
 import { Reveal } from "@/components/site/Reveal";
 import { Tag } from "@/components/site/Tag";
 import { COLORS } from "@/components/site/constants";
-import { FAQ_ITEMS } from "./data";
+import type { RankTrackerCopy } from "./copy";
 
-export function Faq() {
+export function Faq({ c }: { c: RankTrackerCopy }) {
   return (
     <section
       id="faq"
@@ -13,7 +13,7 @@ export function Faq() {
       <div className="fs-row fs-faq-layout" style={{ display: "flex", gap: 80, alignItems: "flex-start" }}>
         <div className="fs-faq-sidebar" style={{ flex: "0 0 33%", minWidth: 0 }}>
           <Reveal>
-            <Tag text="Common Questions" />
+            <Tag text={c.faq.tag} />
             <h2
               style={{
                 fontSize: "clamp(28px, 4vw, 52px)",
@@ -23,17 +23,16 @@ export function Faq() {
                 margin: "20px 0 16px",
               }}
             >
-              Frequently asked questions
+              {c.faq.title}
             </h2>
             <p style={{ color: COLORS.gray, fontSize: 16, lineHeight: 1.5 }}>
-              What rank tracking is, how to track local, mobile and competitor rankings, and how the tracker works. Still stuck? Email{" "}
-              support@freeserp.com.
+              {c.faq.intro}
             </p>
           </Reveal>
         </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
-          {FAQ_ITEMS.map((f, i) => (
+          {c.faq.items.map((f, i) => (
             <Reveal key={f.q} delay={i * 0.04}>
               <div
                 style={{

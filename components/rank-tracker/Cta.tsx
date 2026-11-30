@@ -4,8 +4,9 @@ import { Reveal } from "@/components/site/Reveal";
 import { SparkleIcon } from "@/components/site/icons";
 import { COLORS } from "@/components/site/constants";
 import { useAppUrl } from "@/lib/useAppUrl";
+import type { RankTrackerCopy } from "./copy";
 
-export function Cta() {
+export function Cta({ c }: { c: RankTrackerCopy }) {
   const appUrl = useAppUrl();
   return (
     <section style={{ padding: "100px 0 80px" }}>
@@ -39,7 +40,7 @@ export function Cta() {
             }}
           >
             <SparkleIcon size={18} fill="#fff" />
-            Get Started
+            {c.cta.badge}
           </div>
           <h2
             style={{
@@ -51,7 +52,7 @@ export function Cta() {
               margin: "0 0 20px",
             }}
           >
-            Start tracking your rankings
+            {c.cta.title}
           </h2>
           <p
             style={{
@@ -63,12 +64,11 @@ export function Cta() {
               opacity: 0.92,
             }}
           >
-            Check any keyword free in under 10 seconds, then save it to a project and let the rank
-            tracker watch your positions, competitors and SERP features every day.
+            {c.cta.text}
           </p>
           <div style={{ display: "inline-flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
             <a
-              href="/serp-checker"
+              href={c.checkHref}
               className="fs-btn"
               style={{
                 display: "inline-block",
@@ -80,10 +80,10 @@ export function Cta() {
                 fontWeight: 600,
               }}
             >
-              Check My Rankings →
+              {c.cta.check}
             </a>
             <a
-              href={appUrl("/signup")}
+              href={appUrl(c.signupPath)}
               className="fs-btn"
               style={{
                 display: "inline-block",
@@ -96,7 +96,7 @@ export function Cta() {
                 backdropFilter: "blur(8px)",
               }}
             >
-              Sign Up Free
+              {c.cta.signup}
             </a>
           </div>
         </Reveal>

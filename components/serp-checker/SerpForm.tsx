@@ -25,6 +25,38 @@ function breadcrumb(url: string): string {
   }
 }
 
+/** The form's visible text. Strings only: it is passed from server components. */
+export interface SerpFormLabels {
+  website: string;
+  websitePlaceholder: string;
+  keyword: string;
+  keywordPlaceholder: string;
+  keywordHint: string;
+  keywordIsUrl: string;
+  country: string;
+  device: string;
+  desktop: string;
+  mobile: string;
+  checking: string;
+  /** "{keyword}" is replaced with the keyword being checked. */
+  sitTight: string;
+}
+
+export const FORM_LABELS_EN: SerpFormLabels = {
+  website: "Your website",
+  websitePlaceholder: "e.g. example.com",
+  keyword: "Keyword",
+  keywordPlaceholder: "e.g. dentist in Mumbai",
+  keywordHint: "What your customers type into Google to find you.",
+  keywordIsUrl: "That's a website. Put it under Your website, and here type what people search for, e.g. “dentist in Mumbai”.",
+  country: "Country",
+  device: "Device",
+  desktop: "Desktop",
+  mobile: "Mobile",
+  checking: "Checking…",
+  sitTight: "Sit tight — checking “{keyword}”… this can take ~20–30 seconds.",
+};
+
 /**
  * A URL or bare domain ("https://x.com/a", "www.x.com", "x.co.uk") rather than a
  * keyword. Used on paste only: typed text like "next.js" would match too.
@@ -134,10 +166,14 @@ export function SerpForm({
    * one, which is worth being able to see.
    */
   ctaPage,
+  /** Translated form text (Spanish / Portuguese pages); anything left out stays English. */
+  labels,
 }: {
   submitLabel?: string;
   ctaPage?: string;
+  labels?: Partial<SerpFormLabels>;
 } = {}) {
+  const L = { ...FORM_LABELS_EN, ...labels };
   const appUrl = useAppUrl();
   const [domain, setDomain] = useState("");
   const [keyword, setKeyword] = useState("");
@@ -312,20 +348,20 @@ export function SerpForm({
             style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}
           >
             <label style={{ display: "block" }}>
-              <span style={labelStyle}>Your website</span>
+              <span style={labelStyle}>{L.website}</span>
               <input
                 type="text"
                 required
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
-                placeholder="e.g. example.com"
+                placeholder={L.websitePlaceholder}
                 disabled={isChecking}
                 className="fs-serp-input"
                 style={inputStyle}
               />
             </label>
             <label style={{ display: "block" }}>
-              <span style={labelStyle}>Keyword</span>
+              <span style={labelStyle}>{L.keyword}</span>
               <input
                 type="text"
                 required
@@ -338,7 +374,7 @@ export function SerpForm({
                   e.preventDefault();
                   setDomain(pasted);
                 }}
-                placeholder="e.g. dentist in Mumbai"
+                placeholder={L.keywordPlaceholder}
                 disabled={isChecking}
                 className="fs-serp-input"
                 style={inputStyle}
@@ -347,11 +383,10 @@ export function SerpForm({
                   times, typed nothing and left. Say what a keyword is. */}
               {keywordIsUrl ? (
                 <span style={{ ...hintStyle, color: COLORS.red }}>
-                  That&apos;s a website. Put it under Your website, and here type what people search for, e.g.
-                  &ldquo;dentist in Mumbai&rdquo;.
+                  {L.keywordIsUrl}
                 </span>
               ) : (
-                <span style={hintStyle}>What your customers type into Google to find you.</span>
+                <span style={hintStyle}>{L.keywordHint}</span>
               )}
             </label>
           </div>
@@ -361,7 +396,7 @@ export function SerpForm({
             style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}
           >
             <label style={{ display: "block" }}>
-              <span style={labelStyle}>Country</span>
+              <span style={labelStyle}>{L.country}</span>
               <select
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
@@ -392,7 +427,7 @@ export function SerpForm({
               </select>
             </label>
             <div>
-              <span style={labelStyle}>Device</span>
+              <span style={labelStyle}>{L.device}</span>
               <div
                 style={{
                   marginTop: 6,
@@ -435,7 +470,7 @@ export function SerpForm({
                       fontFamily: "inherit",
                     }}
                   >
-                    {d}
+                    {d === "desktop" ? L.desktop : L.mobile}
                   </button>
                 ))}
               </div>
@@ -462,7 +497,7 @@ export function SerpForm({
               transition: "opacity .2s ease",
             }}
           >
-            {isChecking ? "Checking…" : submitLabel}
+            {isChecking ? L.checking : submitLabel}
           </button>
         </form>
 
@@ -477,8 +512,7 @@ export function SerpForm({
               textAlign: "center",
             }}
           >
-            Sit tight — checking &ldquo;{(phase as { keyword: string }).keyword}&rdquo;&hellip; this can take ~20–30
-            seconds.
+            {L.sitTight.replace("{keyword}", (phase as { keyword: string }).keyword)}
           </p>
         )}
 

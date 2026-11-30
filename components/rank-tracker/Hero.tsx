@@ -2,10 +2,12 @@ import { Reveal } from "@/components/site/Reveal";
 import { SerpForm } from "@/components/serp-checker/SerpForm";
 import { HeroReportButton } from "@/components/site/HeroReportButton";
 import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
+import { LANGS, LANG_NAMES, PATHS, type Lang, type RankTrackerCopy } from "./copy";
 
-export function Hero() {
+export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
   return (
     <header
+      id="check"
       className="fs-serp-hero"
       style={{
         minHeight: "100vh",
@@ -34,7 +36,7 @@ export function Hero() {
               margin: 0,
             }}
           >
-            Free Rank Tracker
+            {c.hero.h1}
           </h1>
           <p
             style={{
@@ -48,15 +50,27 @@ export function Hero() {
               opacity: 0.92,
             }}
           >
-            Monitor where your site ranks on Google for every keyword that matters — by country, city and device — with daily position history, SERP features and competitor positions in one place. One-off checks need no signup and no credit card.
+            {c.hero.sub}
           </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <SerpForm />
+          <SerpForm labels={c.form} submitLabel={c.submitLabel} />
           <div style={{ marginTop: 24 }}>
-            <HeroReportButton href={SAMPLE_REPORTS.rank.href} />
+            <HeroReportButton href={SAMPLE_REPORTS.rank.href} label={c.hero.reportButton} />
           </div>
+          {/* The other languages of this page (hreflang points Google at them too). */}
+          <p style={{ marginTop: 20, color: "#fff", opacity: 0.85, fontSize: 14 }}>
+            {c.hero.languages}{" "}
+            {LANGS.filter((l) => l !== lang).map((l, i) => (
+              <span key={l}>
+                {i > 0 && " · "}
+                <a href={PATHS[l]} hrefLang={l === "pt" ? "pt-BR" : l} lang={l} style={{ color: "#fff", fontWeight: 600 }}>
+                  {LANG_NAMES[l]}
+                </a>
+              </span>
+            ))}
+          </p>
         </Reveal>
       </div>
     </header>

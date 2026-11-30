@@ -4,8 +4,11 @@ import { SectionHead } from "@/components/site/SectionHead";
 import { SparkleIcon } from "@/components/site/icons";
 import { COLORS } from "@/components/site/constants";
 import { USE_CASES } from "./data";
+import type { RankTrackerCopy } from "./copy";
 
-export function UseCases() {
+export function UseCases({ c }: { c: RankTrackerCopy }) {
+  // Text from the copy, icons from the English list (same order).
+  const items = c.useCases.items.map((it, i) => ({ ...it, img: USE_CASES[i]?.img }));
   return (
     <section
       id="who-uses"
@@ -13,11 +16,11 @@ export function UseCases() {
       style={{ maxWidth: 1280, margin: "0 auto", padding: "100px 40px 0", scrollMarginTop: 80 }}
     >
       <SectionHead
-        title="Who tracks rankings with this free Rank Tracker?"
-        sub="Anyone who needs to know whether their search visibility is growing or slipping — without paying for an enterprise suite they will barely use."
+        title={c.useCases.title}
+        sub={c.useCases.sub}
       />
       <div className="fs-grid-3" style={{ marginTop: 56 }}>
-        {USE_CASES.map((u, i) => (
+        {items.map((u, i) => (
           <Reveal key={u.title} delay={i * 0.1}>
             <div
               className="fs-card"

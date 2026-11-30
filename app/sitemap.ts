@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/sanity";
 import { TOOL_PAGES } from "@/components/tool-page/pages";
+import { HREFLANG, LANGS, pageUrl } from "@/components/rank-tracker/copy";
 
 // The marketing site's canonical origin. Hardcoded on purpose — freeserp.com is
 // fixed across environments, and a sitemap must always point at the production
@@ -25,6 +26,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE, lastModified: now, changeFrequency: "weekly", priority: 1 },
     {
       url: `${SITE}/serp-checker`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    // /rank-tracker in English, Spanish and Portuguese, each naming the others
+    // (the same hreflang set the pages carry).
+    ...LANGS.map((lang) => ({
+      url: pageUrl(lang),
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+      alternates: { languages: Object.fromEntries(LANGS.map((l) => [HREFLANG[l], pageUrl(l)])) },
+    })),
+    {
+      url: `${SITE}/website-ranking-checker`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,

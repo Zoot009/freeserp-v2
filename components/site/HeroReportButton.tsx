@@ -8,8 +8,11 @@ export function HeroReportButton({
   href,
   variant = "onDark",
   style,
+  label = "View sample report",
 }: {
   href: string;
+  /** Translated button text. */
+  label?: string;
   variant?: "onDark" | "onLight";
   style?: CSSProperties;
 }) {
@@ -33,7 +36,7 @@ export function HeroReportButton({
         ...style,
       }}
     >
-      View sample report
+      {label}
     </a>
   );
 }

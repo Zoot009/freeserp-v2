@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/SectionHead";
 import { COLORS } from "@/components/site/constants";
-import { STEPS } from "./data";
+import { STEPS, type Step } from "./data";
 
 const INTERVAL_MS = 5000;
 const TOTAL = String(STEPS.length).padStart(2, "0");
@@ -42,7 +42,16 @@ function PlayIcon() {
     </svg>
   );
 }
-export function Steps({ title, sub }: { title?: string; sub?: string }) {
+export function Steps({
+  title,
+  sub,
+  steps = STEPS,
+}: {
+  title?: string;
+  sub?: string;
+  /** Translated steps (same screenshots); defaults to the English steps. */
+  steps?: Step[];
+}) {
   const [active, setActive] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
   // Bumped on every manual jump so the progress bar restarts even on the same step.
@@ -89,11 +98,11 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
     setCycle((c) => c + 1);
     userInteracted();
   };
-  const next = () => goTo((active + 1) % STEPS.length);
-  const prev = () => goTo((active - 1 + STEPS.length) % STEPS.length);
+  const next = () => goTo((active + 1) % steps.length);
+  const prev = () => goTo((active - 1 + steps.length) % steps.length);
   const toggleAutoPlay = () => setAutoPlay((p) => !p);
 
-  const step = STEPS[active];
+  const step = steps[active];
 
   const ctrlBtn: CSSProperties = {
     display: "inline-flex",
@@ -130,7 +139,7 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
       <div style={{ maxWidth: 1360, margin: "0 auto", padding: "0 40px" }}>
         <SectionHead
           title={title ?? "How The Free Rank Tracker Works"}
-          sub={sub ?? `From sign-up to a shareable AI-powered SEO plan in ${STEPS.length} steps. No credit card. No setup time.`}
+          sub={sub ?? `From sign-up to a shareable AI-powered SEO plan in ${steps.length} steps. No credit card. No setup time.`}
           titleColor="#fff"
           subColor="#fff"
         />
@@ -183,7 +192,7 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
 
               {/* screenshot — all steps stacked, crossfaded on opacity */}
               <div style={{ position: "relative" }}>
-                {STEPS.map((s, i) => (
+                {steps.map((s, i) => (
                   <div
                     key={s.src}
                     style={{
@@ -283,7 +292,7 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
 
             {/* ─── step strip ─── */}
             <div className="fs-tour-strip" style={{ position: "relative", zIndex: 1, marginTop: 22 }}>
-              {STEPS.map((s, i) => {
+              {steps.map((s, i) => {
                 const isActive = i === active;
                 return (
                   <button
@@ -308,7 +317,7 @@ export function Steps({ title, sub }: { title?: string; sub?: string }) {
                       <span
                         key={`${active}-${cycle}`}
                         className="fs-tour-progress"
-                        onAnimationEnd={() => setActive((p) => (p + 1) % STEPS.length)}
+                        onAnimationEnd={() => setActive((p) => (p + 1) % steps.length)}
                         style={{
                           animationDuration: `${INTERVAL_MS}ms`,
                           animationPlayState: running ? "running" : "paused",

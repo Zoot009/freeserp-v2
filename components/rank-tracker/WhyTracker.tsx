@@ -3,8 +3,11 @@ import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/SectionHead";
 import { COLORS } from "@/components/site/constants";
 import { WHY_CALLOUTS } from "./data";
+import type { RankTrackerCopy } from "./copy";
 
-export function WhyTracker() {
+export function WhyTracker({ c }: { c: RankTrackerCopy }) {
+  // Text from the copy, icons from the English list (same order).
+  const items = c.why.items.map((it, i) => ({ ...it, img: WHY_CALLOUTS[i]?.img }));
   return (
     <section
       id="why-tracker"
@@ -12,7 +15,7 @@ export function WhyTracker() {
       style={{ maxWidth: 1280, margin: "0 auto", padding: "100px 40px 0", scrollMarginTop: 80 }}
     >
       <SectionHead
-        title="What is rank tracking, and why monitor it?"
+        title={c.why.title}
       />
       <div
         className="fs-row fs-why-grid"
@@ -26,16 +29,10 @@ export function WhyTracker() {
       >
         <Reveal>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: COLORS.gray, margin: 0 }}>
-            Rank tracking means recording the position your pages hold in Google for each target keyword,
-            again and again, so you can see the trend instead of a single moment. Checking by hand in your
-            own browser cannot do that reliably — Google tailors results to your location, history, account
-            and device, so the position you see is rarely the one your customers see.
+            {c.why.p1}
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: COLORS.gray, margin: "16px 0 0" }}>
-            A rank tracker runs a clean, depersonalized query from the location and device you choose,
-            records your spot in the top 100, and keeps every result. Over weeks, that history shows
-            whether a content update worked, when an algorithm update hit, and which competitors are
-            climbing past you — long before the change shows up as lost traffic.
+            {c.why.p2}
           </p>
           <div
             style={{
@@ -49,13 +46,12 @@ export function WhyTracker() {
               lineHeight: 1.5,
             }}
           >
-            Run a free check above for your real position today, then save the keyword to a project to
-            watch it move over time.
+            {c.why.note}
           </div>
         </Reveal>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          {WHY_CALLOUTS.map((c, i) => (
+          {items.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.08}>
               <div
                 className="fs-card"
