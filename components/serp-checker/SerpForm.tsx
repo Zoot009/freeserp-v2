@@ -23,6 +23,14 @@ function breadcrumb(url: string): string {
   }
 }
 
+/**
+ * A URL or bare domain ("https://x.com/a", "www.x.com", "x.co.uk") rather than a
+ * keyword. Used on paste only: typed text like "next.js" would match too.
+ */
+export function looksLikeUrl(text: string): boolean {
+  return /^(https?:\/\/\S+|www\.\S+|[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*)?)$/i.test(text);
+}
+
 /** ISO timestamp → a short "scanned …" relative label. */
 function timeAgo(iso: string): string {
   const then = new Date(iso).getTime();
@@ -42,6 +50,17 @@ function difficultyBadge(kd: number): { label: string; color: string } {
   if (kd <= 66) return { label: "Medium", color: COLORS.amber };
   return { label: "Hard", color: COLORS.red };
 }
+
+// Free visitors see this many results; the rest of the top 100 is the signup unlock.
+const FREE_RESULTS = 10;
+
+// Stand-ins for positions 11+ (never fetched for anonymous checks). Only ever
+// rendered blurred under the lock overlay, so their text is never read.
+const LOCKED_PLACEHOLDERS: Competitor[] = [
+  { position: 11, domain: "competitor-one.com", url: "https://competitor-one.com/guide", title: "The complete guide everyone links to", snippet: "" },
+  { position: 12, domain: "local-leader.com", url: "https://local-leader.com/services", title: "Trusted local experts near you", snippet: "" },
+  { position: 13, domain: "rising-site.co", url: "https://rising-site.co/blog/top-picks", title: "Our top picks, updated this month", snippet: "" },
+];
 
 // Shown as "People also check" when the SERP returned no related searches.
 const FALLBACK_RELATED = ["free rank tracker", "serp checker api", "google position checker", "keyword rank tool"];
@@ -288,13 +307,13 @@ export function SerpForm({
             style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}
           >
             <label style={{ display: "block" }}>
-              <span style={labelStyle}>Domain</span>
+              <span style={labelStyle}>Your website</span>
               <input
                 type="text"
                 required
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
-                placeholder="example.com"
+                placeholder="e.g. example.com"
                 disabled={isChecking}
                 className="fs-serp-input"
                 style={inputStyle}
@@ -307,7 +326,14 @@ export function SerpForm({
                 required
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
-                placeholder="best running shoes"
+                onPaste={(e) => {
+                  // A URL pasted here belongs in "Your website".
+                  const pasted = e.clipboardData.getData("text").trim();
+                  if (!looksLikeUrl(pasted)) return;
+                  e.preventDefault();
+                  setDomain(pasted);
+                }}
+                placeholder="e.g. dentist in Mumbai"
                 disabled={isChecking}
                 className="fs-serp-input"
                 style={inputStyle}
@@ -774,8 +800,9 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
   const { keyword, domain, result } = phase;
   const { position, competitors, difficulty, topDomain, resultsScanned, country, device, checkedAt, relatedSearches } =
     result;
-  const visible = competitors.slice(0, 3);
-  const locked = competitors.slice(3, 6);
+  // The public check fetches the top 10 (runLiveCheck depth 10) and shows all of
+  // them; 11–100 are the signup unlock, so the blurred rows below are stand-ins.
+  const visible = competitors.slice(0, FREE_RESULTS);
   const kd = difficulty != null ? difficultyBadge(difficulty) : null;
   const pills = (relatedSearches.length ? relatedSearches : FALLBACK_RELATED).slice(0, 6);
   const signupHref = (kw: string) =>
@@ -853,26 +880,28 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
         </div>
 
         {/* Top results */}
-        <h3 style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: COLORS.black }}>Top results right now</h3>
+        <h3 style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 700, color: COLORS.black }}>
+          Top {visible.length || FREE_RESULTS} results right now
+        </h3>
 
         {visible.length === 0 ? (
           <p style={{ fontSize: 14, color: COLORS.gray, margin: "0 0 20px" }}>
             No results returned for this keyword.
           </p>
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 2, marginBottom: locked.length ? 8 : 16 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 2, marginBottom: 8 }}>
             {visible.map((row, i) => (
               <ResultRow key={row.position} row={row} rank={i + 1} own={row.domain.toLowerCase() === domain.toLowerCase()} />
             ))}
           </div>
         )}
 
-        {/* Locked competitor preview — the rest of the SERP, blurred behind the gate */}
-        {locked.length > 0 && (
+        {/* Locked 11–100 — the signup unlock, blurred behind the gate */}
+        {visible.length > 0 && (
           <div style={{ position: "relative", marginBottom: 16 }}>
-            <div className="fs-serp-locked">
-              {locked.map((row, i) => (
-                <ResultRow key={row.position} row={row} rank={i + 4} own={false} />
+            <div className="fs-serp-locked" inert>
+              {LOCKED_PLACEHOLDERS.map((row, i) => (
+                <ResultRow key={row.position} row={row} rank={visible.length + i + 1} own={false} />
               ))}
             </div>
             <div className="fs-serp-lock-overlay">
@@ -891,8 +920,9 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
               >
                 <LockIcon size={18} />
               </span>
-              <p style={{ margin: "10px 0 0", maxWidth: 380, fontSize: 13, fontWeight: 600, color: COLORS.black, textAlign: "center", lineHeight: 1.4 }}>
-                See all {resultsScanned} competitors and their exact positions for this keyword.
+              <p style={{ margin: "10px 0 0", maxWidth: 420, fontSize: 13, fontWeight: 600, color: COLORS.black, textAlign: "center", lineHeight: 1.4 }}>
+                Create a free account to unlock the full top 100 results, daily tracking, ranking history and
+                alerts.
               </p>
             </div>
           </div>
@@ -916,7 +946,7 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
               boxShadow: "0 8px 22px rgba(4,84,255,.25)",
             }}
           >
-            Start tracking &ldquo;{keyword}&rdquo; — free →
+            Create a free account — see all 100 results →
           </a>
           <p
             style={{
