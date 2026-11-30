@@ -36,14 +36,14 @@ export interface CreditPlan extends PlanSize {
 }
 
 export const CREDIT_PLANS: CreditPlan[] = [
-  { slug: "starter", label: "Starter", price: 9, annual: 9, credits: 120, who: "For first-time SEO tracking" },
+  { slug: "starter", label: "Starter", price: 9, annual: 9, credits: 500, who: "For first-time SEO tracking" },
   {
     slug: "pro",
     label: "Pro",
     price: 49,
     annual: 25,
     intro: 35,
-    credits: 1_000,
+    credits: 4_000,
     who: "For everyday SEO work",
     popular: true,
   },
@@ -53,12 +53,12 @@ export const CREDIT_PLANS: CreditPlan[] = [
     price: 129,
     annual: 45,
     intro: 75,
-    credits: 3_000,
+    credits: 12_500,
     who: "For client work and bigger keyword sets",
     sizes: [
-      { slug: "agency-3k", credits: 3_000, price: 129, annual: 45, intro: 75 },
-      { slug: "agency-6k", credits: 6_000, price: 258, annual: 83, intro: 142 },
-      { slug: "agency-9k", credits: 9_000, price: 387, annual: 117, intro: 205 },
+      { slug: "agency-3k", credits: 12_500, price: 129, annual: 45, intro: 75 },
+      { slug: "agency-6k", credits: 25_000, price: 258, annual: 83, intro: 142 },
+      { slug: "agency-9k", credits: 37_500, price: 387, annual: 117, intro: 205 },
     ],
   },
 ];

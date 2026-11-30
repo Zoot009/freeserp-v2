@@ -262,7 +262,7 @@ const STATS = [
   { value: "7", label: "scored categories" },
   { value: "5", label: "AI engines asked" },
   { value: "10", label: "questions per engine" },
-  { value: "$9", label: "a month for 120 credits" },
+  { value: "$9", label: "a month for 500 credits" },
 ];
 
 const BENEFITS = [

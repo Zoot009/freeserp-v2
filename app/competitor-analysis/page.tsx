@@ -414,7 +414,7 @@ const STATS = [
   { value: "10", label: "competitors in one analysis" },
   { value: "25", label: "credits an analysis" },
   { value: "7", label: "plan categories, prioritised" },
-  { value: "$9", label: "a month for 120 credits" },
+  { value: "$9", label: "a month for 500 credits" },
 ];
 
 const BENEFITS = [

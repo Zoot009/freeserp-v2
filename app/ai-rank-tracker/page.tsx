@@ -384,7 +384,7 @@ const STATS = [
   { value: "All", label: "AI platforms, one dashboard" },
   { value: "5", label: "answers a prompt, every run" },
   { value: "250", label: "prompts per brand" },
-  { value: "$9", label: "a month for 120 credits" },
+  { value: "$9", label: "a month for 500 credits" },
 ];
 
 const BENEFITS = [

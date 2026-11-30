@@ -158,7 +158,7 @@ export const PLANS = {
     {
       name: "Pro",
       price: 49,
-      desc: "1,000 credits a month — about 6 keywords checked daily, or spend them on audits, local grids and keyword research instead.",
+      desc: "4,000 credits a month — about 26 keywords checked daily, or spend them on audits, local grids and keyword research instead.",
       cta: "Get Pro",
       featured: true,
       features: [
@@ -188,7 +188,7 @@ export const PLANS = {
     {
       name: "Pro",
       price: 49,
-      desc: "1,000 credits a month — about 6 keywords checked daily, or spend them on audits, local grids and keyword research instead.",
+      desc: "4,000 credits a month — about 26 keywords checked daily, or spend them on audits, local grids and keyword research instead.",
       cta: "Get Pro",
       featured: true,
       features: [

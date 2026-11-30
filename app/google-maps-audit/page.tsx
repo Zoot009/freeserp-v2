@@ -246,7 +246,7 @@ const STATS = [
   { value: "50+", label: "checks on every profile" },
   { value: "9", label: "rank grid points" },
   { value: "95", label: "credits an audit" },
-  { value: "$9", label: "a month for 120 credits" },
+  { value: "$9", label: "a month for 500 credits" },
 ];
 
 const BENEFITS = [

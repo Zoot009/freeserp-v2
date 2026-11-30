@@ -89,7 +89,7 @@ export function Credits() {
           }}
         >
           Free plan: 100 credits a month for Google rank tracking for your first 3 months, no card.
-          Paid plans unlock every tool with 100 to 9,000 credits a month, and subscribers can top up
+          Paid plans unlock every tool with 100 to 37,500 credits a month, and subscribers can top up
           any amount from $5 (top-up credits expire after one month).
         </p>
       </Reveal>
