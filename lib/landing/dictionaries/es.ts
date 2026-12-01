@@ -18,7 +18,7 @@ const es: Dictionary = {
     inputPlaceholder: "Ingresa tu dominio",
     ctaButton: "Comprobar posiciones gratis",
     disclaimer:
-      "Gratis para empezar · 5 comprobaciones SERP al día · Sin tarjeta de crédito",
+      "Gratis para empezar · Sin tarjeta de crédito",
     liveDemo: "Demo en vivo",
     demoAlt:
       "Demostración de FreeSerp: ingresar un dominio y palabra clave para comprobar posiciones de búsqueda",
@@ -77,9 +77,9 @@ const es: Dictionary = {
     modalTitle: "Tu panel de {domain} está listo",
     modalSubtitle:
       "Crea tu cuenta gratuita para ejecutar una comprobación real y ver tus posiciones reales en Google.",
-    modalPoint1: "Rastrea palabras clave ilimitadas, actualizadas a diario",
+    modalPoint1: "100 créditos gratis al mes durante tus 3 primeros meses",
     modalPoint2: "Descubre exactamente quién te supera y dónde",
-    modalPoint3: "Puntuaciones de página y palabra clave para cada URL",
+    modalPoint3: "Historial de posiciones de cada palabra clave que añadas",
     modalCta: "Regístrate gratis para desbloquear",
     modalNote: "Gratis para empezar · Sin tarjeta de crédito",
     modalDismiss: "Seguir explorando",
@@ -89,7 +89,7 @@ const es: Dictionary = {
     scanSub: "{domain} rastreado",
   },
   logoStrip: {
-    trustLine: "Más de 2M de marketers ya confían en FreeSERP",
+    trustLine: "Posiciones de Google en directo para SEOs, marketers y agencias",
     heading: "Descubre tu posición en la búsqueda de Google",
     steps: [
       {
@@ -123,7 +123,7 @@ const es: Dictionary = {
       { label: "Nuevas", val: "12", color: "#f59e0b" },
       { label: "Perdidas", val: "5", color: "#9aa2b5" },
     ],
-    heading: "Sigue más de 50M de palabras clave en más de 190 países",
+    heading: "Sigue tus palabras clave en 69 países",
     bullets: [
       "Consulta tu puntuación de visibilidad y cobertura en el top 10 lado a lado",
       "Compara tus posiciones con la competencia en cada palabra clave compartida",
@@ -187,18 +187,18 @@ const es: Dictionary = {
     ],
   },
   stats: {
-    headingLine1: "Marketers de todo el mundo",
-    headingLine2: "confían en FreeSERP",
+    headingLine1: "Posiciones reales en Google,",
+    headingLine2: "comprobadas en directo",
     items: [
       {
-        n: "50M+",
-        bold: "Palabras clave indexadas",
-        rest: "en cada buscador principal",
+        n: "100",
+        bold: "Resultados por comprobación",
+        rest: "el top 100 completo de cada palabra clave",
       },
       {
-        n: "190+",
+        n: "69",
         bold: "Países y dispositivos",
-        rest: "con segmentación a nivel ciudad",
+        rest: "escritorio y móvil en cada uno",
       },
       {
         n: "2 min",
@@ -215,8 +215,7 @@ const es: Dictionary = {
   },
   urgency: {
     countdownLabel: "El nuevo mes empieza en",
-    momentumLine: "{count}+ comprobaciones SERP en las últimas 24 horas",
-    momentumFallback: "1000+",
+    momentumLine: "{count} comprobaciones SERP en las últimas 24 horas",
   },
   testimonial: {
     quote:
@@ -227,19 +226,19 @@ const es: Dictionary = {
     stat1Label: "victorias en posicionamiento",
     stat2Val: "^336%",
     stat2Label: "crecimiento en visibilidad de palabras clave",
-    stat3Val: "Millones",
-    stat3Label: "de posiciones seguidas",
+    stat3Val: "30.000+",
+    stat3Label: "comprobaciones de posición",
   },
   finalCta: {
     heading: "Comprueba tus posiciones ahora",
     body: "La búsqueda juega con reglas nuevas. La mayoría de los sitios no saben en qué posición están. Descúbrelo antes de que te cueste tráfico.",
     button: "Empieza gratis",
     badges: [
-      "N.º 1 EN SEGUIMIENTO DE POSICIONES",
-      "N.º 1 EN VERIFICADOR SERP",
-      "MEJOR RELACIÓN CALIDAD-PRECIO EN SEO",
-      "MEJOR PLAN GRATUITO 2026",
-      "MEJOR VALORADO POR USUARIOS",
+      "GRATIS PARA EMPEZAR",
+      "SIN TARJETA",
+      "69 PAÍSES",
+      "ESCRITORIO Y MÓVIL",
+      "TOP 100 RESULTADOS",
     ],
     copyright: "© 2026 FreeSERP. Todos los derechos reservados.",
     legal: "Aviso legal",

@@ -11,7 +11,7 @@ import { CREDIT_PLANS } from "@/app/pricing/PricingPlans";
 const FREE_FEATURES = [
   "100 credits a month for 3 months",
   "Google rank tracking",
-  "190+ countries & all devices",
+  "69 countries & all devices",
   "No credit card required",
 ];
 
@@ -19,7 +19,7 @@ const PAID_FEATURES = [
   "Automated recurring rank checks",
   "Local map grid scans, site audits and keyword research",
   "Competitor and internal-link analysis",
-  "190+ countries & all devices",
+  "69 countries & all devices",
   "Priority support",
   "Cancel anytime",
 ];

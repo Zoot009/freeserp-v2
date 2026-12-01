@@ -41,7 +41,7 @@ const geist = Geist({
 export const metadata: Metadata = {
   title: "Rank Tracking Tools for Mobile & Desktop | FreeSERP",
   description:
-    "Track keyword rankings on mobile and desktop in 190+ countries, plus Google Maps, YouTube and AI answers. History, alerts, competitors, exports. Free Google rank tracking.",
+    "Track keyword rankings on mobile and desktop in 69 countries, plus Google Maps, YouTube and AI answers. History, alerts, competitors, exports. Free Google rank tracking.",
   keywords: [
     "rank tracking tools",
     "rank tracker",

@@ -94,8 +94,6 @@ export const metadata: Metadata = {
     description:
       "Check AI crawler access, schema, answer-first content, trust and freshness, then see who ChatGPT, Gemini and Perplexity actually cite.",
   },
-  // Paid-traffic destination, kept out of the index like the sibling ad pages.
-  robots: { index: false, follow: true },
 };
 
 /* ══════════════════════════════════════════════════════════════════════════

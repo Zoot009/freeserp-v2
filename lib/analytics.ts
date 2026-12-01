@@ -4,7 +4,7 @@
 // journey stitches to the same visitor in the app. Unconditional — the marketing
 // site has no consent banner (matches its GA/GTM posture).
 
-import { getVisitorId } from "@/lib/utm"
+import { trackingQuery, getVisitorId } from "@/lib/utm"
 
 const SESSION_ID_KEY = "fs_session_id"
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || ""
@@ -63,7 +63,7 @@ export function getSessionId(): string {
 
 function send(body: string, useBeacon: boolean) {
   if (!BACKEND_URL) return
-  const url = `${BACKEND_URL}/api/events`
+  const url = `${BACKEND_URL}/api/events${trackingQuery()}`
   if (useBeacon && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
     try {
       navigator.sendBeacon(url, new Blob([body], { type: "application/json" }))
@@ -187,7 +187,7 @@ export function initHeatmap(): void {
 
 function sendHeatmap(body: string, useBeacon: boolean): void {
   if (!BACKEND_URL) return
-  const url = `${BACKEND_URL}/api/events/heatmap`
+  const url = `${BACKEND_URL}/api/events/heatmap${trackingQuery()}`
   if (useBeacon && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
     try {
       navigator.sendBeacon(url, new Blob([body], { type: "application/json" }))

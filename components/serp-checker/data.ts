@@ -33,7 +33,7 @@ export const REPORT_BULLETS: ReportBullet[] = [
   { n: "01", title: "Your Exact Ranking Position", desc: "Get your exact ranking position in Google's top 100, with the ranking URL highlighted.", img: "/serp-image/bullseye-arrow.png", alt: "serp-checker — your exact Google ranking position" },
   { n: "02", title: "Top 10 Competitors",          desc: "Check the top 10 competitors ranking above you and their page titles.", img: "/serp-image/trophy.png", alt: "serp-checker — top 10 competitors ranking above you" },
   { n: "03", title: "SERP Features Present",       desc: "Featured snippets, PAA boxes, image carousels, video, local pack, and ads — all detected automatically.", img: "/serp-image/layers.png", alt: "serp-checker — SERP features detected automatically" },
-  { n: "04", title: "Historical Position",         desc: "Track historical position information for any keyword you've saved — free accounts get 30 days of history.", img: "/serp-image/pending.png", alt: "serp-checker — historical ranking position over time" },
+  { n: "04", title: "Historical Position",         desc: "Track historical position information for any keyword you've saved, with its full rank history.", img: "/serp-image/pending.png", alt: "serp-checker — historical ranking position over time" },
   { n: "05", title: "Improve Rank Feature",        desc: "Analyze your competitors' ranking pages and get customized AI plans to improve your SERP ranking.", img: "/serp-image/sparkles.png", alt: "serp-checker — AI plans to improve your SERP ranking" },
 ];
 
@@ -145,7 +145,7 @@ export const USE_CASES: UseCase[] = [
 export const FAQ_ITEMS = [
   {
     q: "Is the Free SERP checker really free?",
-    a: "Yes — the checker needs no account, and the free plan adds Google rank tracking with 100 credits a month for your first 3 months, no credit card, and one credit checks one keyword. When you need more, plans start at $9/month, spendable on rank checks, audits, local grid scans and keyword research alike. Saved tracking projects are limited to 10 keywords per project on the free plan; paid plans get unlimited keywords per project.",
+    a: "Yes — the checker needs no account (2 free checks a day), and the free plan adds Google rank tracking with 100 credits a month for your first 3 months, no credit card, and five credits check one keyword. When you need more, plans start at $9/month, spendable on rank checks, audits, local grid scans and keyword research alike. The free plan has one project with unlimited keywords and up to 10 manual checks a day; paid plans add more projects and scheduled daily checks.",
   },
   {
     q: "How accurate is the rank data?",
@@ -153,7 +153,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Can I check rankings for any country?",
-    a: "Pick from the supported countries in the location dropdown. Rankings are pulled at the country level, so every check returns the live Google results for the country you select. We don't currently offer city-level targeting.",
+    a: "Pick from the supported countries in the location dropdown. Rankings are pulled at the country level, so every check returns the live Google results for the country you select. The checker doesn't target cities; for city-level rankings, create a rank tracking project and set its location to the city you serve.",
   },
   {
     q: "Does it check mobile and desktop separately?",

@@ -83,7 +83,7 @@ export async function getLatestPosts(limit = 3): Promise<LatestPost[]> {
 /** A single post by slug, or null if it doesn't exist. */
 export async function getPost(slug: string): Promise<BlogPostFull | null> {
   return client.fetch(
-    `*[_type == "post" && slug.current == $slug][0] {
+    `*[_type == "post" && lower(slug.current) == lower($slug)][0] {
       _id, _updatedAt, title, slug, excerpt, mainImage, publishedAt, body, metaTitle, metaDescription,
       "author": author->{name, image, bio, url},
       "categories": categories[]->{title, slug}
@@ -96,7 +96,7 @@ export async function getPost(slug: string): Promise<BlogPostFull | null> {
 /** Recent posts excluding the current one — for the "more from the blog" rail. */
 export async function getRelatedPosts(currentSlug: string, limit = 3): Promise<BlogPost[]> {
   return client.fetch(
-    `*[_type == "post" && slug.current != $currentSlug] | order(publishedAt desc)[0...$limit] {
+    `*[_type == "post" && lower(slug.current) != lower($currentSlug)] | order(publishedAt desc)[0...$limit] {
       _id, title, slug, excerpt, mainImage, publishedAt,
       "author": author->name,
       "categories": categories[]->title

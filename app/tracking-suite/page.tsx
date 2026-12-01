@@ -108,12 +108,6 @@ export const metadata: Metadata = {
     description:
       "Track rankings, visibility, clicks and impressions across Google, Maps, YouTube and AI answers. Free Google rank tracking, no card.",
   },
-  // Paid-traffic destination, kept out of the index on purpose: it restates the
-  // home page and the four tool pages, and letting Google choose between them
-  // is how a site ends up ranking its ad copy instead of its content. Google Ads
-  // does not require an indexed landing page. Flip `index` to true (and add the
-  // route to app/sitemap.ts) if this is ever repurposed for organic search.
-  robots: { index: false, follow: true },
 };
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -216,10 +210,10 @@ const TRACKERS: Tracker[] = [
     key: "google",
     kicker: "Google Rank Tracker",
     title: "Know Your Google Position and Stay Ahead of Your Competitors",
-    body: "Add your keywords once and FreeSERP checks them every day — desktop and mobile, in any of 190+ countries, down to a single city. Positions, movement and the whole top-3 / top-10 split are on the dashboard when you open it.",
+    body: "Add your keywords once and FreeSERP checks them every day — desktop and mobile, in any of 69 countries, down to a single city. Positions, movement and the whole top-3 / top-10 split are on the dashboard when you open it.",
     points: [
       "Automated daily checks across your whole keyword set",
-      "190+ countries, city-level targeting, desktop and mobile",
+      "69 countries, city-level targeting, desktop and mobile",
       "Day-over-day movement, plus Top 3, 4–10, 11–20 and 21–100 bands",
       "Search Console clicks and impressions beside every position",
     ],
@@ -272,8 +266,8 @@ const TRACKERS: Tracker[] = [
 
 const STATS = [
   { value: "5+", label: "trackers on one credit balance" },
-  { value: "190+", label: "countries and all device types" },
-  { value: "50M+", label: "indexed search terms" },
+  { value: "69", label: "countries and all device types" },
+  { value: "100", label: "results checked per keyword" },
   { value: "100", label: "free credits a month for 3 months" },
 ];
 
@@ -360,7 +354,7 @@ const BENEFITS = [
 
 const FREE_POINTS = [
   "Google rank tracking",
-  "190+ countries, all devices",
+  "69 countries, all devices",
   "Manual checks and rank history",
   "No credit card required",
 ];

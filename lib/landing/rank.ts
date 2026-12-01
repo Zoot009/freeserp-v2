@@ -1,6 +1,7 @@
 "use client"
 
 import { BACKEND_URL } from "@/components/site/constants"
+import { turnstileHeaders } from "@/lib/turnstile"
 
 // One REAL rank for the landing page's dashboard preview.
 //
@@ -51,6 +52,7 @@ export async function fetchRealRank(
   domain: string,
   location: string | null,
   external?: AbortSignal,
+  token: string | null = null,
 ): Promise<RealRank | null> {
   if (typeof window === "undefined" || !BACKEND_URL) return null
 
@@ -63,7 +65,7 @@ export async function fetchRealRank(
   try {
     const res = await fetch(`${BACKEND_URL}/api/public/rank`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...turnstileHeaders(token) },
       body: JSON.stringify({ domain, ...(location ? { location } : null) }),
       signal: controller.signal,
     })

@@ -15,7 +15,7 @@ export const TOOLS: Tool[] = [
   { name: "AI Prompt Tracker", what: "Brand mentions in ChatGPT, Claude, Gemini, Perplexity", cost: "" },
   { name: "Google Maps Tracker", what: "A geo-grid of local rankings, block by block", cost: "35–1,475 / scan" },
   { name: "YouTube Rank Tracker", what: "Video positions, with views and age", cost: "5 / keyword" },
-  { name: "Website Audit", what: "A real browser crawl and 63 SEO rules", cost: "5 / page" },
+  { name: "Website Audit", what: "A real browser crawl and 63 SEO rules", cost: "5 / 20 pages" },
   { name: "Page Audit", what: "One URL, every issue, with an AI plan", cost: "" },
   { name: "Competitor Analysis", what: "Your page against the ones outranking it", cost: "25 / analysis" },
   { name: "AI Internal Linking", what: "Your link graph, with orphans and hubs surfaced", cost: "10 / crawl" },
@@ -85,7 +85,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Which countries and devices?",
-    a: "190+ countries, on mobile and desktop. You set the engine, the location and the device per keyword, down to a single city.",
+    a: "69 countries, on mobile and desktop. You set the engine, the location and the device per keyword, down to a single city.",
   },
   {
     q: "Why track mobile and desktop rankings separately?",
@@ -131,7 +131,7 @@ export const PLANS: Plan[] = [
     name: "Free",
     price: "$0",
     note: "100 credits a month for your first 3 months.",
-    feats: ["Google rank tracking", "190+ countries, all devices", "No credit card required"],
+    feats: ["Google rank tracking", "69 countries, all devices", "No credit card required"],
     cta: "Start free",
   },
   {

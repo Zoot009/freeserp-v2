@@ -24,7 +24,8 @@ const BENEFITS = [
   { icon: Wallet, title: "Free to try", text: "No sign-up and no credit card for the demo." },
 ];
 
-const faq = (fullSite: boolean) => [
+/** The FAQ as shown; app/ai-chat/page.tsx builds its FAQPage structured data from the same list. */
+export const faq = (fullSite: boolean) => [
   { q: "Is the demo really free?", a: "Yes. Build your chatbot and try it at no cost, with no sign-up and no credit card. If you'd like it on your website, app or WhatsApp, our team will talk you through the options." },
   {
     q: "How much of my website does it read?",

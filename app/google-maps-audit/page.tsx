@@ -97,8 +97,6 @@ export const metadata: Metadata = {
     description:
       "Audit your Google Business Profile in 50+ checks, see where you rank around your location and get a 30-day plan to climb the map.",
   },
-  // Paid-traffic destination, kept out of the index like the sibling ad pages.
-  robots: { index: false, follow: true },
 };
 
 /* ══════════════════════════════════════════════════════════════════════════

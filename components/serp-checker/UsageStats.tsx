@@ -2,8 +2,8 @@ import { Reveal } from "@/components/site/Reveal";
 import { COLORS } from "@/components/site/constants";
 
 const STATS = [
-  { v: "50M+", l: "Keywords Indexed" },
-  { v: "190+", l: "Countries Supported" },
+  { v: "100", l: "Results Per Check" },
+  { v: "69", l: "Countries Supported" },
   { v: "Live", l: "Top-100 Google Results" },
 ];
 

@@ -24,7 +24,7 @@ export function Ticker() {
           padding: "0 24px",
         }}
       >
-        50M+ Keywords · 190 Countries · Daily Updates · Free Trial Available
+        69 Countries · Top 100 Results · Desktop &amp; Mobile · 100 Free Credits a Month
       </p>
       <div
         style={{

@@ -1,6 +1,7 @@
 "use client"
 
 import { BACKEND_URL } from "@/components/site/constants"
+import { turnstileHeaders } from "@/lib/turnstile"
 
 // The one REAL number in the landing page's dashboard preview.
 //
@@ -36,11 +37,11 @@ const POLL_INTERVAL_MS = 1_500
 /** Guards a single request; the audit itself is polled, never awaited inline. */
 const REQUEST_TIMEOUT_MS = 8_000
 
-async function ask(domain: string, signal: AbortSignal): Promise<ApiResponse | null> {
+async function ask(domain: string, signal: AbortSignal, token: string | null): Promise<ApiResponse | null> {
   try {
     const res = await fetch(`${BACKEND_URL}/api/public/page-score`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...turnstileHeaders(token) },
       body: JSON.stringify({ domain }),
       signal,
     })
@@ -57,7 +58,11 @@ async function ask(domain: string, signal: AbortSignal): Promise<ApiResponse | n
  * @param onCancelled optional abort signal from the caller (e.g. the visitor
  *        closed the preview), so we stop polling a result nobody will see.
  */
-export async function fetchPageScore(domain: string, external?: AbortSignal): Promise<PageScore | null> {
+export async function fetchPageScore(
+  domain: string,
+  external?: AbortSignal,
+  token: string | null = null,
+): Promise<PageScore | null> {
   if (typeof window === "undefined" || !BACKEND_URL) return null
 
   const deadline = Date.now() + OVERALL_TIMEOUT_MS
@@ -67,7 +72,7 @@ export async function fetchPageScore(domain: string, external?: AbortSignal): Pr
 
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
-    const body = await ask(domain, controller.signal)
+    const body = await ask(domain, controller.signal, token)
     clearTimeout(timer)
 
     if (!body) return null

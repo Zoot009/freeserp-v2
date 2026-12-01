@@ -11,7 +11,7 @@
 // inside the table's own flow, so a collision is not possible.
 
 import { AppCtaLink } from "@/components/site/AppCtaLink";
-import { CREDIT_PLANS, planSlug } from "./PricingPlans";
+import { CREDIT_PLANS, FREE_CREDITS, planSlug } from "./PricingPlans";
 
 type Cell = string | number | boolean;
 
@@ -20,18 +20,27 @@ interface CompareRow {
   /** What it draws from the shared balance, shown as a quiet tag. */
   tag?: string;
   /** Free, then one per plan in CREDIT_PLANS order. */
-  values: [Cell, Cell, Cell, Cell];
+  values: Cell[];
 }
 
+/** A plan's value from its credits, as a "low–high" range across Agency's sizes. */
+const perPlan = (f: (credits: number) => number) =>
+  CREDIT_PLANS.map((p) => {
+    const fmt = (c: number) => f(c).toLocaleString("en-US");
+    return p.sizes ? `${fmt(p.sizes[0]!.credits)}–${fmt(p.sizes.at(-1)!.credits)}` : fmt(p.credits);
+  });
+
 // Every value has to be true of the product. This is the one page element people
-// screenshot and hold you to.
+// screenshot and hold you to. The credit rows come from CREDIT_PLANS, so they
+// follow the plan cards above instead of being typed twice.
 const SECTIONS: { title: string; rows: CompareRow[] }[] = [
   {
     title: "Credits",
     rows: [
-      { feature: "Credits per month", values: [100, 120, "1,000", "3,000–9,000"] },
-      { feature: "Rank checks", tag: "5 credits each", values: [20, 24, 200, "600–1,800"] },
-      { feature: "Keywords tracked daily", tag: "for a full month", values: [false, false, 6, "20–60"] },
+      { feature: "Credits per month", values: [FREE_CREDITS, ...perPlan((c) => c)] },
+      { feature: "Rank checks", tag: "5 credits each", values: [FREE_CREDITS / 5, ...perPlan((c) => c / 5)] },
+      // A keyword checked every day for 30 days is 150 credits.
+      { feature: "Keywords tracked daily", tag: "for a full month", values: [false, ...perPlan((c) => Math.floor(c / 150))] },
       { feature: "Top up any amount", tag: "from $5, lasts a month", values: [false, true, true, true] },
       { feature: "Available for", values: ["3 months", "Ongoing", "Ongoing", "Ongoing"] },
     ],
@@ -46,16 +55,16 @@ const SECTIONS: { title: string; rows: CompareRow[] }[] = [
       { feature: "AI visibility tracking", tag: "5–35 / answer", values: [false, true, true, true] },
       { feature: "All Keywords view", tag: "free", values: [true, true, true, true] },
       { feature: "Automated recurring checks", values: [false, true, true, true] },
-      { feature: "190+ countries, all devices", values: [true, true, true, true] },
-      { feature: "Keywords per project", values: [10, "Unlimited", "Unlimited", "Unlimited"] },
-    ],
+      { feature: "69 countries, all devices", values: [true, true, true, true] },
+      { feature: "Projects", values: [1, 50, 50, 50] },
+      { feature: "Keywords per project", values: ["Unlimited", "Unlimited", "Unlimited", "Unlimited"] },    ],
   },
   {
     title: "Research and audits",
     rows: [
       { feature: "Keyword Magic Tool", tag: "35–190 / search", values: [false, true, true, true] },
       { feature: "Rows per keyword search", values: [false, "1,000", "1,000", "1,000"] },
-      { feature: "Website Audit", tag: "5 / page", values: [false, true, true, true] },
+      { feature: "Website Audit", tag: "5 / 20 pages", values: [false, true, true, true] },
       { feature: "Page Audit", tag: "5 / audit", values: [false, true, true, true] },
       { feature: "AEO & GEO Audit", tag: "105–1,545 / audit", values: [false, true, true, true] },
       { feature: "Google Maps Audit", tag: "95 / audit", values: [false, true, true, true] },

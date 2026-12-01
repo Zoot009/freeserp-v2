@@ -109,13 +109,6 @@ export const metadata: Metadata = {
     description:
       "Track AI visibility for GEO and AEO: mentions, citations, prominence and share of voice on every platform. Plans from $9/month.",
   },
-  // Paid-traffic destination, kept out of the index on purpose, exactly as
-  // /audit-suite and /tracking-suite are: it restates the home page and the
-  // tool pages, and letting Google choose between them is how a site ends up
-  // ranking its ad copy instead of its content. Google Ads does not require an
-  // indexed landing page. Flip `index` to true (and add the route to
-  // app/sitemap.ts) if this is ever repurposed for organic search.
-  robots: { index: false, follow: true },
 };
 
 /* ══════════════════════════════════════════════════════════════════════════

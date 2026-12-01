@@ -69,6 +69,9 @@ export const LITE_PLAN = { slug: "lite-annual", label: "Lite", annual: 1, credit
 /** The free plan lasts this long (backend credits.refill FREE_PLAN_MONTHS). */
 export const FREE_MONTHS = 3;
 
+/** Free credits a month (backend credits/catalog.ts free:monthly). */
+export const FREE_CREDITS = 100;
+
 /** Any amount in range, subscribers only, lasts a month (backend catalog TOPUP). */
 // Mirrors TOPUP in the backend's credits/catalog.ts, which is what is charged.
 export const TOPUP = { min: 5, creditsPerDollar: 10, presets: [5, 100, 200, 500, 1_000] };
@@ -84,7 +87,7 @@ export function whatItBuys(credits: number): string[] {
       [5, "rank checks"],
       [150, "keywords tracked daily"],
       [415, "local map grid scans"], // an 11×11 grid
-      [500, "100-page site audits"], // 5 credits a page
+      [25, "100-page site audits"], // 5 credits per 20 pages
     ] as const
   )
     .filter(([cost]) => credits >= cost) // "0 site audits" is not a selling point

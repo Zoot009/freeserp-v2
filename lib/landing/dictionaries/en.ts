@@ -17,7 +17,7 @@ const en: Dictionary = {
       "Find the keywords and competitors impacting your search visibility — and outrank them fast, with daily updates.",
     inputPlaceholder: "Enter your domain",
     ctaButton: "Check rankings free",
-    disclaimer: "Free to start · 5 SERP checks a day · No credit card required",
+    disclaimer: "Free to start · No credit card required",
     liveDemo: "Live demo",
     demoAlt:
       "FreeSerp product demo: entering a domain and keyword to check search rankings",
@@ -76,9 +76,9 @@ const en: Dictionary = {
     modalTitle: "Your {domain} dashboard is ready",
     modalSubtitle:
       "Create your free account to run a live check and see your real Google positions.",
-    modalPoint1: "Track unlimited keywords, updated daily",
+    modalPoint1: "100 free credits a month for your first 3 months",
     modalPoint2: "See exactly who outranks you, and where",
-    modalPoint3: "Page and keyword scores for every URL",
+    modalPoint3: "Rank history for every keyword you add",
     modalCta: "Sign up free to unlock",
     modalNote: "Free to start · No credit card required",
     modalDismiss: "Keep looking around",
@@ -87,7 +87,7 @@ const en: Dictionary = {
     scanSub: "Crawled {domain}",
   },
   logoStrip: {
-    trustLine: "2M+ marketers already track with FreeSERP",
+    trustLine: "Live Google rankings for SEOs, marketers and agencies",
     heading: "See where you rank in google search",
     steps: [
       {
@@ -121,7 +121,7 @@ const en: Dictionary = {
       { label: "New", val: "12", color: "#f59e0b" },
       { label: "Lost", val: "5", color: "#9aa2b5" },
     ],
-    heading: "Track 50M+ keywords across 190+ countries",
+    heading: "Track your keywords across 69 countries",
     bullets: [
       "See your visibility score and top-10 coverage side by side",
       "Benchmark your positions against competitors on every shared keyword",
@@ -170,18 +170,18 @@ const en: Dictionary = {
     ],
   },
   stats: {
-    headingLine1: "Marketers all over the world",
-    headingLine2: "trust FreeSERP",
+    headingLine1: "Real Google rankings,",
+    headingLine2: "checked live",
     items: [
       {
-        n: "50M+",
-        bold: "Keywords indexed",
-        rest: "across every major search engine",
+        n: "100",
+        bold: "Results per check",
+        rest: "the full top 100 for every keyword",
       },
       {
-        n: "190+",
+        n: "69",
         bold: "Countries & devices",
-        rest: "with city-level targeting",
+        rest: "desktop and mobile in each",
       },
       {
         n: "2 min",
@@ -198,8 +198,7 @@ const en: Dictionary = {
   },
   urgency: {
     countdownLabel: "New month starts in",
-    momentumLine: "{count}+ SERP checks run in the last 24 hours",
-    momentumFallback: "1,000+",
+    momentumLine: "{count} SERP checks run in the last 24 hours",
   },
   testimonial: {
     quote:
@@ -210,19 +209,19 @@ const en: Dictionary = {
     stat1Label: "ranking wins",
     stat2Val: "^336%",
     stat2Label: "keyword visibility growth",
-    stat3Val: "Millions",
-    stat3Label: "of ranks tracked",
+    stat3Val: "30,000+",
+    stat3Label: "rank checks run",
   },
   finalCta: {
     heading: "Check your rankings now",
     body: "Search plays by new rules. Most sites don't know where they stand. Find out before it costs you traffic.",
     button: "Start free",
     badges: [
-      "#1 RANK TRACKER",
-      "#1 SERP CHECKER",
-      "BEST VALUE SEO TOOL",
-      "BEST FREE TIER 2026",
-      "TOP RATED BY USERS",
+      "FREE TO START",
+      "NO CREDIT CARD",
+      "69 COUNTRIES",
+      "DESKTOP & MOBILE",
+      "TOP 100 RESULTS",
     ],
     copyright: "© 2026 FreeSERP. All rights reserved.",
     legal: "Legal Info",

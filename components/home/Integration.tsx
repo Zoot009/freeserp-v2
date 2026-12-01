@@ -82,7 +82,7 @@ export function Integration() {
                 margin: "20px 0 16px",
               }}
             >
-              50M+ keywords across 190+ countries
+              Live Google rankings in 69 countries
             </h2>
             <p
               style={{
@@ -94,7 +94,7 @@ export function Integration() {
                 opacity: 0.85,
               }}
             >
-              Real-time Google SERP data, daily rank updates, and city-level targeting — free to start.
+              Real-time Google SERP data and rank tracking down to a single city — free to start.
             </p>
             <a
               href="/serp-checker"

@@ -34,11 +34,11 @@ const tracker = (kicker: string) => TRACKERS.find((t) => t.kicker === kicker)!;
 const COMMON_FAQS = [
   {
     q: "Is there a free plan?",
-    a: "Yes. The free plan covers Google rank tracking with 100 credits a month for your first 3 months, with no credit card. Every other tool comes with any paid plan, from $9/month.",
+    a: "Yes. The free plan covers Google rank tracking with 100 credits a month for your first 3 months, with no credit card. The SERP checker on freeserp.com needs no account at all (2 free checks a day). Every other tool comes with any paid plan, from $9/month.",
   },
   {
     q: "Do I need a separate subscription for this tool?",
-    a: "No. Every FreeSERP tool draws from the same credit balance. The free plan's credits cover Google rank tracking; everything else — the SERP checker, site audits, competitor analysis, keyword research, the keyword score checker, internal link analysis, AEO & GEO audits and Google Maps audits — needs a paid plan.",
+    a: "No. Every FreeSERP tool draws from the same credit balance. The free plan's credits cover Google rank tracking, and the SERP checker on freeserp.com is free without an account. Everything else — site audits, competitor analysis, keyword research, the keyword score checker, internal link analysis, AEO & GEO audits, Google Maps audits and Quick SERP lookups in the app — needs a paid plan.",
   },
 ];
 
@@ -234,7 +234,7 @@ export const TOOL_PAGES = {
       },
       {
         q: "How much does a website audit cost?",
-        a: "5 credits per page crawled, so a 100-page crawl costs 500 credits.",
+        a: "5 credits per 20 pages crawled, with a minimum of 20, so a 100-page crawl costs 25 credits.",
       },
       {
         q: "Can I share the report?",
@@ -399,7 +399,7 @@ export const TOOL_PAGES = {
       },
       {
         q: "Is the keyword research tool free?",
-        a: "No. It comes with any paid plan and runs on your credits; the free plan covers Google rank tracking only.",
+        a: "No. It comes with any paid plan and runs on your credits. The free plan covers Google rank tracking, and the SERP checker on freeserp.com is free without an account.",
       },
       {
         q: "How much does a search cost?",

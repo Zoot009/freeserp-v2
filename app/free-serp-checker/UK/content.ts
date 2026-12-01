@@ -82,7 +82,7 @@ export const content = {
     freeserpPoints: [
       "Check rankings instantly",
       "Simple workflow",
-      "190+ countries",
+      "69 countries",
       "Desktop & mobile",
       "Top 100 results",
       "Free monthly credits",
@@ -99,7 +99,7 @@ export const content = {
       { tier: "International", example: "best accounting software" },
     ],
     outro:
-      "Search visibility can change depending on where and how your audience searches. FreeSERP lets you check the markets and devices that matter to your business.",
+      "Search visibility can change depending on where and how your audience searches. The quick check shows the national results for your country and device; to follow a city or region, add the keyword to a rank tracking project and set its location there.",
     map: {
       alt: "Map of the United Kingdom: a local pin on Manchester, a regional catchment ring around London, the national outline, and dashed rings reaching past the coast for international search.",
       localPin: "Manchester",
@@ -125,7 +125,7 @@ export const content = {
     },
   },
   logoStrip: {
-    trustLine: "2M+ marketers already track with FreeSERP",
+    trustLine: "Live Google rankings for SEOs, marketers and agencies",
     heading: "See where you rank in google search",
     steps: [
       {
@@ -159,7 +159,7 @@ export const content = {
       { label: "New", val: "12", color: "#f59e0b" },
       { label: "Lost", val: "5", color: "#9aa2b5" },
     ],
-    heading: "Track 50M+ keywords across 190+ countries",
+    heading: "Track your keywords across 69 countries",
     bullets: [
       "See your visibility score and top-10 coverage side by side",
       "Benchmark your positions against competitors on every shared keyword",
@@ -208,18 +208,18 @@ export const content = {
     ],
   },
   stats: {
-    headingLine1: "Marketers all over the world",
-    headingLine2: "trust FreeSERP",
+    headingLine1: "Real Google rankings,",
+    headingLine2: "checked live",
     items: [
       {
-        n: "50M+",
-        bold: "Keywords indexed",
-        rest: "across every major search engine",
+        n: "100",
+        bold: "Results per check",
+        rest: "the full top 100 for every keyword",
       },
       {
-        n: "190+",
+        n: "69",
         bold: "Countries & devices",
-        rest: "with city-level targeting",
+        rest: "desktop and mobile in each",
       },
       {
         n: "2 min",
@@ -237,19 +237,19 @@ export const content = {
     stat1Label: "ranking wins",
     stat2Val: "^336%",
     stat2Label: "keyword visibility growth",
-    stat3Val: "Millions",
-    stat3Label: "of ranks tracked",
+    stat3Val: "30,000+",
+    stat3Label: "rank checks run",
   },
   finalCta: {
     heading: "Check your rankings now",
     body: "Search plays by new rules. Most sites don't know where they stand. Find out before it costs you traffic.",
     button: "Start free",
     badges: [
-      "#1 RANK TRACKER",
-      "#1 SERP CHECKER",
-      "BEST VALUE SEO TOOL",
-      "BEST FREE TIER 2026",
-      "TOP RATED BY USERS",
+      "FREE TO START",
+      "NO CREDIT CARD",
+      "69 COUNTRIES",
+      "DESKTOP & MOBILE",
+      "TOP 100 RESULTS",
     ],
     copyright: "© 2026 FreeSERP. All rights reserved.",
     legal: "Legal Info",

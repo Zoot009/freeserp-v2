@@ -17,7 +17,7 @@ const nl: Dictionary = {
       "Vind de zoekwoorden en concurrenten die je zichtbaarheid in zoekmachines beïnvloeden, en overtref ze snel met dagelijkse updates.",
     inputPlaceholder: "Voer je domein in",
     ctaButton: "Gratis rankings checken",
-    disclaimer: "Gratis starten · 5 SERP-checks per dag · Geen creditcard nodig",
+    disclaimer: "Gratis starten · Geen creditcard nodig",
     liveDemo: "Live demo",
     demoAlt:
       "FreeSerp productdemo: een domein en zoekwoord invoeren om zoekresultaten te controleren",
@@ -76,9 +76,9 @@ const nl: Dictionary = {
     modalTitle: "Je {domain}-dashboard is klaar",
     modalSubtitle:
       "Maak je gratis account aan om een echte controle uit te voeren en je werkelijke posities in Google te zien.",
-    modalPoint1: "Volg onbeperkt zoekwoorden, dagelijks bijgewerkt",
+    modalPoint1: "100 gratis credits per maand in je eerste 3 maanden",
     modalPoint2: "Zie precies wie je voorbijstreeft, en waar",
-    modalPoint3: "Pagina- en zoekwoordscores voor elke URL",
+    modalPoint3: "Positiegeschiedenis voor elk zoekwoord dat je toevoegt",
     modalCta: "Meld je gratis aan om te ontgrendelen",
     modalNote: "Gratis starten · Geen creditcard nodig",
     modalDismiss: "Verder rondkijken",
@@ -88,7 +88,7 @@ const nl: Dictionary = {
     scanSub: "{domain} gecrawld",
   },
   logoStrip: {
-    trustLine: "2M+ marketeers vertrouwen al op FreeSERP",
+    trustLine: "Live Google-posities voor SEO'ers, marketeers en bureaus",
     heading: "Bekijk je positie in Google-zoekresultaten",
     steps: [
       {
@@ -122,7 +122,7 @@ const nl: Dictionary = {
       { label: "Nieuw", val: "12", color: "#f59e0b" },
       { label: "Verloren", val: "5", color: "#9aa2b5" },
     ],
-    heading: "Volg 50M+ zoekwoorden in 190+ landen",
+    heading: "Volg je zoekwoorden in 69 landen",
     bullets: [
       "Bekijk je zichtbaarheidsscore en top-10-dekking naast elkaar",
       "Vergelijk je posities met concurrenten op elk gedeeld zoekwoord",
@@ -171,18 +171,18 @@ const nl: Dictionary = {
     ],
   },
   stats: {
-    headingLine1: "Marketeers over de hele wereld",
-    headingLine2: "vertrouwen op FreeSERP",
+    headingLine1: "Echte Google-posities,",
+    headingLine2: "live gecontroleerd",
     items: [
       {
-        n: "50M+",
-        bold: "Geïndexeerde zoekwoorden",
-        rest: "op elke grote zoekmachine",
+        n: "100",
+        bold: "Resultaten per check",
+        rest: "de volledige top 100 voor elk zoekwoord",
       },
       {
-        n: "190+",
+        n: "69",
         bold: "Landen en apparaten",
-        rest: "met targeting op stadsniveau",
+        rest: "desktop en mobiel in elk land",
       },
       {
         n: "2 min",
@@ -199,8 +199,7 @@ const nl: Dictionary = {
   },
   urgency: {
     countdownLabel: "Nieuwe maand begint over",
-    momentumLine: "{count}+ SERP-checks uitgevoerd in de laatste 24 uur",
-    momentumFallback: "1000+",
+    momentumLine: "{count} SERP-checks uitgevoerd in de laatste 24 uur",
   },
   testimonial: {
     quote:
@@ -211,19 +210,19 @@ const nl: Dictionary = {
     stat1Label: "ranking-overwinningen",
     stat2Val: "^336%",
     stat2Label: "groei in zoekwoordzichtbaarheid",
-    stat3Val: "Miljoenen",
-    stat3Label: "gevolgde posities",
+    stat3Val: "30.000+",
+    stat3Label: "rankingchecks uitgevoerd",
   },
   finalCta: {
     heading: "Check je rankings nu",
     body: "Zoeken volgt nieuwe regels. De meeste sites weten niet waar ze staan. Ontdek het voordat het je verkeer kost.",
     button: "Gratis starten",
     badges: [
-      "#1 RANKING TRACKER",
-      "#1 SERP CHECKER",
-      "BESTE PRIJS-KWALITEIT SEO-TOOL",
-      "BESTE GRATIS PLAN 2026",
-      "HOOGST GEWAARDEERD DOOR GEBRUIKERS",
+      "GRATIS STARTEN",
+      "GEEN CREDITCARD",
+      "69 LANDEN",
+      "DESKTOP EN MOBIEL",
+      "TOP 100 RESULTATEN",
     ],
     copyright: "© 2026 FreeSERP. Alle rechten voorbehouden.",
     legal: "Juridische informatie",

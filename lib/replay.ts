@@ -7,7 +7,7 @@
 "use client"
 
 import type { eventWithTime } from "rrweb"
-import { getVisitorId } from "@/lib/utm"
+import { trackingQuery, getVisitorId } from "@/lib/utm"
 import { getSessionId } from "@/lib/analytics"
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || ""
@@ -23,7 +23,7 @@ let initialized = false
 
 function send(useBeacon: boolean) {
   if (!BACKEND_URL || buffer.length === 0) return
-  const url = `${BACKEND_URL}/api/events/replay`
+  const url = `${BACKEND_URL}/api/events/replay${trackingQuery()}`
   const events = buffer.splice(0, buffer.length)
   const body = JSON.stringify({ visitorId: getVisitorId(), sessionId: getSessionId(), source: "marketing", events })
 

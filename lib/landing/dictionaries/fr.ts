@@ -17,7 +17,7 @@ const fr: Dictionary = {
       "Trouvez les mots-clés et concurrents qui impactent votre visibilité dans les moteurs de recherche, et devancez-les rapidement grâce à des mises à jour quotidiennes.",
     inputPlaceholder: "Entrez votre domaine",
     ctaButton: "Vérifier gratuitement mon classement",
-    disclaimer: "Gratuit pour commencer · 5 vérifications SERP par jour · Sans carte bancaire",
+    disclaimer: "Gratuit pour commencer · Sans carte bancaire",
     liveDemo: "Démo en direct",
     demoAlt:
       "Démonstration FreeSerp : saisie d'un domaine et d'un mot-clé pour vérifier le classement dans les résultats de recherche",
@@ -76,9 +76,9 @@ const fr: Dictionary = {
     modalTitle: "Votre tableau de bord {domain} est prêt",
     modalSubtitle:
       "Créez votre compte gratuit pour lancer une analyse réelle et voir vos positions réelles sur Google.",
-    modalPoint1: "Suivez des mots-clés illimités, mis à jour chaque jour",
+    modalPoint1: "100 crédits gratuits par mois pendant vos 3 premiers mois",
     modalPoint2: "Voyez précisément qui vous devance, et où",
-    modalPoint3: "Scores de page et de mot-clé pour chaque URL",
+    modalPoint3: "L'historique de position de chaque mot-clé ajouté",
     modalCta: "Inscrivez-vous gratuitement pour débloquer",
     modalNote: "Gratuit pour commencer · Sans carte bancaire",
     modalDismiss: "Continuer à explorer",
@@ -88,7 +88,7 @@ const fr: Dictionary = {
     scanSub: "{domain} exploré",
   },
   logoStrip: {
-    trustLine: "Plus de 2M de marketeurs font déjà confiance à FreeSERP",
+    trustLine: "Des positions Google en direct pour les SEO, marketeurs et agences",
     heading: "Découvrez votre classement sur Google",
     steps: [
       {
@@ -122,7 +122,7 @@ const fr: Dictionary = {
       { label: "Nouveaux", val: "12", color: "#f59e0b" },
       { label: "Perdus", val: "5", color: "#9aa2b5" },
     ],
-    heading: "Suivez plus de 50M de mots-clés dans plus de 190 pays",
+    heading: "Suivez vos mots-clés dans 69 pays",
     bullets: [
       "Consultez votre score de visibilité et votre couverture du top 10 côte à côte",
       "Comparez vos positions à celles de la concurrence sur chaque mot-clé partagé",
@@ -171,18 +171,18 @@ const fr: Dictionary = {
     ],
   },
   stats: {
-    headingLine1: "Des marketeurs du monde entier",
-    headingLine2: "font confiance à FreeSERP",
+    headingLine1: "De vraies positions Google,",
+    headingLine2: "vérifiées en direct",
     items: [
       {
-        n: "50M+",
-        bold: "Mots-clés indexés",
-        rest: "sur tous les principaux moteurs de recherche",
+        n: "100",
+        bold: "Résultats par vérification",
+        rest: "le top 100 complet pour chaque mot-clé",
       },
       {
-        n: "190+",
+        n: "69",
         bold: "Pays et appareils",
-        rest: "avec ciblage au niveau de la ville",
+        rest: "ordinateur et mobile dans chacun",
       },
       {
         n: "2 min",
@@ -199,8 +199,7 @@ const fr: Dictionary = {
   },
   urgency: {
     countdownLabel: "Le nouveau mois commence dans",
-    momentumLine: "{count}+ vérifications SERP effectuées ces dernières 24 heures",
-    momentumFallback: "1000+",
+    momentumLine: "{count} vérifications SERP effectuées ces dernières 24 heures",
   },
   testimonial: {
     quote:
@@ -211,19 +210,19 @@ const fr: Dictionary = {
     stat1Label: "de gains de classement",
     stat2Val: "^336%",
     stat2Label: "de croissance de visibilité des mots-clés",
-    stat3Val: "Millions",
-    stat3Label: "de positions suivies",
+    stat3Val: "30 000+",
+    stat3Label: "vérifications de position",
   },
   finalCta: {
     heading: "Vérifiez votre classement maintenant",
     body: "La recherche obéit à de nouvelles règles. La plupart des sites ignorent où ils en sont. Découvrez-le avant que cela ne vous coûte du trafic.",
     button: "Commencer gratuitement",
     badges: [
-      "N°1 DU SUIVI DE CLASSEMENT",
-      "N°1 DES VÉRIFICATEURS SERP",
-      "MEILLEUR RAPPORT QUALITÉ-PRIX SEO",
-      "MEILLEURE OFFRE GRATUITE 2026",
-      "LE MIEUX NOTÉ PAR LES UTILISATEURS",
+      "GRATUIT POUR COMMENCER",
+      "SANS CARTE BANCAIRE",
+      "69 PAYS",
+      "ORDINATEUR ET MOBILE",
+      "TOP 100 RÉSULTATS",
     ],
     copyright: "© 2026 FreeSERP. Tous droits réservés.",
     legal: "Mentions légales",

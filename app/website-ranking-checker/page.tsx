@@ -19,7 +19,7 @@ import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
 
 const PAGE_URL = "https://freeserp.com/website-ranking-checker";
 const DESCRIPTION =
-  "Check where your website ranks on Google for any keyword, country and device. See your exact top-100 position, who outranks you and how to climb higher.";
+  "Check your website rankings on Google with FreeSERP's free website ranking checker. Find keyword positions and monitor your search visibility.";
 
 export const metadata: Metadata = {
   title: "Website Ranking Checker — Where Does My Site Rank? | FreeSERP",
@@ -58,7 +58,7 @@ export default function WebsiteRankingCheckerPage() {
       <DemoSection title="Click a keyword, see its history">
         <RankTrackerDemo />
       </DemoSection>
-      <Steps />
+      <Steps title="How the Free Website Ranking Checker Works" />
       <WhyChecker />
       <WhoUses />
       <SampleReport {...SAMPLE_REPORTS.rank} />

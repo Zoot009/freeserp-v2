@@ -13,7 +13,7 @@ function formatDate(iso?: string) {
 export function PostCard({ post }: { post: BlogPost }) {
   return (
     <Link
-      href={`/blog/${post.slug.current}`}
+      href={`/blog/${post.slug.current.toLowerCase()}`}
       className="fs-card fs-blog-card"
       style={{
         display: "flex",

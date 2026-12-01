@@ -55,7 +55,7 @@ const EN: RankTrackerCopy = {
   meta: {
     title: "Free Rank Tracker — Track Keyword Positions Daily | FreeSERP",
     description:
-      "Track Google keyword rankings daily by country, city and device. Follow SERP features, competitors and ranking history with alerts. 100 free credits a month for your first 3 months.",
+      "Track your Google keyword rankings daily with FreeSERP's free rank tracker. Monitor position changes, keyword performance and search visibility.",
     keywords:
       "rank tracker, free rank tracker, keyword rank tracker, keyword position tracking, Google rank tracker, local rank tracker, mobile rank tracker, competitor rank tracking, SERP feature tracking, ranking history",
   },
@@ -116,7 +116,7 @@ const EN: RankTrackerCopy = {
       },
       {
         q: "Is the rank tracker really free?",
-        a: "Yes — the free plan gives you 100 credits a month for your first 3 months with no credit card, and five credits check one keyword, so that is 20 rank checks a month. When you need more, plans start at $9/month and unlock the rest of FreeSERP — site audits, local map grid scans, keyword research and competitor analysis, all on the same balance. Saved rank tracking projects are limited to 10 keywords per project on the free plan; paid plans get unlimited keywords per project.",
+        a: "Yes — the free plan gives you 100 credits a month for your first 3 months with no credit card, and five credits check one keyword, so that is 20 rank checks a month. When you need more, plans start at $9/month and unlock the rest of FreeSERP — site audits, local map grid scans, keyword research and competitor analysis, all on the same balance. The free plan has one project with unlimited keywords and up to 10 manual checks a day; paid plans add more projects and scheduled daily checks.",
       },
       {
         q: "How accurate is the rank tracking data?",
@@ -196,7 +196,7 @@ const ES: RankTrackerCopy = {
   meta: {
     title: "Rank Tracker Gratis — Seguimiento de posiciones en Google | FreeSERP",
     description:
-      "Rank tracker gratis: sigue tus posiciones en Google cada día por país, ciudad y dispositivo. Funciones de la SERP, competidores e historial con alertas. 100 créditos gratis al mes durante 3 meses.",
+      "Sigue tus posiciones en Google cada día con el rank tracker gratis de FreeSERP. Controla cambios de posición, rendimiento de palabras clave y visibilidad.",
     keywords:
       "rank tracker gratis, rank tracker, seguimiento de posiciones gratis, rastreador de posiciones, posicionamiento en Google gratis, comprobar posición en Google, seguimiento de keywords, rank tracker local, posiciones de la competencia",
   },
@@ -281,7 +281,7 @@ const ES: RankTrackerCopy = {
     items: [
       { q: "¿Qué es el seguimiento de posiciones?", a: "Es vigilar los puestos que ocupan tus páginas en los resultados orgánicos de Google para las palabras clave que te importan, comprobados una y otra vez. Un buen rank tracker guarda cada posición por país, ciudad y dispositivo, anota qué URL posiciona y qué funciones de la SERP aparecen, y conserva el historial para que relaciones los cambios con tus mejoras, la competencia o las actualizaciones del algoritmo." },
       { q: "¿Cómo compruebo la posición de una palabra clave en Google?", a: "Buscar tú mismo no es fiable — incluso en una ventana privada Google adapta los resultados a tu ubicación y dispositivo, y solo ves una página cada vez. En su lugar, escribe tu dominio y tu palabra clave en el comprobador de arriba, elige país y dispositivo y pulsa Comprobar posiciones. Verás tu posición exacta en el top 100 con una búsqueda sin personalizar. Para seguirla en el tiempo, guárdala en un proyecto." },
-      { q: "¿El rank tracker es gratis de verdad?", a: "Sí — el plan gratis te da 100 créditos al mes durante tus 3 primeros meses, sin tarjeta, y cada comprobación de una palabra clave cuesta cinco créditos, así que son 20 comprobaciones al mes. Si necesitas más, los planes empiezan en 9 $/mes y desbloquean el resto de FreeSERP — auditorías web, escaneos de mapas locales, investigación de palabras clave y análisis de competidores, todo con el mismo saldo. En el plan gratis, cada proyecto de seguimiento admite 10 palabras clave; los planes de pago no tienen límite por proyecto." },
+      { q: "¿El rank tracker es gratis de verdad?", a: "Sí — el plan gratis te da 100 créditos al mes durante tus 3 primeros meses, sin tarjeta, y cada comprobación de una palabra clave cuesta cinco créditos, así que son 20 comprobaciones al mes. Si necesitas más, los planes empiezan en 9 $/mes y desbloquean el resto de FreeSERP — auditorías web, escaneos de mapas locales, investigación de palabras clave y análisis de competidores, todo con el mismo saldo. El plan gratis incluye un proyecto con palabras clave ilimitadas y hasta 10 comprobaciones manuales al día; los planes de pago añaden más proyectos y comprobaciones diarias automáticas." },
       { q: "¿Qué tan precisos son los datos?", a: "El rank tracker obtiene resultados en vivo y sin personalizar desde una IP limpia en la ubicación que eliges. No estimamos ni extrapolamos posiciones: cada posición es una búsqueda real que el tracker hizo en el momento de la comprobación." },
       { q: "¿Cómo sigo las posiciones locales?", a: "Las comprobaciones puntuales son a nivel de país — elige el mercado en el desplegable. Para SEO local, crea un proyecto y pon como ubicación la ciudad donde trabajas; cada comprobación de ese proyecto reflejará lo que ven quienes buscan en esa ciudad. Usa un proyecto por ubicación si trabajas en varias ciudades." },
       { q: "¿Por qué mis posiciones en móvil y ordenador son distintas?", a: "Google crea páginas de resultados distintas para cada dispositivo, y en móvil suelen aparecer más funciones de la SERP y resultados locales por encima de los orgánicos. Por eso una misma palabra clave puede estar unos puestos más arriba o más abajo en móvil. Cambia el botón de dispositivo antes de cada comprobación y sigue ambos para las palabras clave con tráfico móvil importante." },
@@ -336,7 +336,7 @@ const PT: RankTrackerCopy = {
   meta: {
     title: "Rank Tracker Grátis — Monitore suas posições no Google | FreeSERP",
     description:
-      "Rank tracker grátis: acompanhe suas posições no Google todos os dias por país, cidade e dispositivo. Recursos da SERP, concorrentes e histórico com alertas. 100 créditos grátis por mês nos primeiros 3 meses.",
+      "Acompanhe suas posições no Google todos os dias com o rank tracker grátis do FreeSERP. Monitore mudanças de posição, desempenho e visibilidade.",
     keywords:
       "rank tracker grátis, rank tracker gratis, monitoramento de posições grátis, rastreador de posições, posição no Google grátis, verificar posição no Google, monitorar palavras-chave, rank tracker local, posições dos concorrentes",
   },
@@ -421,7 +421,7 @@ const PT: RankTrackerCopy = {
     items: [
       { q: "O que é monitoramento de posições?", a: "É acompanhar as posições que suas páginas ocupam nos resultados orgânicos do Google para as palavras-chave que importam, verificadas repetidamente ao longo do tempo. Um bom rank tracker registra cada posição por país, cidade e dispositivo, anota qual URL está posicionando e quais recursos da SERP aparecem, e guarda o histórico para você ligar as mudanças às suas melhorias, à concorrência ou às atualizações do algoritmo." },
       { q: "Como vejo a posição de uma palavra-chave no Google?", a: "Pesquisar você mesmo não é confiável — mesmo numa janela anônima, o Google adapta os resultados à sua localização e dispositivo, e você só vê uma página por vez. Em vez disso, digite seu domínio e a palavra-chave no verificador acima, escolha país e dispositivo e clique em Verificar posições. Você vê sua posição exata no top 100 com uma busca sem personalização. Para continuar acompanhando, salve a palavra-chave num projeto." },
-      { q: "O rank tracker é grátis mesmo?", a: "Sim — o plano grátis dá 100 créditos por mês nos seus 3 primeiros meses, sem cartão, e cada verificação de uma palavra-chave custa cinco créditos, ou seja, 20 verificações por mês. Quando precisar de mais, os planos começam em US$ 9/mês e liberam o resto do FreeSERP — auditorias de site, varreduras de mapas locais, pesquisa de palavras-chave e análise de concorrentes, tudo com o mesmo saldo. No plano grátis, cada projeto de monitoramento aceita 10 palavras-chave; os planos pagos não têm limite por projeto." },
+      { q: "O rank tracker é grátis mesmo?", a: "Sim — o plano grátis dá 100 créditos por mês nos seus 3 primeiros meses, sem cartão, e cada verificação de uma palavra-chave custa cinco créditos, ou seja, 20 verificações por mês. Quando precisar de mais, os planos começam em US$ 9/mês e liberam o resto do FreeSERP — auditorias de site, varreduras de mapas locais, pesquisa de palavras-chave e análise de concorrentes, tudo com o mesmo saldo. O plano grátis inclui um projeto com palavras-chave ilimitadas e até 10 verificações manuais por dia; os planos pagos adicionam mais projetos e verificações diárias automáticas." },
       { q: "Os dados de posição são precisos?", a: "O rank tracker busca resultados ao vivo e sem personalização a partir de um IP limpo na localização que você escolher. Não estimamos nem extrapolamos posições: cada posição é uma busca real feita pelo tracker no momento da verificação." },
       { q: "Como acompanho posições locais?", a: "As verificações avulsas são por país — escolha o mercado no menu de localização. Para SEO local, crie um projeto e defina como localização a cidade que você atende; cada verificação desse projeto vai refletir o que as pessoas dessa cidade veem. Use um projeto por localização se atende várias cidades." },
       { q: "Por que minhas posições no celular e no computador são diferentes?", a: "O Google monta páginas de resultados separadas para cada dispositivo, e no celular costumam aparecer mais recursos da SERP e resultados locais acima dos orgânicos. Por isso a mesma palavra-chave pode ficar algumas posições acima ou abaixo no celular. Troque o botão de dispositivo antes de cada verificação e acompanhe os dois para palavras-chave com tráfego móvel relevante." },

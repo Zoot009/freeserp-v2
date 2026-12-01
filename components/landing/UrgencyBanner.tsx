@@ -7,7 +7,6 @@ import { renderTemplate } from "@/lib/landing/template";
 type UrgencyDict = {
   countdownLabel: string;
   momentumLine: string;
-  momentumFallback: string;
 };
 
 function msUntilNextUtcMonth(): number {
@@ -32,8 +31,8 @@ function formatCountdown(ms: number): string {
  * on load). Countdown is deliberately neutral (no claimed deadline/consequence,
  * since no real backend mechanic resets monthly) — persuasion comes from the
  * genuinely live momentum stat beside it, not an invented offer. SSR/first paint
- * show only the static momentum fallback; the ticking countdown and live number
- * are a post-mount enhancement, so there's no hydration mismatch.
+ * show neither; the ticking countdown and live number are a post-mount
+ * enhancement, so there's no hydration mismatch.
  */
 export default function UrgencyBanner({ dict }: { dict: UrgencyDict }) {
   const [mounted, setMounted] = useState(false);
@@ -56,16 +55,20 @@ export default function UrgencyBanner({ dict }: { dict: UrgencyDict }) {
     };
   }, []);
 
-  const momentumText = renderTemplate(dict.momentumLine, { count: liveCount ?? dict.momentumFallback });
+  // Only the real number: nothing is shown until it arrives, rather than a made-up placeholder.
+  const momentumText = liveCount ? renderTemplate(dict.momentumLine, { count: liveCount }) : null;
 
   return (
     <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[#0b1020] px-4 py-2 text-center text-xs font-semibold text-white sm:text-[13px]">
-      <span>{momentumText}</span>
+      {/* A blank line until the number arrives, so the bar never grows and shifts the page. */}
+      <span>{momentumText ?? " "}</span>
       {mounted && (
         <>
-          <span aria-hidden className="text-white/30">
-            ·
-          </span>
+          {momentumText && (
+            <span aria-hidden className="text-white/30">
+              ·
+            </span>
+          )}
           <span className="tabular-nums text-mint">
             {dict.countdownLabel} {countdown}
           </span>

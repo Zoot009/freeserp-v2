@@ -50,7 +50,7 @@ export async function Blog() {
           return (
             <Reveal key={p._id} delay={(i % 3) * 0.08}>
               <Link
-                href={`/blog/${p.slug.current}`}
+                href={`/blog/${p.slug.current.toLowerCase()}`}
                 className="fs-card"
                 style={{
                   display: "block",

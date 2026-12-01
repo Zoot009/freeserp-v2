@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { BACKEND_URL, COLORS } from "@/components/site/constants";
 import { useAppUrl } from "@/lib/useAppUrl";
-import { POPULAR_LOCATIONS, ALL_LOCATIONS, flagFor, countryName } from "@/components/site/locations";
+import { POPULAR_LOCATIONS, ALL_LOCATIONS, OTHER_LOCATIONS, flagFor, countryName } from "@/components/site/locations";
 import { LockIcon, GoogleLogo, MapPinIcon } from "@/components/site/icons";
 import { pushDataLayer } from "@/lib/gtm";
 import { track } from "@/lib/analytics";
 import { trackLanding } from "@/components/landing/track";
 import { TrackKeyword } from "./TrackKeyword";
 import { isCity, localIntent } from "./localIntent";
+import { getTurnstileToken, turnstileHeaders } from "@/lib/turnstile";
 
 type Device = "desktop" | "mobile";
 
@@ -232,15 +233,21 @@ export function SerpForm({
     setPhase({ kind: "loading", keyword: kw });
 
     try {
+      const token = await getTurnstileToken();
       const res = await fetch(`${BACKEND_URL}/api/check`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...turnstileHeaders(token) },
         body: JSON.stringify({ keyword: kw, domain: dom, country, device }),
         signal: controller.signal,
       });
 
       if (res.status === 429) {
         setPhase({ kind: "ratelimit", message: "You've reached the free check limit." });
+        return;
+      }
+
+      if (res.status === 403) {
+        setPhase({ kind: "error", message: "We couldn't verify you're human. Please try again." });
         return;
       }
 
@@ -418,7 +425,7 @@ export function SerpForm({
                   ))}
                 </optgroup>
                 <optgroup label="All countries">
-                  {ALL_LOCATIONS.map((l) => (
+                  {OTHER_LOCATIONS.map((l) => (
                     <option key={l.code} value={l.code}>
                       {l.name} {flagFor(l.code)}
                     </option>
@@ -1010,7 +1017,7 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
             <GoogleLogo size={15} /> No credit card · sign up with Google in one click
           </p>
           <p style={{ margin: "8px 0 0", fontSize: 12.5, color: COLORS.gray }}>
-            Join 2,400+ marketers tracking 60k+ keywords on FreeSerp
+            Track your keywords on FreeSERP, free for your first 3 months
           </p>
         </div>
 

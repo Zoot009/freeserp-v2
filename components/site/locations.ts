@@ -89,6 +89,9 @@ export const ALL_LOCATIONS: Location[] = [
   { code: "vn", name: "Vietnam" },
 ]
 
+/** The rest of ALL_LOCATIONS, for the "All countries" group under "Popular" (no country listed twice). */
+export const OTHER_LOCATIONS: Location[] = ALL_LOCATIONS.filter((l) => !POPULAR_LOCATIONS.some((p) => p.code === l.code))
+
 export function flagFor(code: string): string {
   if (code === "uk") code = "gb"
   if (code.length !== 2) return ""

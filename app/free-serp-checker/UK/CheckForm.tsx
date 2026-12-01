@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import {
   POPULAR_LOCATIONS,
-  ALL_LOCATIONS,
+  OTHER_LOCATIONS,
   flagFor,
 } from "@/components/site/locations";
 import { useAppUrl } from "@/lib/useAppUrl";
@@ -172,7 +172,7 @@ export function CheckForm({
                 ))}
               </optgroup>
               <optgroup label="All countries">
-                {ALL_LOCATIONS.map((l) => (
+                {OTHER_LOCATIONS.map((l) => (
                   <option key={l.code} value={l.code}>
                     {l.name} {flagFor(l.code)}
                   </option>

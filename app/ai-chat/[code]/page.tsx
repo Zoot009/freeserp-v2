@@ -9,7 +9,7 @@ import { demoSettings } from "@/components/ai-chat/config";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Free AI Chatbot for Your Website | Freeserp.com",
+  title: "AI Chatbot for Your Website: Try It Free | FreeSERP",
   description: "Turn your website into an AI chatbot that answers customers day and night. Try it live in minutes, free.",
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };

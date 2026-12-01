@@ -19,7 +19,7 @@ export const FEATURE_BLOCKS: FeatureBlock[] = [
     title: "Check Your Website Ranking Free",
     paras: [
       "Most ranking tools lock your data behind expensive monthly plans, charging $29 to $99 per month for the same basic rank check you needed in the first place. FreeSERP gives you 100 free credits a month for your first 3 months — no credit card required — and paid plans start at $9 per month, with credits that also cover site audits, local grid scans and keyword research.",
-      "Your free checks work on any domain, for any keyword, in any country. Free accounts allow up to 10 keywords per project and provide 30 days of rank history for saved tracking projects — enough to see your real positions, spot ranking drops, and decide whether FreeSERP fits your workflow before spending anything.",
+      "Your free checks work on any domain, for any keyword, in any country. Free accounts get one tracking project with unlimited keywords, up to 10 manual checks a day and full rank history — enough to see your real positions, spot ranking drops, and decide whether FreeSERP fits your workflow before spending anything.",
     ],
     img: "/serp-image/sparkles.png",
     alt: "website-ranking-checker — check your website ranking free",
@@ -28,7 +28,7 @@ export const FEATURE_BLOCKS: FeatureBlock[] = [
     title: "Check Your Ranking in Any Country, on Any Device",
     paras: [
       "Your website does not rank the same way everywhere. A keyword you hold position 3 for in the United States may sit at position 22 in the United Kingdom, and your mobile position can differ from desktop for the very same search. If you judge your rankings from one location on one device, you are missing most of the picture.",
-      "FreeSERP supports 190+ countries and major cities. You choose the country and device before every check, and the tool returns the live ranking for that exact market. Compare positions country by country, see where you are strong and where you are losing ground, and plan your next move for each region.",
+      "FreeSERP checks Google in 69 countries. You choose the country and device before every check, and the tool returns the live ranking for that exact market. Compare positions country by country, see where you are strong and where you are losing ground, and plan your next move for each region.",
     ],
     img: "/serp-image/globes.png",
     alt: "website-ranking-checker — check website ranking by country and device",
@@ -84,7 +84,7 @@ export const WHO_USES: WhoUsesItem[] = [
   },
   {
     title: "Companies Running Audits",
-    desc: "FreeSERP delivers a live ranking snapshot in under 10 seconds — fast enough to run during a discovery call. Five credits check one keyword, so a 15,000-credit plan handles 100 checks a day without slowing your team down. The data is live every time.",
+    desc: "FreeSERP delivers a live ranking snapshot in under 10 seconds — fast enough to run during a discovery call. Five credits check one keyword, so the Agency plan's 12,500 credits a month cover about 83 keyword checks a day without slowing your team down. The data is live every time.",
     img: "/serp-image/briefcase.png",
     alt: "website-ranking-checker — for companies and agencies running SEO audits",
   },
@@ -97,7 +97,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Is the website ranking checker really free?",
-    a: "Yes — the free plan gives you 100 credits a month for your first 3 months with no credit card. Check any domain, any keyword, and any country. When you need more, plans start at $9/month. Saved projects are limited to 10 keywords on the free plan with 30 days of history; paid plans unlock unlimited keywords and extended history.",
+    a: "Yes — the free plan gives you 100 credits a month for your first 3 months with no credit card. Check any domain, any keyword, and any country. When you need more, plans start at $9/month. The free plan has one project with unlimited keywords and up to 10 manual checks a day; paid plans add more projects and scheduled daily checks.",
   },
   {
     q: "Why does my ranking look different when I search for myself?",
@@ -109,7 +109,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Can I check my website ranking for any country or on mobile?",
-    a: "Yes — pick from 190+ supported countries in the location dropdown and toggle the Device button before you run the check. Rankings can differ a lot between countries and between mobile and desktop, so check each target market and both devices separately.",
+    a: "Yes — pick from the 69 supported countries in the location dropdown and toggle the Device button before you run the check. Rankings can differ a lot between countries and between mobile and desktop, so check each target market and both devices separately.",
   },
   {
     q: "Why did my website ranking drop?",

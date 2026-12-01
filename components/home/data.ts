@@ -9,7 +9,7 @@ export const FEATURES = [
   },
   {
     title: "SERP Intelligence",
-    text: "View real-time search results for any keyword across 190+ countries, cities, and device types. Analyze SERP features that are stealing your clicks.",
+    text: "View real-time search results for any keyword in 69 countries, on desktop and mobile. Analyze SERP features that are stealing your clicks.",
     bg: COLORS.softGray,
     visual: "nodes" as const,
   },
@@ -116,7 +116,7 @@ export const INSIDE_APP: InsideAppItem[] = [
 export const BENEFITS = [
   {
     title: "01 — Enter a keyword",
-    text: "Enter any keyword or domain. Our engine instantly pulls ranking data from 50M+ indexed search terms across all major search engines.",
+    text: "Enter any keyword or domain. Our engine pulls live ranking data from Google, Bing and YouTube, down to position 100.",
   },
   {
     title: "02 — Analyze the data",
@@ -151,7 +151,7 @@ export const PLANS = {
       features: [
         "100 credits a month for 3 months",
         "Google rank tracking",
-        "190+ countries & all devices",
+        "69 countries & all devices",
         "No credit card required",
       ],
     },
@@ -165,7 +165,7 @@ export const PLANS = {
         "Automated recurring rank checks",
         "Local map grid scans and site audits",
         "Keyword research, competitor and internal-link analysis",
-        "190+ countries & all devices",
+        "69 countries & all devices",
         "Priority support",
         "Cancel anytime",
       ],
@@ -181,7 +181,7 @@ export const PLANS = {
       features: [
         "100 credits a month for 3 months",
         "Google rank tracking",
-        "190+ countries & all devices",
+        "69 countries & all devices",
         "No credit card required",
       ],
     },
@@ -195,7 +195,7 @@ export const PLANS = {
         "Automated recurring rank checks",
         "Local map grid scans and site audits",
         "Keyword research, competitor and internal-link analysis",
-        "190+ countries & all devices",
+        "69 countries & all devices",
         "Priority support",
         "Cancel anytime",
       ],
@@ -276,11 +276,11 @@ export const FAQS = [
   },
   {
     q: "What does the website audit check?",
-    a: "A crawl covers up to 1,000 pages and grades them on SEO, Performance, UI/UX, Links, Technology and Social — 63 on-page checks per page. The finished report gives one site average, a grade per category, and every finding ranked Critical, Warning or Notice, grouped either by issue or page by page with the URLs and the exact element behind each one. A crawl costs 5 credits per page, and a single-page audit costs 5 credits.",
+    a: "A crawl covers up to 1,000 pages and grades them on SEO, Performance, UI/UX, Links, Technology and Social — 63 on-page checks per page. The finished report gives one site average, a grade per category, and every finding ranked Critical, Warning or Notice, grouped either by issue or page by page with the URLs and the exact element behind each one. A crawl costs 5 credits per 20 pages (minimum 20), and a single-page audit costs 5 credits.",
   },
   {
     q: "How do credits work?",
-    a: "One balance pays for everything, and any paid plan unlocks every tool — the free plan covers Google rank tracking. A rank check costs 5 credits, adding a keyword is free, a page audit is 5, an internal link crawl is 10, a keyword score is 15, keyword research is 35 to 190, and a competitor analysis is 25. Website audits cost 5 credits per page crawled, and connecting Google Search Console is free.",
+    a: "One balance pays for everything, and any paid plan unlocks every tool — the free plan covers Google rank tracking. A rank check costs 5 credits, adding a keyword is free, a page audit is 5, an internal link crawl is 10, a keyword score is 15, keyword research is 35 to 190, and a competitor analysis is 25. Website audits cost 5 credits per 20 pages crawled, and connecting Google Search Console is free.",
   },
   {
     q: "Can I export the data or share a report?",
@@ -288,36 +288,19 @@ export const FAQS = [
   },
 ];
 
-export const HOME_WEBSITE_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "FreeSERP",
-  url: "https://freeserp.com",
-  description:
-    "FreeSERP rank tracking and competitor intelligence tool. Track keyword rankings daily, reveal competitor gaps, and outrank rivals. No credit card required.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: "https://freeserp.com/?q={search_term_string}",
-    },
-    "query-input": "required name=search_term_string",
-  },
-};
-
 export const HOME_SOFTWARE_APP_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "FreeSERP",
   description:
-    "FreeSERP rank tracking and competitor intelligence platform. Track daily keyword rankings, monitor competitors, and close ranking gaps across 190+ countries.",
+    "FreeSERP rank tracking and competitor intelligence platform. Track daily keyword rankings, monitor competitors, and close ranking gaps across 69 countries.",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any",
   url: "https://freeserp.com",
   offers: [
     {
       "@type": "Offer",
-      name: "Free Trial",
+      name: "Free plan",
       price: "0",
       priceCurrency: "USD",
       description: "100 free credits a month for your first 3 months of Google rank tracking. No credit card required.",
@@ -342,10 +325,10 @@ export const HOME_SOFTWARE_APP_SCHEMA = {
     "Daily keyword rank tracking",
     "Competitor gap analysis",
     "Real-time SERP intelligence",
-    "190+ country targeting",
+    "69-country targeting",
     "Mobile and desktop rank tracking",
     "CSV export",
-    "Free trial available",
+    "100 free credits a month for your first 3 months",
     "Bing rank tracking alongside Google",
     "Competitor rank tracking on your own keywords",
     "Google Maps geo-grid rank tracking",
@@ -365,119 +348,15 @@ export const HOME_SOFTWARE_APP_SCHEMA = {
   ],
 };
 
-export const HOME_ORGANIZATION_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "FreeSERP",
-  url: "https://freeserp.com",
-  logo: "https://freeserp.com/logo.png",
-  contactPoint: {
-    "@type": "ContactPoint",
-    email: "support@freeserp.com",
-    contactType: "customer support",
-  },
-  sameAs: [] as string[],
-};
-
+// Built from FAQS, the questions the homepage shows, so the two can never drift apart
+// (they had: half the answers here were not on the page). Organization and WebSite
+// come from app/layout.tsx, on every page.
 export const HOME_FAQ_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is SERP analysis?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "SERP analysis is the process of examining the search engine results page for a target keyword to understand what types of content rank, which competitors appear, and what SERP features (like featured snippets, maps, or image packs) are present. It helps SEOs understand what Google rewards for a given query.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I do SERP analysis?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Enter your target keyword into FreeSERP, then review which domains rank in the top 10, what content format they use, which SERP features appear, and how your own domain compares. Use the competitor gap report to identify which ranking terms you are missing.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I analyze SERP features?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "FreeSERP shows which SERP features appear for each keyword — featured snippets, People Also Ask, image packs, local maps, and more. If a feature is present, it means Google is pulling from a specific content format. Use that to guide your content strategy.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I check SERP ranking?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Go to freeserp.com, enter your domain and the keyword you want to check, select your country and device, and click Check Rankings. FreeSERP returns your real ranking position in the top 100 in under 10 seconds — without browser history or personalization affecting the result.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is there a free plan?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. The free plan gives you 100 credits a month for your first 3 months with no credit card required, for Google rank tracking: projects with up to 10 keywords each, manual rank checks and rank history. Paid plans start at $9/month and unlock every other tool, plus automated recurring checks and unlimited project keywords.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What can FreeSERP track besides Google?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Bing organic rankings, tracked separately from Google so a keyword can use either or both; the Google Map Pack, scanned as a geo-grid around your business; YouTube, where you can track a single video or a whole channel against your keywords; and AI answers on ChatGPT, Gemini, Perplexity and Claude. All of them run from the same login and the same credit balance.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How does Google Maps rank tracking work?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "You drop a pin on your business, choose a radius and a grid size from 3x3 up to 21x21, and FreeSERP runs a Map Pack search from every point on that grid. You get a rank pin at each point plus ARP, ATRP and Share of Local Voice, and you can open any point to see which businesses are ranking there instead of you. A scan costs from 35 credits for a 3x3 up to 1,475 for a 21x21.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I see whether ChatGPT and other AI assistants mention my brand?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Add the prompts your customers would actually type and FreeSERP runs them against ChatGPT, Gemini, Perplexity and Claude on a schedule, then scores mention rate, citation rate and how early in the answer you appear. It also works out your share of voice against the competitors you name, and stores every answer so you can read the exact wording and the sources it cited.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I track my competitors' rankings too?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, and it is not a separate report you have to run. Name the domains you compete with on a project and FreeSERP records their position beside yours on every keyword you already track — one SERP fetch returns both, so watching a rival does not double what you spend. That is separate from Competitor Analysis, which takes one keyword and scores your page against the pages beating you on 63 on-page checks.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What does the FreeSERP website audit check?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "A crawl covers up to 1,000 pages and grades them on SEO, Performance, UI/UX, Links, Technology and Social — 63 on-page checks per page. The finished report gives one site average, a grade per category, and every finding ranked Critical, Warning or Notice, grouped either by issue or page by page with the URLs and the exact element behind each one. A crawl costs 5 credits per page, and a single-page audit costs 5 credits.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do FreeSERP credits work?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "One balance pays for everything, and any paid plan unlocks every tool — the free plan covers Google rank tracking. A rank check costs 5 credits, adding a keyword is free, a page audit is 5, an internal link crawl is 10, a keyword score is 15, keyword research is 35 to 190, and a competitor analysis is 25. Website audits cost 5 credits per page crawled, and connecting Google Search Console is free.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I export the data or share a report?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Every table exports to CSV, audits and analyses export to PDF, and finished reports can be sent as a link that the recipient can open without an account. There is no per-seat pricing either, so sharing an account with a colleague costs nothing extra.",
-      },
-    },
-  ],
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };

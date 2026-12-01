@@ -18,6 +18,7 @@ import PreviewShell from "./PreviewShell";
 import PreviewSkeleton from "./PreviewSkeleton";
 import PreviewModal from "./PreviewModal";
 import PreviewDashboard, { type PreviewDict } from "./PreviewDashboard";
+import { getTurnstileToken } from "@/lib/turnstile";
 
 /**
  * Full-screen takeover: dashboard skeleton, then the filled sample dashboard.
@@ -220,10 +221,12 @@ export default function PreviewOverlay({
       );
       // Geo first: the flag column and the SERP country come from the same
       // answer, so the rank we measure matches the flag we draw beside it.
-      void getVisitorCountry().then((code) => {
+      // One Turnstile token for this submit, shared by the rank check and the page-score polls.
+      const token = getTurnstileToken();
+      void getVisitorCountry().then(async (code) => {
         if (scoreAbort.signal.aborted) return;
         setFlag(flagOf(code));
-        void fetchRealRank(preview.domain, code, scoreAbort.signal).then((rank) => {
+        void fetchRealRank(preview.domain, code, scoreAbort.signal, await token).then((rank) => {
           if (scoreAbort.signal.aborted) return;
           setRealRank(rank);
           setRankStatus(rank ? "ready" : "unavailable");
@@ -235,7 +238,7 @@ export default function PreviewOverlay({
       // an uncached one takes a few seconds and lands mid-crawl, which is
       // exactly when a real number arriving looks right. If it never arrives,
       // the sample score simply stays.
-      void fetchPageScore(preview.domain, scoreAbort.signal).then((real) => {
+      void token.then((t) => fetchPageScore(preview.domain, scoreAbort.signal, t)).then((real) => {
         if (scoreAbort.signal.aborted) return;
         setPageScore(real);
         setScoreStatus(real ? "ready" : "unavailable");

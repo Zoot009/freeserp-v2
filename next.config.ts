@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // The app lives on its own host; the marketing site has no /login, /signup or /dashboard.
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.freeserp.com";
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://app.freeserp.com").replace(/\/+$/, "");
 
 // User-created and team-only pages: never indexed, whatever their own metadata
 // says (the pages set robots metadata too; this covers every path under them,
@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
       { source: "/onpage-audit", destination: "/page-audit", permanent: true },
       { source: "/on-page-audit", destination: "/page-audit", permanent: true },
       { source: "/chat-ai", destination: "/ai-chat", permanent: true },
+      { source: "/ranking-tracker", destination: "/rank-tracker", permanent: true },
+      { source: "/rank-tracking-tools.", destination: "/rank-tracking-tools", permanent: true },
 
       // Landing pages renamed in git history (landing → free-serp-checker,
       // landing2 → rank-tracking-tools; landing1 was folded into the same lander).

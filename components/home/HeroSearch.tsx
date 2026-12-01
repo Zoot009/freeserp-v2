@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { COLORS } from "@/components/site/constants";
 import { useAppUrl } from "@/lib/useAppUrl";
-import { POPULAR_LOCATIONS, ALL_LOCATIONS, flagFor } from "@/components/site/locations";
+import { POPULAR_LOCATIONS, OTHER_LOCATIONS, flagFor } from "@/components/site/locations";
 import { pushDataLayer } from "@/lib/gtm";
 
 export function HeroSearch() {
@@ -69,7 +69,7 @@ export function HeroSearch() {
             ))}
           </optgroup>
           <optgroup label="All countries">
-            {ALL_LOCATIONS.map((l) => (
+            {OTHER_LOCATIONS.map((l) => (
               <option key={l.code} value={l.code}>
                 {l.name} {flagFor(l.code)}
               </option>

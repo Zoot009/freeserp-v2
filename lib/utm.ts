@@ -161,6 +161,32 @@ export function hasExistingVisitorId(): boolean {
 // Read (or lazily create) the anonymous, first-party visitor id (shared cookie).
 // Migrates any pre-existing localStorage id; falls back to an ephemeral id when
 // both cookies and storage are unavailable so a touch can still fire.
+/**
+ * Flags the backend uses to keep a hit out of visitor analytics (backend
+ * shared/trafficFilter.ts); empty for a normal visitor.
+ *  - automated=1: the browser is driven by a script. navigator.webdriver is set by
+ *    Puppeteer, Playwright and Selenium even behind a normal user agent, and a
+ *    headless browser reports no languages.
+ *  - internal=1: our own team. Visiting any page with ?fs_internal=1 marks this browser
+ *    for good (?fs_internal=0 unmarks it), for teammates whose IP changes; and any
+ *    host other than production (localhost, previews, staging) is development or QA.
+ */
+export function trackingQuery(): string {
+  if (typeof window === "undefined") return ""
+  const flags: string[] = []
+  if (navigator.webdriver === true || !navigator.languages?.length) flags.push("automated=1")
+  try {
+    const mark = new URLSearchParams(window.location.search).get("fs_internal")
+    if (mark === "1") localStorage.setItem("fs_internal", "1")
+    if (mark === "0") localStorage.removeItem("fs_internal")
+    const production = /(^|\.)freeserp\.com$/.test(window.location.hostname)
+    if (localStorage.getItem("fs_internal") === "1" || !production) flags.push("internal=1")
+  } catch {
+    // No localStorage: count the hit as a visitor.
+  }
+  return flags.length ? `?${flags.join("&")}` : ""
+}
+
 export function getVisitorId(): string {
   if (typeof window === "undefined") return ""
   const fromCookie = readVisitorCookie()
@@ -303,7 +329,7 @@ export async function recordTouch(
     // sessionStorage unavailable — fall through and record (best-effort).
   }
   try {
-    await fetch(`${BACKEND_URL}/api/attribution/touch`, {
+    await fetch(`${BACKEND_URL}/api/attribution/touch${trackingQuery()}`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },

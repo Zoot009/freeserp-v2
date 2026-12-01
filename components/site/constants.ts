@@ -50,7 +50,9 @@ export function navHref(n: NavItem | string): string {
  * on the marketing site points across to the app domain. Override per-env with
  * NEXT_PUBLIC_APP_URL (e.g. http://localhost:3001 in local dev).
  */
-export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.freeserp.com";
+// Trailing slash dropped: links append "/signup" etc., and a configured
+// "https://app.freeserp.com/" turned every one into "…com//signup".
+export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://app.freeserp.com").replace(/\/+$/, "");
 
 /** Build an absolute URL into the product app, e.g. appUrl("/signup"). */
 export function appUrl(path = ""): string {

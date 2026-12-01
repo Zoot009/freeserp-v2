@@ -52,6 +52,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    // Product and suite pages (each canonical to itself, indexable).
+    ...["/google-maps-audit", "/aeo-geo-audit", "/ai-rank-tracker", "/competitor-analysis", "/tracking-suite", "/audit-suite", "/rank-tracking-tools"].map((p) => ({
+      url: `${SITE}${p}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...["/pricing", "/contact"].map((p) => ({
+      url: `${SITE}${p}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     {
       url: `${SITE}/blog`,
       lastModified: now,
@@ -82,7 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const postRoutes: MetadataRoute.Sitemap = posts
     .filter((p) => p.slug?.current)
     .map((p) => ({
-      url: `${SITE}/blog/${p.slug.current}`,
+      url: `${SITE}/blog/${p.slug.current.toLowerCase()}`,
       lastModified: safeDate(p.publishedAt),
       changeFrequency: "monthly",
       priority: 0.6,

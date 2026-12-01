@@ -150,7 +150,6 @@ export type Dictionary = {
   urgency: {
     countdownLabel: string;
     momentumLine: string;
-    momentumFallback: string;
   };
   testimonial: {
     quote: string;

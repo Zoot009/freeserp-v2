@@ -38,7 +38,7 @@ export function Hero() {
               opacity: 0.92,
             }}
           >
-            Check your real SERP ranking for any keyword, in any country, on any device for free. No signup, no credit card, no limits.
+            Check your real SERP ranking for any keyword, in any country, on any device for free. No signup, no credit card: 2 free checks a day.
           </p>
         </Reveal>
 

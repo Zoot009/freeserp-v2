@@ -94,8 +94,10 @@ export const metadata: Metadata = {
   title: "SEO Audit Tools for UK Websites — FreeSERP",
   description:
     "Audit your whole website, run any page through 63 checks, analyse competitors, map internal links and track rankings — multiple SEO tools on one credit balance. Start free with Google rank tracking, no credit card.",
-  // Country copy of /audit-suite: that page is canonical. Both stay noindex
-  // (below), so no noindex can be carried over to anything indexed.
+  // Country copy of /audit-suite, so it names that page as canonical: Google shows
+  // /audit-suite and credits it with this page's links. No noindex alongside:
+  // noindex plus a canonical to another page is a conflicting signal, and Google
+  // can carry the noindex over to /audit-suite itself.
   alternates: { canonical: "/audit-suite" },
   openGraph: {
     title: "Your SEO Co-Pilot for Every Search Move",
@@ -105,14 +107,6 @@ export const metadata: Metadata = {
     siteName: "FreeSERP",
     type: "website",
   },
-  // Paid-traffic destination, kept out of the index on purpose: it restates the
-  // home page, the tool pages and its own US sibling, and letting Google choose
-  // between them is how a site ends up ranking its ad copy instead of its
-  // content — and how /us and /uk end up cannibalising each other. Google Ads
-  // does not require an indexed landing page. If this is ever repurposed for
-  // organic search, flip `index`, add the route to app/sitemap.ts, and give the
-  // pair reciprocal hreflang alternates rather than indexing them bare.
-  robots: { index: false, follow: true },
 };
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -549,7 +543,7 @@ const FAQS = [
   },
   {
     q: "How do credits work across the multiple tools?",
-    a: "On any paid plan, one balance covers all of them, so you spend credits on the job in front of you rather than on whichever tool your plan happened to include. A full site audit costs 5 credits per page crawled, and rank checks, keyword research and competitor analysis draw from the same balance. On the free plan, the 100 monthly credits go to Google rank checks.",
+    a: "On any paid plan, one balance covers all of them, so you spend credits on the job in front of you rather than on whichever tool your plan happened to include. A full site audit costs 5 credits per 20 pages crawled, and rank checks, keyword research and competitor analysis draw from the same balance. On the free plan, the 100 monthly credits go to Google rank checks.",
   },
   {
     q: "What's the difference between the Full Website Audit and the Page Audit?",

@@ -41,7 +41,7 @@ export const TRACKERS: Tracker[] = [
   {
     kicker: "GOOGLE & BING RANK TRACKER",
     title: "Every keyword, checked every day",
-    text: "Add your keywords once and FreeSERP checks them on a schedule — Google or Bing, desktop and mobile, in any of 190+ countries, down to a single city or postcode. Open a keyword and you get its whole position history, the SERP that produced it, and the pages ranking around you.",
+    text: "Add your keywords once and FreeSERP checks them on a schedule — Google or Bing, desktop and mobile, in any of 69 countries, down to a single city or postcode. Open a keyword and you get its whole position history, the SERP that produced it, and the pages ranking around you.",
     points: [
       "Automated recurring checks across your whole keyword set",
       "Google and Bing tracked separately — a keyword can use either or both",
@@ -153,7 +153,7 @@ export const TOOLS: Tool[] = [
       "Findings ranked Critical, Warning and Notice, counted across every page",
       "Share the report, export it to PDF or CSV, re-crawl whenever you like",
     ],
-    cost: "5 credits per page",
+    cost: "5 credits per 20 pages",
     shot: {
       src: "/shots/site-audit-report.png",
       width: 3200,
@@ -320,7 +320,7 @@ export const CAPABILITIES: Capability[] = [
   {
     icon: "globe",
     title: "Targeting past the country",
-    text: "190+ countries, and below that a searchable catalogue of cities and postcodes. Pick desktop or mobile per keyword — the two are tracked separately, because they rank separately.",
+    text: "69 countries, and below that a searchable catalogue of cities and postcodes. Pick desktop or mobile per keyword — the two are tracked separately, because they rank separately.",
   },
   {
     icon: "eye",
@@ -392,7 +392,7 @@ export const CREDIT_COSTS: { action: string; cost: string; note: string }[] = [
   { action: "Local map grid scan", cost: "35–1,475", note: "3×3 costs 35, 11×11 costs 415, 21×21 costs 1,475" },
   { action: "AI answer", cost: "5–35", note: "Per answer sampled; 10 on Perplexity, 35 on Claude" },
   { action: "Page audit", cost: "5", note: "One URL, 63 checks" },
-  { action: "Website audit", cost: "5 / page", note: "A 100-page crawl costs 500" },
+  { action: "Website audit", cost: "5 / 20 pages", note: "Minimum 20; a 100-page crawl costs 25" },
   { action: "Competitor analysis", cost: "25", note: "Your page against the real top 10" },
   { action: "Internal link analysis", cost: "10", note: "Up to 150 pages crawled and graphed" },
   { action: "Keyword research", cost: "35–190", note: "35 for 100 keywords, 190 for the full page" },
