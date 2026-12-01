@@ -11,6 +11,7 @@ import { trackLanding } from "@/components/landing/track";
 import { TrackKeyword } from "./TrackKeyword";
 import { isCity, localIntent } from "./localIntent";
 import { getTurnstileToken, turnstileHeaders } from "@/lib/turnstile";
+import { getVisitorCountry } from "@/lib/landing/geo";
 
 type Device = "desktop" | "mobile";
 
@@ -34,6 +35,8 @@ export interface SerpFormLabels {
   keywordPlaceholder: string;
   keywordHint: string;
   keywordIsUrl: string;
+  websiteRequired: string;
+  keywordRequired: string;
   country: string;
   device: string;
   desktop: string;
@@ -50,6 +53,8 @@ export const FORM_LABELS_EN: SerpFormLabels = {
   keywordPlaceholder: "e.g. dentist in Mumbai",
   keywordHint: "What your customers type into Google to find you.",
   keywordIsUrl: "That's a website. Put it under Your website, and here type what people search for, e.g. “dentist in Mumbai”.",
+  websiteRequired: "Enter your website, e.g. example.com.",
+  keywordRequired: "Enter a keyword to check, e.g. “dentist in Mumbai”.",
   country: "Country",
   device: "Device",
   desktop: "Desktop",
@@ -182,23 +187,22 @@ export function SerpForm({
   const [device, setDevice] = useState<Device>("desktop");
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
 
+  // The visitor's country from our own backend (an IP lookup there, no third party, cached
+  // for the visit). It used ipapi.co, which is rate-limited and often blocked, so most
+  // visitors stayed on India. Never overrides a country the visitor already picked.
+  const countryPicked = useRef(false);
   useEffect(() => {
-    const supportedCountryCodes = new Set([...POPULAR_LOCATIONS, ...ALL_LOCATIONS].map((l) => l.code));
-    const fetchCountry = async () => {
-      try {
-        const response = await fetch("https://ipapi.co/json/");
-        if (!response.ok) return;
-        const data = (await response.json()) as { country?: string };
-        const code = data.country?.toLowerCase();
-        if (code && supportedCountryCodes.has(code)) {
-          setCountry(code);
-        }
-      } catch {
-        // ignore failures and keep default country
-      }
-    };
-    fetchCountry();
+    const supportedCountryCodes = new Set(ALL_LOCATIONS.map((l) => l.code));
+    void getVisitorCountry().then((found) => {
+      const code = found?.toLowerCase();
+      if (code && supportedCountryCodes.has(code) && !countryPicked.current) setCountry(code);
+    });
   }, []);
+
+  // Required fields: shown once the visitor tries to check, cleared as they type.
+  const [showErrors, setShowErrors] = useState(false);
+  const domainRef = useRef<HTMLInputElement>(null);
+  const keywordRef = useRef<HTMLInputElement>(null);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -206,7 +210,11 @@ export function SerpForm({
     e.preventDefault();
     const kw = keyword.trim();
     const dom = domain.trim();
-    if (!kw || !dom || looksLikeUrl(kw)) return;
+    if (!kw || !dom || looksLikeUrl(kw)) {
+      setShowErrors(true);
+      (dom ? keywordRef : domainRef).current?.focus();
+      return;
+    }
 
     // The CTA itself: recorded here, at the click, so it counts the intent even
     // when the check below rate-limits, times out or errors. Only on the ad
@@ -331,7 +339,9 @@ export function SerpForm({
   // A URL as the keyword checks nothing useful (and costs a check), so it is
   // refused with an explanation under the field instead.
   const keywordIsUrl = looksLikeUrl(keyword.trim());
-  const submitDisabled = isChecking || !keyword.trim() || !domain.trim() || keywordIsUrl;
+  const submitDisabled = isChecking;
+  const domainError = showErrors && !domain.trim();
+  const keywordError = showErrors && !keyword.trim();
 
   // ─── Form (always visible) + results panel rendered below it once done ────
   return (
@@ -349,7 +359,7 @@ export function SerpForm({
           textAlign: "left",
         }}
       >
-        <form onSubmit={submit}>
+        <form onSubmit={submit} noValidate>
           <div
             className="fs-form-grid"
             style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}
@@ -359,19 +369,28 @@ export function SerpForm({
               <input
                 type="text"
                 required
+                ref={domainRef}
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
                 placeholder={L.websitePlaceholder}
                 disabled={isChecking}
+                aria-invalid={domainError || undefined}
+                aria-describedby={domainError ? "fs-website-error" : undefined}
                 className="fs-serp-input"
-                style={inputStyle}
+                style={domainError ? { ...inputStyle, borderColor: COLORS.red } : inputStyle}
               />
+              {domainError && (
+                <span id="fs-website-error" role="alert" style={{ ...hintStyle, color: COLORS.red }}>
+                  {L.websiteRequired}
+                </span>
+              )}
             </label>
             <label style={{ display: "block" }}>
               <span style={labelStyle}>{L.keyword}</span>
               <input
                 type="text"
                 required
+                ref={keywordRef}
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
                 onPaste={(e) => {
@@ -383,17 +402,23 @@ export function SerpForm({
                 }}
                 placeholder={L.keywordPlaceholder}
                 disabled={isChecking}
+                aria-invalid={keywordError || keywordIsUrl || undefined}
+                aria-describedby="fs-keyword-note"
                 className="fs-serp-input"
-                style={inputStyle}
+                style={keywordError || keywordIsUrl ? { ...inputStyle, borderColor: COLORS.red } : inputStyle}
               />
               {/* Replays: one visitor put their URL here, another clicked in three
                   times, typed nothing and left. Say what a keyword is. */}
               {keywordIsUrl ? (
-                <span style={{ ...hintStyle, color: COLORS.red }}>
+                <span id="fs-keyword-note" role="alert" style={{ ...hintStyle, color: COLORS.red }}>
                   {L.keywordIsUrl}
                 </span>
+              ) : keywordError ? (
+                <span id="fs-keyword-note" role="alert" style={{ ...hintStyle, color: COLORS.red }}>
+                  {L.keywordRequired}
+                </span>
               ) : (
-                <span style={hintStyle}>{L.keywordHint}</span>
+                <span id="fs-keyword-note" style={hintStyle}>{L.keywordHint}</span>
               )}
             </label>
           </div>
@@ -406,7 +431,10 @@ export function SerpForm({
               <span style={labelStyle}>{L.country}</span>
               <select
                 value={country}
-                onChange={(e) => setCountry(e.target.value)}
+                onChange={(e) => {
+                  countryPicked.current = true;
+                  setCountry(e.target.value);
+                }}
                 disabled={isChecking}
                 aria-label="Country"
                 className="fs-serp-input"
