@@ -56,7 +56,9 @@ export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://app.freeserp
 
 /** Build an absolute URL into the product app, e.g. appUrl("/signup"). */
 export function appUrl(path = ""): string {
-  return `${APP_URL}${path}`;
+  // Exactly one slash at the join, whatever the caller passed ("signup",
+  // "/signup", "//signup").
+  return `${APP_URL}/${path.replace(/^\/+/, "")}`;
 }
 
 /**

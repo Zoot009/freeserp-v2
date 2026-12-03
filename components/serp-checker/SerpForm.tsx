@@ -612,7 +612,7 @@ export function SerpForm({
       {phase.kind === "ratelimit" && (
         <div style={{ marginTop: 24, position: "relative", maxWidth: 920, margin: "24px auto 0" }}>
           <FakeResultsPreview domain={domain.trim() || "yoursite.com"} keyword={keyword.trim() || "your keyword"} country={country} device={device} />
-          <SignupTeaserModal keyword={keyword} country={country} onClose={reset} />
+          <SignupTeaserModal keyword={keyword.trim()} domain={domain.trim()} country={country} device={device} onClose={reset} />
         </div>
       )}
     </>
@@ -756,9 +756,11 @@ function FakeResultsPreview({ domain, keyword, country, device }: { domain: stri
   );
 }
 
-function SignupTeaserModal({ keyword, country, onClose }: { keyword: string; country: string; onClose: () => void }) {
+function SignupTeaserModal({ keyword, domain, country, device, onClose }: { keyword: string; domain: string; country: string; device: string; onClose: () => void }) {
   const appUrl = useAppUrl();
-  const qs = `keyword=${encodeURIComponent(keyword)}&country=${encodeURIComponent(country)}`;
+  // Everything they typed rides along, so their first project starts filled in
+  // (the app validates each value again).
+  const qs = new URLSearchParams({ keyword, domain, country, device }).toString();
   const signupHref = appUrl(`/signup?${qs}`);
   const loginHref = appUrl(`/login?${qs}`);
 
@@ -889,12 +891,13 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
   const visible = competitors.slice(0, FREE_RESULTS);
   const kd = difficulty != null ? difficultyBadge(difficulty) : null;
   const pills = (relatedSearches.length ? relatedSearches : FALLBACK_RELATED).slice(0, 6);
-  const signupHref = (kw: string) =>
-    appUrl(`/signup?keyword=${encodeURIComponent(kw)}&country=${encodeURIComponent(country)}`);
-  // "People also check" pills send visitors to the product login page (keyword/
-  // country carried through so the app can continue that check after auth).
-  const loginHref = (kw: string) =>
-    appUrl(`/login?keyword=${encodeURIComponent(kw)}&country=${encodeURIComponent(country)}`);
+  // The checked site rides along with the keyword, so the first project in the
+  // app starts with both instead of an empty form.
+  const handoff = (kw: string) => new URLSearchParams({ keyword: kw, domain, country, device }).toString();
+  const signupHref = (kw: string) => appUrl(`/signup?${handoff(kw)}`);
+  // "People also check" pills send visitors to the product login page (same
+  // values carried through so the app can continue that check after auth).
+  const loginHref = (kw: string) => appUrl(`/login?${handoff(kw)}`);
 
   // The blurred 11–100 preview pulls more clicks than the CTA button, so it
   // leads to sign-up too. Only it: the whole card used to, and on phones the

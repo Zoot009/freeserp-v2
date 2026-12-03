@@ -16,19 +16,27 @@ const LANDING_ROOTS = ["/free-serp-checker"];
 // Segments are case-sensitive, matching the route folder and the ad URL.
 const MARKET_SEGMENTS = ["US", "UK"];
 
+// The browser's FIRST language if we have it, else English. Never a lower-
+// ranked one: "pt-BR, pt, es" is a Portuguese speaker, and walking down the
+// list handed Brazilian visitors the Spanish page. Same rule as the app's
+// lib/locale.ts (separate deployment, so repeated rather than shared).
 function getPreferredLocale(request: NextRequest) {
-  const acceptLanguage = request.headers.get("accept-language");
-  if (!acceptLanguage) return defaultLocale;
+  const first = request.headers.get("accept-language")?.split(",")[0]?.split(";")[0]?.trim().toLowerCase().split("-")[0] ?? "";
+  return hasLocale(first) ? first : defaultLocale;
+}
 
-  const preferred = acceptLanguage
-    .split(",")
-    .map((part) => part.split(";")[0].trim().toLowerCase().split("-")[0]);
-
-  for (const lang of preferred) {
-    if (hasLocale(lang)) return lang;
+// "/free-serp-checker/pt" → the segment is a language we don't have. Replace it
+// instead of prefixing in front of it (which 404'd as /free-serp-checker/en/pt).
+function isLanguageCode(segment: string) {
+  // 2-letter language + optional region/script only: "otp-login"-style slugs
+  // must never read as languages ("otp" is one, "-login" parses as a subtag).
+  if (!/^[a-z]{2}(-([a-z]{2}|\d{3}|[a-z]{4}))?$/i.test(segment)) return false;
+  try {
+    const name = new Intl.DisplayNames(["en"], { type: "language" }).of(segment);
+    return !!name && name.toLowerCase() !== segment.toLowerCase();
+  } catch {
+    return false;
   }
-
-  return defaultLocale;
 }
 
 // Scoped to LANDING_ROOTS only — every other route on the site (/, /pricing,
@@ -56,7 +64,10 @@ export function proxy(request: NextRequest) {
 
   const locale = getPreferredLocale(request);
   const url = request.nextUrl.clone();
-  url.pathname = pathname.replace(new RegExp(`^${root}`), `${root}/${locale}`);
+  const [, segment = "", ...rest] = pathname.slice(root.length).split("/");
+  url.pathname = isLanguageCode(segment)
+    ? [root, locale, ...rest].join("/")
+    : pathname.replace(new RegExp(`^${root}`), `${root}/${locale}`);
   return NextResponse.redirect(url);
 }
 

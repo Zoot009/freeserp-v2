@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { appUrlWithUtm } from "@/components/site/constants"
 import { readPersistedUtm, readUtm, type Utm } from "@/lib/utm"
+import { getSessionId } from "@/lib/analytics"
 
 /**
  * Returns a builder that turns an app path (e.g. "/signup") into an absolute app
@@ -28,5 +29,13 @@ export function useAppUrl(): (path: string) => string {
     setUtm(Object.keys(fromUrl).length ? fromUrl : readPersistedUtm())
   }, [])
 
-  return useCallback((path: string) => appUrlWithUtm(path, utm), [utm])
+  // The session id rides along (?fs_sid=) so the app tab continues this
+  // visit's session instead of starting a new one (app: lib/analytics getSessionId).
+  const [sid, setSid] = useState("")
+  useEffect(() => setSid(getSessionId()), [])
+
+  return useCallback((path: string) => {
+    const url = appUrlWithUtm(path, utm)
+    return sid ? `${url}${url.includes("?") ? "&" : "?"}fs_sid=${encodeURIComponent(sid)}` : url
+  }, [utm, sid])
 }
