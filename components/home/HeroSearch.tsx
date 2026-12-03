@@ -5,11 +5,13 @@ import { COLORS } from "@/components/site/constants";
 import { useAppUrl } from "@/lib/useAppUrl";
 import { POPULAR_LOCATIONS, OTHER_LOCATIONS, flagFor } from "@/components/site/locations";
 import { pushDataLayer } from "@/lib/gtm";
+import { useVisitorCountry } from "@/lib/landing/useVisitorCountry";
 
 export function HeroSearch() {
   const appUrl = useAppUrl();
   const [keyword, setKeyword] = useState("");
-  const [country, setCountry] = useState("in");
+  // Preselected to the visitor's own country once known (India until then).
+  const [country, pickCountry] = useVisitorCountry("in");
   const [checking, setChecking] = useState(false);
 
   const submit = (e: React.FormEvent) => {
@@ -45,7 +47,7 @@ export function HeroSearch() {
       >
         <select
           value={country}
-          onChange={(e) => setCountry(e.target.value)}
+          onChange={(e) => pickCountry(e.target.value)}
           disabled={checking}
           aria-label="Country"
           className="fs-hero-search-select"

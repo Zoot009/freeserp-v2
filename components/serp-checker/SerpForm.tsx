@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { BACKEND_URL, COLORS } from "@/components/site/constants";
 import { useAppUrl } from "@/lib/useAppUrl";
-import { POPULAR_LOCATIONS, ALL_LOCATIONS, OTHER_LOCATIONS, flagFor, countryName } from "@/components/site/locations";
+import { POPULAR_LOCATIONS, OTHER_LOCATIONS, flagFor, countryName } from "@/components/site/locations";
 import { LockIcon, GoogleLogo, MapPinIcon } from "@/components/site/icons";
 import { pushDataLayer } from "@/lib/gtm";
 import { track } from "@/lib/analytics";
@@ -11,7 +11,7 @@ import { trackLanding } from "@/components/landing/track";
 import { TrackKeyword } from "./TrackKeyword";
 import { isCity, localIntent } from "./localIntent";
 import { getTurnstileToken, turnstileHeaders } from "@/lib/turnstile";
-import { getVisitorCountry } from "@/lib/landing/geo";
+import { useVisitorCountry } from "@/lib/landing/useVisitorCountry";
 
 type Device = "desktop" | "mobile";
 
@@ -183,21 +183,12 @@ export function SerpForm({
   const appUrl = useAppUrl();
   const [domain, setDomain] = useState("");
   const [keyword, setKeyword] = useState("");
-  const [country, setCountry] = useState("in");
+  // Preselected to the visitor's own country once it is known (India until then,
+  // or when they can't be placed); never overrides one they picked.
+  const [country, pickCountry] = useVisitorCountry("in");
   const [device, setDevice] = useState<Device>("desktop");
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
 
-  // The visitor's country from our own backend (an IP lookup there, no third party, cached
-  // for the visit). It used ipapi.co, which is rate-limited and often blocked, so most
-  // visitors stayed on India. Never overrides a country the visitor already picked.
-  const countryPicked = useRef(false);
-  useEffect(() => {
-    const supportedCountryCodes = new Set(ALL_LOCATIONS.map((l) => l.code));
-    void getVisitorCountry().then((found) => {
-      const code = found?.toLowerCase();
-      if (code && supportedCountryCodes.has(code) && !countryPicked.current) setCountry(code);
-    });
-  }, []);
 
   // Required fields: shown once the visitor tries to check, cleared as they type.
   const [showErrors, setShowErrors] = useState(false);
@@ -431,10 +422,7 @@ export function SerpForm({
               <span style={labelStyle}>{L.country}</span>
               <select
                 value={country}
-                onChange={(e) => {
-                  countryPicked.current = true;
-                  setCountry(e.target.value);
-                }}
+                onChange={(e) => pickCountry(e.target.value)}
                 disabled={isChecking}
                 aria-label="Country"
                 className="fs-serp-input"
