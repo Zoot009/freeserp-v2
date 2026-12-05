@@ -5,7 +5,9 @@ import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/SectionHead";
 import { Tag } from "@/components/site/Tag";
 import { COLORS } from "@/components/site/constants";
+import Link from "next/link";
 import { BrandIcon } from "./brand-icons";
+import { CHANNELS } from "./channels";
 import type { Category } from "./config";
 import { DemoForm } from "./DemoForm";
 import { PhoneVideo } from "./PhoneVideo";
@@ -14,8 +16,8 @@ import { PhoneVideo } from "./PhoneVideo";
 // Hero with the one-field form and the demo video → benefits → how it learns → key features (dark) → industries → FAQ
 // → final call. A visitor's website goes to /ai-chat/build/<token>, which follows the build and shows the agent.
 
-const HERO_BG = "https://framerusercontent.com/images/LTzUgqhBMU0fYD8l2vHeGvu8dQI.jpg";
-const DARK = "#0a0a14";
+export const HERO_BG = "https://framerusercontent.com/images/LTzUgqhBMU0fYD8l2vHeGvu8dQI.jpg";
+export const DARK = "#0a0a14";
 
 const BENEFITS = [
   { icon: Rocket, title: "Live in minutes", text: "No code and no training: just your website address." },
@@ -40,13 +42,13 @@ export const faq = (fullSite: boolean) => [
   { q: "Is my information safe?", a: "Your pages are used only to build your own assistant, which never sees another business's data. Demo chats are deleted automatically after 90 days." },
 ];
 
-const section: React.CSSProperties = { width: "100%", maxWidth: 1280, margin: "0 auto", padding: "100px 40px 0", scrollMarginTop: 80 }; // body is a flex column
-const h2Style: React.CSSProperties = { fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1.1, margin: "18px 0 14px" };
-const whiteCard: React.CSSProperties = { background: "#fff", borderRadius: 16, boxShadow: "0 14px 34px rgba(0,0,0,.18)" };
+export const section: React.CSSProperties = { width: "100%", maxWidth: 1280, margin: "0 auto", padding: "100px 40px 0", scrollMarginTop: 80 }; // body is a flex column
+export const h2Style: React.CSSProperties = { fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1.1, margin: "18px 0 14px" };
+export const whiteCard: React.CSSProperties = { background: "#fff", borderRadius: 16, boxShadow: "0 14px 34px rgba(0,0,0,.18)" };
 
 /* ─── small visual pieces ─────────────────────────────────────────── */
 
-function Bubble({ from, children }: { from: "visitor" | "agent"; children: React.ReactNode }) {
+export function Bubble({ from, children }: { from: "visitor" | "agent"; children: React.ReactNode }) {
   const visitor = from === "visitor";
   return (
     <div style={{ width: "fit-content", maxWidth: "88%", marginLeft: visitor ? "auto" : 0, padding: "10px 14px", fontSize: 14.5, lineHeight: 1.45,
@@ -57,7 +59,7 @@ function Bubble({ from, children }: { from: "visitor" | "agent"; children: React
   );
 }
 
-function StepPill({ n, title }: { n: number; title: string }) {
+export function StepPill({ n, title }: { n: number; title: string }) {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "8px 16px 8px 8px", borderRadius: 999, background: COLORS.blue, color: "#fff", fontWeight: 600, fontSize: 15 }}>
       <span style={{ width: 28, height: 28, borderRadius: 999, background: "#fff", color: COLORS.blue, display: "grid", placeItems: "center", fontSize: 14 }}>{n}</span>
@@ -67,7 +69,7 @@ function StepPill({ n, title }: { n: number; title: string }) {
 }
 
 /** A feature on the dark section: title, text, and a picture of it. */
-function Feature({ title, text, children, tint }: { title: string; text: string; children: React.ReactNode; tint: string }) {
+export function Feature({ title, text, children, tint }: { title: string; text: string; children: React.ReactNode; tint: string }) {
   return (
     <div style={{ background: "#13131f", border: "1px solid rgba(255,255,255,.08)", borderRadius: 26, padding: 14, height: "100%", display: "flex", flexDirection: "column" }}>
       <div style={{ padding: "22px 22px 20px", textAlign: "center" }}>
@@ -268,7 +270,8 @@ export function AiChatLanding({ categories, open, campaign }: { categories: Cate
               <Feature title="On WhatsApp, Instagram and Messenger" text="The same agent can answer where your customers already are, not just on your website." tint="linear-gradient(135deg,#0ea5e9,#22c55e)">
                 <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
                   {(["whatsapp", "instagram", "messenger"] as const).map((b) => (
-                    <span key={b} style={{ ...whiteCard, width: 84, height: 84, borderRadius: 24, display: "grid", placeItems: "center" }}><BrandIcon brand={b} size={42} /></span>
+                    <Link key={b} href={CHANNELS[b].path} aria-label={CHANNELS[b].linkText} className="fs-ai-link"
+                      style={{ ...whiteCard, width: 84, height: 84, borderRadius: 24, display: "grid", placeItems: "center" }}><BrandIcon brand={b} size={42} /></Link>
                   ))}
                 </div>
               </Feature>

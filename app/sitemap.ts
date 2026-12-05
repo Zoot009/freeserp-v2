@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/sanity";
 import { TOOL_PAGES } from "@/components/tool-page/pages";
+import { CHANNELS } from "@/components/ai-chat/channels";
 import { HREFLANG, LANGS, pageUrl } from "@/components/rank-tracker/copy";
 
 // The marketing site's canonical origin. Hardcoded on purpose — freeserp.com is
@@ -45,13 +46,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    // The AI chatbot demo. Only /ai-chat: the ad pages (/ai-chat/<code>) and build pages are never indexed.
-    {
-      url: `${SITE}/ai-chat`,
+    // The AI chatbot demo and its channel pages. Not the ad pages (/ai-chat/<code>) or build pages: never indexed.
+    ...["/ai-chat", ...Object.values(CHANNELS).map((c) => c.path)].map((p) => ({
+      url: `${SITE}${p}`,
       lastModified: now,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.9,
-    },
+    })),
     // Product and suite pages (each canonical to itself, indexable).
     ...["/google-maps-audit", "/aeo-geo-audit", "/ai-rank-tracker", "/competitor-analysis", "/tracking-suite", "/audit-suite", "/rank-tracking-tools"].map((p) => ({
       url: `${SITE}${p}`,

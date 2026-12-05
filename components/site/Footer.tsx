@@ -29,6 +29,7 @@ const COLS = [
       "Keyword Score Checker",
     ],
   },
+  { h: "AI Chatbots", l: ["Website AI Chatbot", "WhatsApp AI Chatbot", "Instagram AI Chatbot", "Facebook AI Chatbot"] },
   { h: "Legal", l: ["Privacy Policy", "Terms of Service", "Refund Policy"] },
   { h: "Connect", l: ["Contact Us", "support@freeserp.com"] },
 ] as const;
@@ -55,6 +56,10 @@ const FOOTER_HREFS: Record<string, string> = {
   "Internal Link Analysis": "/internal-link-analysis",
   "Keyword Research": "/keyword-research",
   "Keyword Score Checker": "/keyword-score-checker",
+  "Website AI Chatbot": "/ai-chat",
+  "WhatsApp AI Chatbot": "/whatsapp-ai-chatbot",
+  "Instagram AI Chatbot": "/instagram-ai-chatbot",
+  "Facebook AI Chatbot": "/facebook-ai-chatbot",
   Dashboard: appUrl("/dashboard"),
   "Privacy Policy": "/privacy",
   "Terms of Service": "/terms",
