@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { ArrowUpRight } from "@/components/site/icons";
+import { TrackNotFound } from "@/components/site/TrackNotFound";
 
 // Root not-found — also catches every unmatched URL across the marketing site.
 // Next auto-injects `<meta name="robots" content="noindex">` for 404s, so there's
@@ -12,6 +13,7 @@ import { ArrowUpRight } from "@/components/site/icons";
 export default function NotFound() {
   return (
     <>
+      <TrackNotFound />
       <Nav />
       <main
         style={{

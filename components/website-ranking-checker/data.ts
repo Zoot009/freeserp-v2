@@ -1,3 +1,4 @@
+import { FREE_PLAN } from "@/components/site/freePlan";
 export type FeatureBlock = {
   title: string;
   paras: readonly string[];
@@ -19,7 +20,7 @@ export const FEATURE_BLOCKS: FeatureBlock[] = [
     title: "Check Your Website Ranking Free",
     paras: [
       "Most ranking tools lock your data behind expensive monthly plans, charging $29 to $99 per month for the same basic rank check you needed in the first place. FreeSERP gives you 100 free credits a month for your first 3 months — no credit card required — and paid plans start at $9 per month, with credits that also cover site audits, local grid scans and keyword research.",
-      "Your free checks work on any domain, for any keyword, in any country. Free accounts get one tracking project with unlimited keywords, up to 10 manual checks a day and full rank history — enough to see your real positions, spot ranking drops, and decide whether FreeSERP fits your workflow before spending anything.",
+      `Your free checks work on any domain, for any keyword, in any country. Free accounts get ${FREE_PLAN.projects} tracking project with up to ${FREE_PLAN.keywordsPerProject} keywords, up to ${FREE_PLAN.checksPerDay} manual checks a day and full rank history — enough to see your real positions, spot ranking drops, and decide whether FreeSERP fits your workflow before spending anything.`,
     ],
     img: "/serp-image/sparkles.png",
     alt: "website-ranking-checker — check your website ranking free",
@@ -97,7 +98,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Is the website ranking checker really free?",
-    a: "Yes — the free plan gives you 100 credits a month for your first 3 months with no credit card. Check any domain, any keyword, and any country. When you need more, plans start at $9/month. The free plan has one project with unlimited keywords and up to 10 manual checks a day; paid plans add more projects and scheduled daily checks.",
+    a: `Yes — the free plan gives you ${FREE_PLAN.monthlyCredits} credits a month for your first ${FREE_PLAN.months} months with no credit card. Check any domain, any keyword, and any country. When you need more, plans start at $9/month. The free plan has ${FREE_PLAN.projects} project with up to ${FREE_PLAN.keywordsPerProject} keywords and up to ${FREE_PLAN.checksPerDay} manual checks a day; paid plans add more projects, unlimited keywords and scheduled daily checks.`,
   },
   {
     q: "Why does my ranking look different when I search for myself?",

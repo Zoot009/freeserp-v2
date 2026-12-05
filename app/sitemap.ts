@@ -84,6 +84,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${SITE}/refund-policy`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    // The blog's author page (indexable, canonical to itself).
+    {
+      url: `${SITE}/author/prasad-pol`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
   ];
 
   let posts: Awaited<ReturnType<typeof getAllPosts>> = [];

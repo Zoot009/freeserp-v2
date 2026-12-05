@@ -162,6 +162,19 @@ export function hasExistingVisitorId(): boolean {
 // Migrates any pre-existing localStorage id; falls back to an ephemeral id when
 // both cookies and storage are unavailable so a touch can still fire.
 /**
+ * The browser itself says it is driven by a script or headless — true even when
+ * the user agent is faked: webdriver (Puppeteer, Playwright, Selenium), no
+ * languages, or HeadlessChrome among the client-hint brands (new headless mode).
+ * Not a 0x0 window: Android in-app browsers (Facebook, Instagram — ad traffic)
+ * report that too. Exported for tests.
+ */
+export function looksAutomated(nav: Navigator = navigator): boolean {
+  if (nav.webdriver === true || !nav.languages?.length) return true
+  const brands = (nav as Navigator & { userAgentData?: { brands?: { brand: string }[] } }).userAgentData?.brands
+  return !!brands?.some((b) => /headless/i.test(b.brand))
+}
+
+/**
  * Flags the backend uses to keep a hit out of visitor analytics (backend
  * shared/trafficFilter.ts); empty for a normal visitor.
  *  - automated=1: the browser is driven by a script. navigator.webdriver is set by
@@ -174,13 +187,17 @@ export function hasExistingVisitorId(): boolean {
 export function trackingQuery(): string {
   if (typeof window === "undefined") return ""
   const flags: string[] = []
-  if (navigator.webdriver === true || !navigator.languages?.length) flags.push("automated=1")
+  if (looksAutomated()) flags.push("automated=1")
   try {
+    // The mark is also a *.freeserp.com cookie (like the visitor id), so marking the
+    // browser on either site covers both: localStorage alone is per site.
     const mark = new URLSearchParams(window.location.search).get("fs_internal")
+    if (mark === "1" || mark === "0") document.cookie = `fs_internal=${mark}${visitorCookieAttrs()}`
     if (mark === "1") localStorage.setItem("fs_internal", "1")
     if (mark === "0") localStorage.removeItem("fs_internal")
+    const marked = localStorage.getItem("fs_internal") === "1" || /(?:^|;\s*)fs_internal=1(?:;|$)/.test(document.cookie)
     const production = /(^|\.)freeserp\.com$/.test(window.location.hostname)
-    if (localStorage.getItem("fs_internal") === "1" || !production) flags.push("internal=1")
+    if (marked || !production) flags.push("internal=1")
   } catch {
     // No localStorage: count the hit as a visitor.
   }

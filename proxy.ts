@@ -39,12 +39,19 @@ function isLanguageCode(segment: string) {
   }
 }
 
-// Scoped to LANDING_ROOTS only — every other route on the site (/, /pricing,
+// Scoped to LANDING_ROOTS (plus the "//" collapse below) — every other route on the site (/, /pricing,
 // /blog, /api/contact, ...) is never touched. The `matcher` below is the
 // primary, build-time-verifiable guarantee of that; this in-function guard
 // is a second, redundant safety net in case the matcher is ever loosened.
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // //signup, //pricing → the clean path (301), which then hits next.config redirects.
+  if (pathname.includes("//")) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.replace(/\/{2,}/g, "/");
+    return NextResponse.redirect(url, 301);
+  }
 
   const root = LANDING_ROOTS.find(
     (r) => pathname === r || pathname.startsWith(`${r}/`),
@@ -72,5 +79,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/free-serp-checker", "/free-serp-checker/:path*"],
+  // "/(/.*)" = paths starting with "//" only, for the redirect at the top.
+  matcher: ["/free-serp-checker", "/free-serp-checker/:path*", "/(/.*)"],
 };

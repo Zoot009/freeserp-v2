@@ -12,6 +12,7 @@
 
 import { AppCtaLink } from "@/components/site/AppCtaLink";
 import { CREDIT_PLANS, FREE_CREDITS, planSlug } from "./PricingPlans";
+import { FREE_PLAN } from "@/components/site/freePlan";
 
 type Cell = string | number | boolean;
 
@@ -57,7 +58,8 @@ const SECTIONS: { title: string; rows: CompareRow[] }[] = [
       { feature: "Automated recurring checks", values: [false, true, true, true] },
       { feature: "69 countries, all devices", values: [true, true, true, true] },
       { feature: "Projects", values: [1, 50, 50, 50] },
-      { feature: "Keywords per project", values: ["Unlimited", "Unlimited", "Unlimited", "Unlimited"] },    ],
+      { feature: "Keywords per project", values: [FREE_PLAN.keywordsPerProject, "Unlimited", "Unlimited", "Unlimited"] },
+      { feature: "Manual rank checks a day", values: [FREE_PLAN.checksPerDay, "Unlimited", "Unlimited", "Unlimited"] },    ],
   },
   {
     title: "Research and audits",
