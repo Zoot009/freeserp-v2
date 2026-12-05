@@ -1,0 +1,4 @@
+This is a Brave Creators publisher verification file.
+
+Domain: freeserp.com
+Token: 035cbe7e680e6ad9c2120e6ceb2b550ab4eeb06ca2a5b67e00026e0b97ec7acd
