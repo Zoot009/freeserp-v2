@@ -3,8 +3,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import "./pricing.css";
 import { Topups } from "./PricingPlans";
-import { PlanPicker } from "./PlanPicker";
-import { ComparePlans } from "./ComparePlans";
+import { Plans } from "./PlanPicker";
 import { Enterprise } from "./Enterprise";
 
 const PAGE_URL = "https://freeserp.com/pricing";
@@ -85,9 +84,7 @@ export default function PricingPage() {
         <div style={{ background: "#f5f6f8" }}>
 
           {/* Free is a peer of the paid tiers, not a footnote beside them. */}
-          <section style={{ maxWidth: 1320, margin: "0 auto", padding: "52px 16px 46px" }}>
-            <PlanPicker />
-
+          <Plans>
             <p
               style={{
                 textAlign: "center",
@@ -98,12 +95,13 @@ export default function PricingPage() {
                 lineHeight: 1.65,
               }}
             >
-              Five credits check one keyword. Plan credits refill every month, on annual plans too;
-              top-ups last a month. Whatever expires soonest is always spent first.
+              Five credits check one keyword. Plan credits refill every month, on annual plans too.
+              Unused plan credits don&apos;t roll over: each month&apos;s expire when the next month&apos;s
+              arrive. Top-ups expire one month after purchase. Whatever expires soonest is always
+              spent first.
             </p>
-          </section>
+          </Plans>
 
-          <ComparePlans />
           <Topups />
           <Enterprise />
 

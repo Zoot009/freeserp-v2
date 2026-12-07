@@ -178,7 +178,7 @@ export function Footer() {
             fontSize: 14,
           }}
         >
-          <span>© FreeSERP 2026. All Rights Reserved</span>
+          <span>© FreeSERP {new Date().getFullYear()}. All Rights Reserved</span>
           <span>Made with precision for SEO professionals</span>
         </div>
       </div>

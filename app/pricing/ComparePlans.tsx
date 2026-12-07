@@ -11,7 +11,7 @@
 // inside the table's own flow, so a collision is not possible.
 
 import { AppCtaLink } from "@/components/site/AppCtaLink";
-import { CREDIT_PLANS, FREE_CREDITS, planSlug } from "./PricingPlans";
+import { CREDIT_PLANS, FREE_CREDITS, FREE_MONTHS, LITE_PLAN, planSlug, type PlanSize } from "./PricingPlans";
 import { FREE_PLAN } from "@/components/site/freePlan";
 
 type Cell = string | number | boolean;
@@ -20,13 +20,30 @@ interface CompareRow {
   feature: string;
   /** What it draws from the shared balance, shown as a quiet tag. */
   tag?: string;
-  /** Free, then one per plan in CREDIT_PLANS order. */
+  /** Free, then one per plan in PLANS order. */
   values: Cell[];
 }
 
+// Lite lives outside CREDIT_PLANS because it is annual-only (`price: null`), but
+// it is a paid plan with every tool, so it gets a column here.
+const PLANS: {
+  label: string;
+  /** $/mo on monthly billing; null = annual-only. */
+  price: number | null;
+  /** $/mo on annual billing. */
+  annual: number;
+  credits: number;
+  slug: (annual: boolean) => string;
+  popular?: boolean;
+  sizes?: PlanSize[];
+}[] = [
+  { label: LITE_PLAN.label, price: null, annual: LITE_PLAN.annual, credits: LITE_PLAN.credits, slug: () => LITE_PLAN.slug },
+  ...CREDIT_PLANS.map((p) => ({ ...p, slug: (annual: boolean) => planSlug(p, annual) })),
+];
+
 /** A plan's value from its credits, as a "low–high" range across Agency's sizes. */
 const perPlan = (f: (credits: number) => number) =>
-  CREDIT_PLANS.map((p) => {
+  PLANS.map((p) => {
     const fmt = (c: number) => f(c).toLocaleString("en-US");
     return p.sizes ? `${fmt(p.sizes[0]!.credits)}–${fmt(p.sizes.at(-1)!.credits)}` : fmt(p.credits);
   });
@@ -42,55 +59,67 @@ const SECTIONS: { title: string; rows: CompareRow[] }[] = [
       { feature: "Rank checks", tag: "5 credits each", values: [FREE_CREDITS / 5, ...perPlan((c) => c / 5)] },
       // A keyword checked every day for 30 days is 150 credits.
       { feature: "Keywords tracked daily", tag: "for a full month", values: [false, ...perPlan((c) => Math.floor(c / 150))] },
-      { feature: "Top up any amount", tag: "from $5, lasts a month", values: [false, true, true, true] },
-      { feature: "Available for", values: ["3 months", "Ongoing", "Ongoing", "Ongoing"] },
+      { feature: "Top up any amount", tag: "from $5, lasts a month", values: [false, true, true, true, true] },
+      { feature: "Available for", values: ["3 months", "Ongoing", "Ongoing", "Ongoing", "Ongoing"] },
     ],
   },
   {
     title: "Rank tracking",
     rows: [
-      { feature: "Google rank tracking", tag: "5 / keyword", values: [true, true, true, true] },
-      { feature: "Bing rank tracking", tag: "5 / keyword", values: [false, true, true, true] },
-      { feature: "YouTube rank tracking", tag: "5 / keyword", values: [false, true, true, true] },
-      { feature: "Local map grid scans", tag: "35–1,475 / scan", values: [false, true, true, true] },
-      { feature: "AI visibility tracking", tag: "5–35 / answer", values: [false, true, true, true] },
-      { feature: "All Keywords view", tag: "free", values: [true, true, true, true] },
-      { feature: "Automated recurring checks", values: [false, true, true, true] },
-      { feature: "69 countries, all devices", values: [true, true, true, true] },
-      { feature: "Projects", values: [1, 50, 50, 50] },
-      { feature: "Keywords per project", values: [FREE_PLAN.keywordsPerProject, "Unlimited", "Unlimited", "Unlimited"] },
-      { feature: "Manual rank checks a day", values: [FREE_PLAN.checksPerDay, "Unlimited", "Unlimited", "Unlimited"] },    ],
+      { feature: "Google rank tracking", tag: "5 / keyword", values: [true, true, true, true, true] },
+      { feature: "Bing rank tracking", tag: "5 / keyword", values: [false, true, true, true, true] },
+      { feature: "YouTube rank tracking", tag: "5 / keyword", values: [false, true, true, true, true] },
+      { feature: "Local map grid scans", tag: "35–1,475 / scan", values: [false, true, true, true, true] },
+      { feature: "AI visibility tracking", tag: "5–35 / answer", values: [false, true, true, true, true] },
+      { feature: "All Keywords view", tag: "free", values: [true, true, true, true, true] },
+      { feature: "Automated recurring checks", values: [false, true, true, true, true] },
+      { feature: "69 countries, all devices", values: [true, true, true, true, true] },
+      { feature: "Projects", values: [1, 50, 50, 50, 50] },
+      { feature: "Keywords per project", values: [FREE_PLAN.keywordsPerProject, "Unlimited", "Unlimited", "Unlimited", "Unlimited"] },
+      { feature: "Manual rank checks a day", values: [FREE_PLAN.checksPerDay, "Unlimited", "Unlimited", "Unlimited", "Unlimited"] },    ],
   },
   {
     title: "Research and audits",
     rows: [
-      { feature: "Keyword Magic Tool", tag: "35–190 / search", values: [false, true, true, true] },
-      { feature: "Rows per keyword search", values: [false, "1,000", "1,000", "1,000"] },
-      { feature: "Website Audit", tag: "5 / 20 pages", values: [false, true, true, true] },
-      { feature: "Page Audit", tag: "5 / audit", values: [false, true, true, true] },
-      { feature: "AEO & GEO Audit", tag: "105–1,545 / audit", values: [false, true, true, true] },
-      { feature: "Google Maps Audit", tag: "95 / audit", values: [false, true, true, true] },
-      { feature: "Competitor Analysis", tag: "25 / analysis", values: [false, true, true, true] },
-      { feature: "AI Internal Linking", tag: "10 / crawl", values: [false, true, true, true] },
-      { feature: "Keyword Score Checker", tag: "15 / page", values: [false, true, true, true] },
-      { feature: "Quick Serp", tag: "5–20 / lookup", values: [false, true, true, true] },
+      { feature: "Keyword Magic Tool", tag: "35–190 / search", values: [false, true, true, true, true] },
+      { feature: "Rows per keyword search", values: [false, "1,000", "1,000", "1,000", "1,000"] },
+      { feature: "Website Audit", tag: "5 / 20 pages", values: [false, true, true, true, true] },
+      { feature: "Page Audit", tag: "5 / audit", values: [false, true, true, true, true] },
+      { feature: "AEO & GEO Audit", tag: "105–1,545 / audit", values: [false, true, true, true, true] },
+      { feature: "Google Maps Audit", tag: "95 / audit", values: [false, true, true, true, true] },
+      { feature: "Competitor Analysis", tag: "25 / analysis", values: [false, true, true, true, true] },
+      { feature: "AI Internal Linking", tag: "10 / crawl", values: [false, true, true, true, true] },
+      { feature: "Keyword Score Checker", tag: "15 / page", values: [false, true, true, true, true] },
+      { feature: "Quick Serp", tag: "5–20 / lookup", values: [false, true, true, true, true] },
     ],
   },
   {
     title: "Data and support",
     rows: [
-      { feature: "Search Console and GA4", tag: "no credits", values: [false, true, true, true] },
-      { feature: "CSV and PDF export", values: [false, true, true, true] },
-      { feature: "Email support", values: [true, true, true, true] },
-      { feature: "Priority support", values: [false, false, true, true] },
+      { feature: "Search Console and GA4", tag: "no credits", values: [false, true, true, true, true] },
+      { feature: "CSV and PDF export", values: [false, true, true, true, true] },
+      { feature: "Email support", values: [true, true, true, true, true] },
+      { feature: "Priority support", values: [false, false, false, true, true] },
     ],
   },
 ];
 
-const COLUMNS = ["Free", ...CREDIT_PLANS.map((p) => p.label)];
-const PRICES = ["$0", ...CREDIT_PLANS.map((p) => `$${p.price}`)];
-const SLUGS = ["", ...CREDIT_PLANS.map((p) => planSlug(p, false))];
-const FEATURED = 1 + CREDIT_PLANS.findIndex((p) => p.popular);
+const COLUMNS = ["Free Trial", ...PLANS.map((p) => p.label)];
+const FEATURED = 1 + PLANS.findIndex((p) => p.popular);
+
+/** A column's header price, matching the plan cards for the chosen billing. */
+function columnPrice(i: number, annual: boolean) {
+  if (i === 0) return { price: 0, note: `ends after ${FREE_MONTHS} months, no card`, path: "/signup" };
+  const p = PLANS[i - 1]!;
+  const yearly = annual || p.price === null;
+  return {
+    price: yearly ? p.annual : p.price!,
+    note: yearly
+      ? `$${(p.annual * 12).toLocaleString("en-US")} charged today, renews yearly${p.price === null ? " · annual only" : ""}`
+      : "",
+    path: `/pricing?plan=${p.slug(yearly)}`,
+  };
+}
 
 function Tick() {
   return (
@@ -114,7 +143,7 @@ function renderCell(v: Cell) {
   return <span style={{ fontWeight: 600 }}>{v}</span>;
 }
 
-export function ComparePlans() {
+export function ComparePlans({ annual }: { annual: boolean }) {
   return (
     <section style={{ maxWidth: 1080, margin: "0 auto", padding: "8px 24px 72px" }}>
       <h2
@@ -129,16 +158,18 @@ export function ComparePlans() {
         Compare plans
       </h2>
       <p style={{ fontSize: 14.5, color: "#6b7280", margin: "0 0 24px", maxWidth: 600, lineHeight: 1.6 }}>
-        Free covers Google rank tracking. Every paid plan unlocks every tool, and what changes is how
+        The {FREE_MONTHS}-month free trial covers Google rank tracking. Every paid plan unlocks every tool, and what changes is how
         many credits you get — the tags show what each one draws from that balance.
       </p>
 
       <div className="pr-scroll">
-        <table className="pr-compare" style={{ minWidth: 760 }}>
+        <table className="pr-compare" style={{ minWidth: 880 }}>
           <thead>
             <tr>
               <th className="pr-feature" />
-              {COLUMNS.map((name, i) => (
+              {COLUMNS.map((name, i) => {
+                const { price, note, path } = columnPrice(i, annual);
+                return (
                 <th key={name} className={i === FEATURED ? "pr-col-featured" : undefined}>
                   <div style={{ paddingBottom: 12 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#6b7280", letterSpacing: "0.01em" }}>
@@ -153,19 +184,21 @@ export function ComparePlans() {
                         marginTop: 2,
                       }}
                     >
-                      {PRICES[i]}
+                      ${price}
                       {i > 0 && <span style={{ fontSize: 12, fontWeight: 500, color: "#9ca3af" }}>/mo</span>}
                     </div>
+                    {note && <div style={{ fontSize: 11.5, color: "#9ca3af" }}>{note}</div>}
                     <AppCtaLink
-                      path={i === 0 ? "/signup" : `/pricing?plan=${SLUGS[i]}`}
+                      path={path}
                       className={`pr-cta${i === FEATURED ? " pr-cta--primary" : ""}`}
                       style={{ marginTop: 10, padding: "8px 10px", fontSize: 13 }}
                     >
-                      {i === 0 ? "Start free" : "Choose"}
+                      {i === 0 ? "Start free trial" : "Choose"}
                     </AppCtaLink>
                   </div>
                 </th>
-              ))}
+                );
+              })}
             </tr>
           </thead>
 

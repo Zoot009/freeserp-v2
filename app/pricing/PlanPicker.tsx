@@ -4,14 +4,15 @@
 // the toggle — every price is in the static HTML (annual is the default view),
 // so the page still renders without JS.
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AppCtaLink } from "@/components/site/AppCtaLink";
+import { ComparePlans } from "./ComparePlans";
 import { CREDIT_PLANS, FREE_MONTHS, LITE_PLAN, planSlug, whatItBuys, type CreditPlan } from "./PricingPlans";
 
 type Interval = "month" | "year";
 
 // Rounded down, so a discount is never overstated.
-const pct = (price: number, now: number) => Math.floor((1 - now / price) * 100);
+const pct = (price: number, now: number) => Math.round((1 - now / price) * 100);
 const MAX_OFF = Math.max(...CREDIT_PLANS.flatMap((p) => (p.sizes ?? [p]).map((s) => pct(s.price, s.annual))));
 
 // Christmas & New Year wording on the annual saving, until 6 Jan 2027. Checked
@@ -77,7 +78,7 @@ function PaidCard({ plan, interval }: { plan: CreditPlan; interval: Interval }) 
           <Price
             now={size.annual}
             was={size.price}
-            note={`$${(size.annual * 12).toLocaleString()} billed yearly${save > 0 ? ` · save $${save.toLocaleString()}` : ""}`}
+            note={`$${(size.annual * 12).toLocaleString()} charged today, renews yearly${save > 0 ? ` · save $${save.toLocaleString()}` : ""}`}
           />
         ) : size.intro ? (
           <Price now={size.intro} was={size.price} note={`First month, then renews at $${size.price}/mo`} />
@@ -94,17 +95,36 @@ function PaidCard({ plan, interval }: { plan: CreditPlan; interval: Interval }) 
   );
 }
 
-export function PlanPicker() {
+/**
+ * The plan cards and the comparison table, sharing one Monthly / Annual toggle
+ * so the table's prices always match the cards. `children` sits under the cards.
+ */
+export function Plans({ children }: { children: ReactNode }) {
   const [interval, setBilling] = useState<Interval>("year");
+  return (
+    <>
+      <section style={{ maxWidth: 1320, margin: "0 auto", padding: "52px 16px 46px" }}>
+        <PlanPicker interval={interval} setBilling={setBilling} />
+        {children}
+      </section>
+      <ComparePlans annual={interval === "year"} />
+    </>
+  );
+}
+
+function PlanPicker({ interval, setBilling }: { interval: Interval; setBilling: (v: Interval) => void }) {
   return (
     <>
       <div className="pp-bar">
         <div>
-          <h2>All plans</h2>
+          <h2>Individual plans</h2>
           <p suppressHydrationWarning>
             {FESTIVE
               ? `🎄 Christmas & New Year offer: pay yearly and save up to ${MAX_OFF}%.`
               : `Pay yearly and save up to ${MAX_OFF}%.`}
+          </p>
+          <p>
+            One login per plan. Need several people on one balance? <a href="#teams">See team plans</a>
           </p>
         </div>
         <div className="pp-toggles">
@@ -130,13 +150,15 @@ export function PlanPicker() {
         <div className="pp-card">
           <div className="pp-panel">
             <div className="pp-head">
-              <h3>Free</h3>
-              <span className="pp-chip pp-chip--quiet">{FREE_MONTHS} months</span>
+              <h3>Free Trial</h3>
+              <span className="pp-chip pp-chip--quiet">{FREE_MONTHS} Months</span>
             </div>
-            <p className="pp-who">Try Google rank tracking, no card</p>
-            <Price now={0} note={`For your first ${FREE_MONTHS} months, then pick a plan`} />
+            <p className="pp-who">
+              Get {FREE_MONTHS} months of free access to Google rank tracking. No credit card required.
+            </p>
+            <Price now={0} note={`Free access ends after ${FREE_MONTHS} months — then pick a plan to keep going`} />
             <AppCtaLink path="/signup" className="pp-cta">
-              Start free
+              Start free trial
             </AppCtaLink>
           </div>
           <Credits credits="100 credits" lines={["Refilled on the 1st", ...whatItBuys(100).slice(0, 1)]} />
@@ -150,7 +172,7 @@ export function PlanPicker() {
               <span className="pp-chip pp-chip--quiet">Annual only</span>
             </div>
             <p className="pp-who">Every paid tool, at light use</p>
-            <Price now={LITE_PLAN.annual} note={`$${LITE_PLAN.annual * 12} billed yearly`} />
+            <Price now={LITE_PLAN.annual} note={`$${LITE_PLAN.annual * 12} charged today, renews yearly`} />
             <AppCtaLink path={`/pricing?plan=${LITE_PLAN.slug}`} className="pp-cta">
               Get Lite
             </AppCtaLink>

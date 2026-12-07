@@ -26,14 +26,27 @@ const FOR_WHO = [
 
 export function Enterprise() {
   return (
-    <section style={{ maxWidth: 1080, margin: "0 auto", padding: "0 24px 80px" }}>
+    <section id="teams" style={{ maxWidth: 1080, margin: "0 auto", padding: "0 24px 80px", scrollMarginTop: 88 }}>
       <div className="pr-ent">
         <div style={{ padding: "36px 34px" }}>
+          <div
+            style={{
+              fontSize: 11.5,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#4a8fff",
+              marginBottom: 8,
+            }}
+          >
+            Team plans · custom quote
+          </div>
           <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.025em", margin: 0 }}>
             FreeSERP for teams
           </h2>
           <p style={{ fontSize: 14.5, lineHeight: 1.65, color: "rgba(255,255,255,.62)", margin: "12px 0 22px" }}>
-            Past a certain size the question stops being how many credits and starts being how the
+            The plans above are for one person: one login, one balance. A team plan puts several
+            people on a shared balance, billed to the company. Past a certain size the question stops being how many credits and starts being how the
             account is run — who can spend, who gets billed, and what the reports look like when a
             client sees them.
           </p>
