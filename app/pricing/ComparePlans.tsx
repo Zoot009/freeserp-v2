@@ -55,7 +55,8 @@ function sections(plans: Plan[]): { title: string; rows: CompareRow[] }[] {
       { feature: "Credits per month", values: [FREE_CREDITS, ...perPlan((c) => c)] },
       { feature: "Rank checks", tag: "5 credits each", values: [FREE_CREDITS / 5, ...perPlan((c) => c / 5)] },
       // A keyword checked every day for 30 days is 150 credits.
-      { feature: "Keywords tracked daily, account total", tag: "for a full month", values: [false, ...perPlan((c) => Math.floor(c / 150))] },
+      // Lite's 100 credits can't track one keyword daily for a month: a dash, not a bare "0".
+      { feature: "Keywords tracked daily, account total", tag: "for a full month", values: [false, ...plans.map((p) => (p.credits >= 150 ? Math.floor(p.credits / 150).toLocaleString("en-US") : false))] },
       { feature: "Top up any amount", tag: "from $5, lasts a month", values: [false, true, true, true, true] },
       { feature: "Available for", values: ["3 months", "Ongoing", "Ongoing", "Ongoing", "Ongoing"] },
     ],
