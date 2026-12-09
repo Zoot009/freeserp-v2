@@ -20,6 +20,7 @@ import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
 import { GeoGridDemo } from "@/components/demos/GeoGridDemo";
 import { YouTubeRankDemo } from "@/components/demos/YouTubeRankDemo";
 import { AiAnswerDemo } from "@/components/demos/AiAnswerDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 // This page's own type stack, not the site's. The root layout puts Archivo on
 // <body>; the design is set in Geist with Bebas Neue display headings, so both
@@ -38,7 +39,7 @@ const geist = Geist({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Rank Tracking Tools for Mobile & Desktop | FreeSERP",
   description:
     "Track keyword rankings on mobile and desktop in 69 countries, plus Google Maps, YouTube and AI answers. History, alerts, competitors, exports. Free Google rank tracking.",
@@ -73,6 +74,10 @@ export const metadata: Metadata = {
       "Track keyword positions per device and country, plus Google Maps, YouTube and AI answers. History, alerts and exports. Free Google rank tracking.",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/rank-tracking-tools", baseMetadata);
+}
 
 export default function RankTrackingToolsPage() {
   return (

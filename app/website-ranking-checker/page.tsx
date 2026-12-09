@@ -16,12 +16,13 @@ import {
 } from "@/components/website-ranking-checker/data";
 import { DemoSection } from "@/components/demos/DemoSection";
 import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 const PAGE_URL = "https://freeserp.com/website-ranking-checker";
 const DESCRIPTION =
   "Check your website rankings on Google with FreeSERP's free website ranking checker. Find keyword positions and monitor your search visibility.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Website Ranking Checker — Where Does My Site Rank? | FreeSERP",
   description: DESCRIPTION,
   keywords:
@@ -44,6 +45,10 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/website-ranking-checker", baseMetadata);
+}
 
 export default function WebsiteRankingCheckerPage() {
   return (

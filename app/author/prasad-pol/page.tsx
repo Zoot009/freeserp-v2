@@ -2,15 +2,20 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { COLORS } from "@/components/site/constants";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 const SITE = "https://freeserp.com";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Prasad Pol — Local SEO Specialist | FreeSERP",
   description:
     "Prasad Pol is a Local SEO specialist and web developer working in SEO since 2011. Author at FreeSERP.",
   alternates: { canonical: `${SITE}/author/prasad-pol` },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/author/prasad-pol", baseMetadata);
+}
 
 const personJsonLd = {
   "@context": "https://schema.org",

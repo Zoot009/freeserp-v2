@@ -37,6 +37,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { DemoSection } from "@/components/demos/DemoSection";
 import { CompetitorDemo } from "@/components/demos/CompetitorDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 /**
  * /competitor-analysis — the paid-acquisition landing page for the Competitor
@@ -84,7 +85,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "SEO Competitor Analysis Tool & Audit Guide — FreeSERP",
   description:
     "Run a competitive SEO audit: compare your page with the pages outranking it on content, speed and authority, then get a prioritised plan. Plans from $9/month.",
@@ -116,6 +117,10 @@ export const metadata: Metadata = {
       "Compare your page with the pages outranking it on content, speed, internal links and authority, and get a prioritised plan to close the gaps.",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/competitor-analysis", baseMetadata);
+}
 
 /* ══════════════════════════════════════════════════════════════════════════
    CONTENT — everything a marketer edits between campaigns lives in this block.

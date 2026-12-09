@@ -5,7 +5,7 @@ import { Footer } from "@/components/site/Footer";
 const DESCRIPTION =
   "FreeSERP offers SEO tools for rank tracking, SERP analysis, keyword research and website audits. Get 100 free credits monthly for your first 3 months.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "FreeSERP — Rank Tracking and Competitor Intelligence Tool",
   description: DESCRIPTION,
   alternates: { canonical: "https://freeserp.com" },
@@ -26,6 +26,10 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/", baseMetadata);
+}
 import { Hero } from "@/components/home/Hero";
 import { Ticker } from "@/components/home/Ticker";
 import { InsideApp } from "@/components/home/InsideApp";
@@ -44,6 +48,7 @@ import {
   HOME_SOFTWARE_APP_SCHEMA,
   HOME_FAQ_SCHEMA,
 } from "@/components/home/data";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 export default function HomePage() {
   return (

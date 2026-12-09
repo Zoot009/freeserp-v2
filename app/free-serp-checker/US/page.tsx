@@ -21,6 +21,7 @@ import { content } from "./content";
 import "./ads.css";
 import { DemoSection } from "@/components/demos/DemoSection";
 import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 /**
  * /free-serp-checker/US — the paid-acquisition landing page for the US market.
@@ -58,7 +59,7 @@ const archivo = Archivo({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: content.meta.title,
   description: content.meta.description,
   // Paid-traffic destination that restates /serp-checker, so it names that page
@@ -68,6 +69,10 @@ export const metadata: Metadata = {
   // signal, and Google can carry the noindex over to /serp-checker itself.
   alternates: { canonical: "/serp-checker" },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/free-serp-checker/US", baseMetadata);
+}
 
 const WRAP = "us-wrap";
 

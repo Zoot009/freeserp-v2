@@ -37,6 +37,7 @@ import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
 import { GeoGridDemo } from "@/components/demos/GeoGridDemo";
 import { YouTubeRankDemo } from "@/components/demos/YouTubeRankDemo";
 import { AiAnswerDemo } from "@/components/demos/AiAnswerDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 /**
  * /tracking-suite — the paid-acquisition landing page for the four trackers.
@@ -74,7 +75,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "SEO Tracking Suite: Rankings, Traffic & AI | FreeSERP",
   description:
     "Track the SEO metrics that prove ROI: rankings on Google, Maps, YouTube and AI, with Search Console clicks and impressions beside them. Free Google rank tracking, no card.",
@@ -109,6 +110,10 @@ export const metadata: Metadata = {
       "Track rankings, visibility, clicks and impressions across Google, Maps, YouTube and AI answers. Free Google rank tracking, no card.",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/tracking-suite", baseMetadata);
+}
 
 /* ══════════════════════════════════════════════════════════════════════════
    CONTENT — everything a marketer edits between campaigns lives in this block.

@@ -18,6 +18,7 @@ import { content } from "./content";
 import "./ads.css";
 import { DemoSection } from "@/components/demos/DemoSection";
 import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 /**
  * /free-serp-checker/UK — the paid-acquisition landing page for the UK market.
@@ -69,7 +70,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: content.meta.title,
   description: content.meta.description,
   // Paid-traffic destination that restates /serp-checker, so it names that page
@@ -79,6 +80,10 @@ export const metadata: Metadata = {
   // signal, and Google can carry the noindex over to /serp-checker itself.
   alternates: { canonical: "/serp-checker" },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/free-serp-checker/UK", baseMetadata);
+}
 
 const WRAP = "mx-auto w-full max-w-[1120px] px-5 sm:px-8";
 

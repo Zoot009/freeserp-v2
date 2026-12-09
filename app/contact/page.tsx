@@ -4,8 +4,9 @@ import { Footer } from "@/components/site/Footer";
 import { Reveal } from "@/components/site/Reveal";
 import { COLORS } from "@/components/site/constants";
 import { ContactForm } from "./ContactForm";
+import { withSeoMeta } from "@/lib/seoMeta";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Contact Us | FreeSERP",
   description: "Get in touch with the FreeSERP team. We are here to help.",
   alternates: { canonical: "https://freeserp.com/contact" },
@@ -18,6 +19,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/contact", baseMetadata);
+}
 
 const mono = "var(--font-geist-mono), monospace";
 

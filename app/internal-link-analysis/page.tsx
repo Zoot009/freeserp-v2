@@ -1,7 +1,12 @@
 import { ToolPage } from "@/components/tool-page/ToolPage";
 import { toolMetadata } from "@/components/tool-page/pages";
+import { withSeoMeta } from "@/lib/seoMeta";
 
-export const metadata = toolMetadata("internal-link-analysis");
+const baseMetadata = toolMetadata("internal-link-analysis");
+
+export async function generateMetadata() {
+  return withSeoMeta("/internal-link-analysis", baseMetadata);
+}
 
 export default function Page() {
   return <ToolPage slug="internal-link-analysis" />;

@@ -5,10 +5,11 @@ import "./pricing.css";
 import { Topups } from "./PricingPlans";
 import { Plans } from "./PlanPicker";
 import { Enterprise } from "./Enterprise";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 const PAGE_URL = "https://freeserp.com/pricing";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Pricing | FreeSERP",
   description:
     "Credit-based SEO tooling from $1/mo billed yearly. Rank tracking, local grid scans, site audits, keyword research and competitor analysis, all from one balance. Free for 3 months: Google rank tracking with 100 credits a month, no card.",
@@ -22,6 +23,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/pricing", baseMetadata);
+}
 
 export default function PricingPage() {
   return (

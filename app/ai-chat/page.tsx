@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AiChatLanding, faq } from "@/components/ai-chat/AiChatLanding";
 import { demoSettings } from "@/components/ai-chat/config";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 // freeserp.com/ai-chat: the organic page (indexed). Its demos read the visitor's homepage.
 
@@ -21,7 +22,7 @@ const FAQ_SCHEMA = {
   })),
 };
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: "ai chatbot for website, free website chatbot, ai customer support chatbot, chatbot builder, whatsapp chatbot",
@@ -30,6 +31,10 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, siteName: "FreeSERP", type: "website" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/ai-chat", baseMetadata);
+}
 
 export default async function AiChatPage() {
   const { open, categories } = await demoSettings();

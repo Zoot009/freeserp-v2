@@ -33,6 +33,7 @@ import { CompetitorDemo } from "@/components/demos/CompetitorDemo";
 import { LinkGraphDemo } from "@/components/demos/LinkGraphDemo";
 import { KeywordMagicDemo } from "@/components/demos/KeywordMagicDemo";
 import { KeywordScoreDemo } from "@/components/demos/KeywordScoreDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 /**
  * /audit-suite — the paid-acquisition landing page for the audit and research
@@ -74,7 +75,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "SEO Audit Tools: Full Site Audit Workflow — FreeSERP",
   description:
     "A complete SEO audit workflow in one place: crawl your site, audit pages against 63 checks, compare competitors, map internal links. Plans from $9/month, or start free with Google rank tracking.",
@@ -107,6 +108,10 @@ export const metadata: Metadata = {
       "Crawl your site, audit pages against 63 checks, compare competitors, map internal links and research keywords — one dashboard, one credit balance.",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/audit-suite", baseMetadata);
+}
 
 /* ══════════════════════════════════════════════════════════════════════════
    CONTENT — everything a marketer edits between campaigns lives in this block.

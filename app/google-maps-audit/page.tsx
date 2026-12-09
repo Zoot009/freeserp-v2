@@ -37,6 +37,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { DemoSection } from "@/components/demos/DemoSection";
 import { GbpAuditDemo } from "@/components/demos/GbpAuditDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 /**
  * /google-maps-audit — paid-acquisition landing page for the Google Maps
@@ -65,7 +66,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Google Maps Audit — Get Into the Local Pack — FreeSERP",
   description:
     "Audit your Google Business Profile in 50+ checks: categories, reviews, photos, posts, keywords, citations and website, plus a local rank grid and a 30-day plan.",
@@ -98,6 +99,10 @@ export const metadata: Metadata = {
       "Audit your Google Business Profile in 50+ checks, see where you rank around your location and get a 30-day plan to climb the map.",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/google-maps-audit", baseMetadata);
+}
 
 /* ══════════════════════════════════════════════════════════════════════════
    CONTENT

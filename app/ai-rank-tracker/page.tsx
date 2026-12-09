@@ -31,6 +31,7 @@ import { Footer } from "@/components/site/Footer";
 import { DemoSection } from "@/components/demos/DemoSection";
 import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
 import { AiAnswerDemo } from "@/components/demos/AiAnswerDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 /**
  * /ai-rank-tracker — the paid-acquisition landing page for the AI Prompt
@@ -74,7 +75,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "AI Rank Tracker: ChatGPT, Claude, Gemini, Perplexity | FreeSERP",
   description:
     "Track your AI visibility. See whether ChatGPT, Claude, Gemini and Perplexity name and cite your brand or your competitors. Plans from $9/month.",
@@ -110,6 +111,10 @@ export const metadata: Metadata = {
       "Track AI visibility for GEO and AEO: mentions, citations, prominence and share of voice on every platform. Plans from $9/month.",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/ai-rank-tracker", baseMetadata);
+}
 
 /* ══════════════════════════════════════════════════════════════════════════
    CONTENT — everything a marketer edits between campaigns lives in this block.

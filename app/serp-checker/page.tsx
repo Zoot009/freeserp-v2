@@ -14,12 +14,13 @@ import {
   HOWTO_SCHEMA,
   FAQ_SCHEMA,
 } from "@/components/serp-checker/data";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 const PAGE_URL = "https://freeserp.com/serp-checker";
 const DESCRIPTION =
   "Try our Free SERP checker tool. Check your website's keyword rankings instantly. No credit card required.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Free SERP Checker - Check Keyword Rankings | FreeSERP",
   description: DESCRIPTION,
   keywords:
@@ -42,6 +43,10 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/serp-checker", baseMetadata);
+}
 
 export default function SerpCheckerPage() {
   return (

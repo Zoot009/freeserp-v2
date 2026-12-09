@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { REFUND } from "@/components/legal/data";
+import { withSeoMeta } from "@/lib/seoMeta";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: REFUND.metaTitle,
   description: REFUND.metaDescription,
   alternates: { canonical: "https://freeserp.com/refund-policy" },
@@ -15,6 +16,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/refund-policy", baseMetadata);
+}
 
 export default function RefundPolicyPage() {
   return <LegalPage doc={REFUND} />;

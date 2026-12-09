@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { PRIVACY } from "@/components/legal/data";
+import { withSeoMeta } from "@/lib/seoMeta";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: PRIVACY.metaTitle,
   description: PRIVACY.metaDescription,
   alternates: { canonical: "https://freeserp.com/privacy" },
@@ -15,6 +16,10 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/privacy", baseMetadata);
+}
 
 export default function PrivacyPage() {
   return <LegalPage doc={PRIVACY} />;

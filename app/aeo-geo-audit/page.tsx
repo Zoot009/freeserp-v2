@@ -36,6 +36,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { DemoSection } from "@/components/demos/DemoSection";
 import { AeoDemo } from "@/components/demos/AeoDemo";
+import { withSeoMeta } from "@/lib/seoMeta";
 
 /**
  * /aeo-geo-audit — paid-acquisition landing page for the AEO & GEO audit.
@@ -61,7 +62,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "AEO & GEO Audit — Get Your Site Cited by AI — FreeSERP",
   description:
     "Audit your site for AEO and GEO: AI crawler access, schema, answer-first content, trust and freshness. Then see whether ChatGPT, Gemini and Perplexity cite you.",
@@ -95,6 +96,10 @@ export const metadata: Metadata = {
       "Check AI crawler access, schema, answer-first content, trust and freshness, then see who ChatGPT, Gemini and Perplexity actually cite.",
   },
 };
+
+export async function generateMetadata() {
+  return withSeoMeta("/aeo-geo-audit", baseMetadata);
+}
 
 /* ══════════════════════════════════════════════════════════════════════════
    CONTENT
