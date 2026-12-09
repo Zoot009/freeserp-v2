@@ -7,7 +7,7 @@
 import { useState, type ReactNode } from "react";
 import { AppCtaLink } from "@/components/site/AppCtaLink";
 import { ComparePlans } from "./ComparePlans";
-import { CREDIT_PLANS, FREE_MONTHS, LITE_PLAN, planSlug, whatItBuys, type CreditPlan } from "./PricingPlans";
+import { CREDIT_PLANS, FREE_MONTHS, LITE_PLAN, planSlug, whatItBuys, type CreditPlan, type PlanSize } from "./PricingPlans";
 
 type Interval = "month" | "year";
 
@@ -20,6 +20,7 @@ const MAX_OFF = Math.max(...CREDIT_PLANS.flatMap((p) => (p.sizes ?? [p]).map((s)
 // HTML may still say it until the next build — hence suppressHydrationWarning).
 const FESTIVE = Date.now() < Date.UTC(2027, 0, 7);
 const short = (credits: number) => `${credits / 1000}K`;
+const AGENCY_SIZES = CREDIT_PLANS.find((p) => p.sizes)!.sizes!;
 
 /** Price line plus a caption saying what is actually charged, and when. */
 function Price({ now, was, note }: { now: number; was?: number; note: string }) {
@@ -51,8 +52,9 @@ function Credits({ credits, lines }: { credits: string; lines: string[] }) {
   );
 }
 
-function PaidCard({ plan, interval }: { plan: CreditPlan; interval: Interval }) {
-  const [size, setSize] = useState(plan.sizes?.[0] ?? plan);
+/** `agency` is the size picked on the sized card, shared with the comparison table. */
+function PaidCard({ plan, interval, agency, setAgency }: { plan: CreditPlan; interval: Interval; agency: PlanSize; setAgency: (s: PlanSize) => void }) {
+  const size = plan.sizes ? agency : plan;
   const annual = interval === "year";
   const save = (size.price - size.annual) * 12;
   const off = annual ? pct(size.price, size.annual) : size.intro ? pct(size.price, size.intro) : 0;
@@ -66,7 +68,7 @@ function PaidCard({ plan, interval }: { plan: CreditPlan; interval: Interval }) 
           {plan.sizes && (
             <div className="pp-sizes" role="group" aria-label={`${plan.label} credits per month`}>
               {plan.sizes.map((s) => (
-                <button key={s.slug} type="button" aria-pressed={s.slug === size.slug} onClick={() => setSize(s)}>
+                <button key={s.slug} type="button" aria-pressed={s.slug === size.slug} onClick={() => setAgency(s)}>
                   {short(s.credits)}
                 </button>
               ))}
@@ -101,18 +103,29 @@ function PaidCard({ plan, interval }: { plan: CreditPlan; interval: Interval }) 
  */
 export function Plans({ children }: { children: ReactNode }) {
   const [interval, setBilling] = useState<Interval>("year");
+  const [agency, setAgency] = useState<PlanSize>(AGENCY_SIZES[0]!);
   return (
     <>
       <section style={{ maxWidth: 1320, margin: "0 auto", padding: "52px 16px 46px" }}>
-        <PlanPicker interval={interval} setBilling={setBilling} />
+        <PlanPicker interval={interval} setBilling={setBilling} agency={agency} setAgency={setAgency} />
         {children}
       </section>
-      <ComparePlans annual={interval === "year"} />
+      <ComparePlans annual={interval === "year"} agency={agency} />
     </>
   );
 }
 
-function PlanPicker({ interval, setBilling }: { interval: Interval; setBilling: (v: Interval) => void }) {
+function PlanPicker({
+  interval,
+  setBilling,
+  agency,
+  setAgency,
+}: {
+  interval: Interval;
+  setBilling: (v: Interval) => void;
+  agency: PlanSize;
+  setAgency: (s: PlanSize) => void;
+}) {
   return (
     <>
       <div className="pp-bar">
@@ -185,7 +198,7 @@ function PlanPicker({ interval, setBilling }: { interval: Interval; setBilling: 
         )}
 
         {CREDIT_PLANS.map((plan) => (
-          <PaidCard key={plan.slug} plan={plan} interval={interval} />
+          <PaidCard key={plan.slug} plan={plan} interval={interval} agency={agency} setAgency={setAgency} />
         ))}
       </div>
     </>

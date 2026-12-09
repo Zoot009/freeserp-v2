@@ -115,7 +115,7 @@ export function Topups() {
             Need more in a busy month?
           </h3>
           <p style={{ fontSize: 14, color: "#6b7280", margin: "8px 0 0", lineHeight: 1.6 }}>
-            {`On any plan, top up whatever you need — from $${TOPUP.min}, and every $1 adds ${TOPUP.creditsPerDollar} credits. `}
+            {`On any paid plan, top up whatever you need — from $${TOPUP.min}, and every $1 adds ${TOPUP.creditsPerDollar} credits. `}
             Top-up credits last one month, so a one-off migration or client audit doesn&apos;t force you
             onto a bigger plan.
           </p>

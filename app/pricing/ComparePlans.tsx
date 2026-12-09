@@ -25,40 +25,37 @@ interface CompareRow {
 }
 
 // Lite lives outside CREDIT_PLANS because it is annual-only (`price: null`), but
-// it is a paid plan with every tool, so it gets a column here.
-const PLANS: {
-  label: string;
-  /** $/mo on monthly billing; null = annual-only. */
-  price: number | null;
-  /** $/mo on annual billing. */
-  annual: number;
-  credits: number;
-  slug: (annual: boolean) => string;
-  popular?: boolean;
-  sizes?: PlanSize[];
-}[] = [
-  { label: LITE_PLAN.label, price: null, annual: LITE_PLAN.annual, credits: LITE_PLAN.credits, slug: () => LITE_PLAN.slug },
-  ...CREDIT_PLANS.map((p) => ({ ...p, slug: (annual: boolean) => planSlug(p, annual) })),
+// it is a paid plan with every tool, so it gets a column here. Agency's column is
+// the size picked on its card, so the table never shows a range.
+const plansFor = (agency: PlanSize) => [
+  { label: LITE_PLAN.label, price: null as number | null, annual: LITE_PLAN.annual, credits: LITE_PLAN.credits, slug: () => LITE_PLAN.slug, popular: false },
+  ...CREDIT_PLANS.map((p) => {
+    const s = p.sizes ? agency : p;
+    return {
+      label: p.sizes ? `${p.label} ${s.credits / 1000}K` : p.label,
+      price: s.price as number | null,
+      annual: s.annual,
+      credits: s.credits,
+      slug: (annual: boolean) => planSlug(s, annual),
+      popular: !!p.popular,
+    };
+  }),
 ];
-
-/** A plan's value from its credits, as a "low–high" range across Agency's sizes. */
-const perPlan = (f: (credits: number) => number) =>
-  PLANS.map((p) => {
-    const fmt = (c: number) => f(c).toLocaleString("en-US");
-    return p.sizes ? `${fmt(p.sizes[0]!.credits)}–${fmt(p.sizes.at(-1)!.credits)}` : fmt(p.credits);
-  });
+type Plan = ReturnType<typeof plansFor>[number];
 
 // Every value has to be true of the product. This is the one page element people
-// screenshot and hold you to. The credit rows come from CREDIT_PLANS, so they
+// screenshot and hold you to. The credit rows come from the plans, so they
 // follow the plan cards above instead of being typed twice.
-const SECTIONS: { title: string; rows: CompareRow[] }[] = [
+function sections(plans: Plan[]): { title: string; rows: CompareRow[] }[] {
+  const perPlan = (f: (credits: number) => number) => plans.map((p) => f(p.credits).toLocaleString("en-US"));
+  return [
   {
     title: "Credits",
     rows: [
       { feature: "Credits per month", values: [FREE_CREDITS, ...perPlan((c) => c)] },
       { feature: "Rank checks", tag: "5 credits each", values: [FREE_CREDITS / 5, ...perPlan((c) => c / 5)] },
       // A keyword checked every day for 30 days is 150 credits.
-      { feature: "Keywords tracked daily", tag: "for a full month", values: [false, ...perPlan((c) => Math.floor(c / 150))] },
+      { feature: "Keywords tracked daily, account total", tag: "for a full month", values: [false, ...perPlan((c) => Math.floor(c / 150))] },
       { feature: "Top up any amount", tag: "from $5, lasts a month", values: [false, true, true, true, true] },
       { feature: "Available for", values: ["3 months", "Ongoing", "Ongoing", "Ongoing", "Ongoing"] },
     ],
@@ -74,9 +71,12 @@ const SECTIONS: { title: string; rows: CompareRow[] }[] = [
       { feature: "All Keywords view", tag: "free", values: [true, true, true, true, true] },
       { feature: "Automated recurring checks", values: [false, true, true, true, true] },
       { feature: "69 countries, all devices", values: [true, true, true, true, true] },
-      { feature: "Projects", values: [1, 50, 50, 50, 50] },
+      { feature: "Projects", tag: "one website each", values: [1, 50, 50, 50, 50] },
       { feature: "Keywords per project", values: [FREE_PLAN.keywordsPerProject, "Unlimited", "Unlimited", "Unlimited", "Unlimited"] },
-      { feature: "Manual rank checks a day", values: [FREE_PLAN.checksPerDay, "Unlimited", "Unlimited", "Unlimited", "Unlimited"] },    ],
+      // Paid credit plans have no daily cap in the backend (rankings.service only
+      // rations free accounts); the balance is the limit.
+      { feature: "Manual rank checks a day", values: [FREE_PLAN.checksPerDay, "No cap", "No cap", "No cap", "No cap"] },
+    ],
   },
   {
     title: "Research and audits",
@@ -102,15 +102,13 @@ const SECTIONS: { title: string; rows: CompareRow[] }[] = [
       { feature: "Priority support", values: [false, false, false, true, true] },
     ],
   },
-];
-
-const COLUMNS = ["Free Trial", ...PLANS.map((p) => p.label)];
-const FEATURED = 1 + PLANS.findIndex((p) => p.popular);
+  ];
+}
 
 /** A column's header price, matching the plan cards for the chosen billing. */
-function columnPrice(i: number, annual: boolean) {
+function columnPrice(plans: Plan[], i: number, annual: boolean) {
   if (i === 0) return { price: 0, note: `ends after ${FREE_MONTHS} months, no card`, path: "/signup" };
-  const p = PLANS[i - 1]!;
+  const p = plans[i - 1]!;
   const yearly = annual || p.price === null;
   return {
     price: yearly ? p.annual : p.price!,
@@ -143,7 +141,10 @@ function renderCell(v: Cell) {
   return <span style={{ fontWeight: 600 }}>{v}</span>;
 }
 
-export function ComparePlans({ annual }: { annual: boolean }) {
+export function ComparePlans({ annual, agency }: { annual: boolean; agency: PlanSize }) {
+  const plans = plansFor(agency);
+  const COLUMNS = ["Free Trial", ...plans.map((p) => p.label)];
+  const FEATURED = 1 + plans.findIndex((p) => p.popular);
   return (
     <section style={{ maxWidth: 1080, margin: "0 auto", padding: "8px 24px 72px" }}>
       <h2
@@ -168,9 +169,9 @@ export function ComparePlans({ annual }: { annual: boolean }) {
             <tr>
               <th className="pr-feature" />
               {COLUMNS.map((name, i) => {
-                const { price, note, path } = columnPrice(i, annual);
+                const { price, note, path } = columnPrice(plans, i, annual);
                 return (
-                <th key={name} className={i === FEATURED ? "pr-col-featured" : undefined}>
+                <th key={i} className={i === FEATURED ? "pr-col-featured" : undefined}>
                   <div style={{ paddingBottom: 12 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#6b7280", letterSpacing: "0.01em" }}>
                       {name}
@@ -202,7 +203,7 @@ export function ComparePlans({ annual }: { annual: boolean }) {
             </tr>
           </thead>
 
-          {SECTIONS.map((section) => (
+          {sections(plans).map((section) => (
             <tbody key={section.title}>
               <tr className="pr-section-head">
                 <td colSpan={COLUMNS.length + 1}>{section.title}</td>
