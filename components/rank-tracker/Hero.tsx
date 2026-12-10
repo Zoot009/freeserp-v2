@@ -1,4 +1,6 @@
 import { Reveal } from "@/components/site/Reveal";
+import { AppCtaLink } from "@/components/site/AppCtaLink";
+import { COLORS } from "@/components/site/constants";
 import { SerpForm } from "@/components/serp-checker/SerpForm";
 import { HeroReportButton } from "@/components/site/HeroReportButton";
 import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
@@ -55,6 +57,27 @@ export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
         </Reveal>
 
         <Reveal delay={0.1}>
+          {/* The main action is to start tracking; the form is a secondary quick try. */}
+          <AppCtaLink
+            path={c.signupPath}
+            className="fs-btn"
+            style={{
+              display: "inline-block",
+              background: "#fff",
+              color: COLORS.blue,
+              boxShadow: "0 8px 24px rgba(0,0,0,.15)",
+              padding: "16px 36px",
+              borderRadius: 100,
+              textDecoration: "none",
+              fontWeight: 600,
+              fontSize: 17,
+            }}
+          >
+            {c.hero.cta}
+          </AppCtaLink>
+          <p style={{ color: "#fff", fontSize: 15, fontWeight: 600, margin: "36px 0 14px", opacity: 0.92 }}>
+            {c.hero.tryLabel}
+          </p>
           <SerpForm labels={c.form} submitLabel={c.submitLabel} />
           <div style={{ marginTop: 24 }}>
             <HeroReportButton href={SAMPLE_REPORTS.rank.href} label={c.hero.reportButton} />

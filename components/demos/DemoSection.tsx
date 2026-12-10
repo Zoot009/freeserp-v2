@@ -9,10 +9,12 @@ import { DemoTabs } from "./DemoTabs";
 export function DemoSection({
   title = "See it in action",
   sub = "An interactive example of the results screen. Click, toggle and drag — it works like the real tool.",
+  badge = "INTERACTIVE DEMO",
   children,
   tabs,
 }: {
   title?: string;
+  badge?: string;
   sub?: string;
   children?: ReactNode;
   tabs?: { label: string; demo: ReactNode }[];
@@ -33,7 +35,7 @@ export function DemoSection({
               letterSpacing: "0.06em",
             }}
           >
-            INTERACTIVE DEMO
+            {badge}
           </span>
           <h2
             style={{

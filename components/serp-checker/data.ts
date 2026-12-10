@@ -1,3 +1,4 @@
+import { FREE_PLAN_FACTS } from "@/components/site/freePlan";
 export const COUNTRIES = [
   "United States",
   "United Kingdom",
@@ -145,7 +146,7 @@ export const USE_CASES: UseCase[] = [
 export const FAQ_ITEMS = [
   {
     q: "Is the Free SERP checker really free?",
-    a: "Yes — the checker needs no account (2 free checks a day), and the free plan adds Google rank tracking with 100 credits a month for your first 3 months, no credit card, and five credits check one keyword. When you need more, plans start at $9/month, spendable on rank checks, audits, local grid scans and keyword research alike. The free plan has one project with unlimited keywords and up to 10 manual checks a day; paid plans add more projects and scheduled daily checks.",
+    a: `Yes — the checker needs no account (2 free checks a day). ${FREE_PLAN_FACTS} Paid plans start at $9/month, spendable on rank checks, audits, local grid scans and keyword research alike, and add more projects and scheduled daily checks.`,
   },
   {
     q: "How accurate is the rank data?",

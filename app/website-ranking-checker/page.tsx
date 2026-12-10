@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { SampleReport } from "@/components/landing/SampleReport";
-import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
-import { Steps } from "@/components/serp-checker/Steps";
+import { HowItWorks } from "@/components/website-ranking-checker/HowItWorks";
+import { TrackerCallout } from "@/components/website-ranking-checker/TrackerCallout";
 import { Hero } from "@/components/website-ranking-checker/Hero";
 import { WhyChecker } from "@/components/website-ranking-checker/WhyChecker";
 import { WhoUses } from "@/components/website-ranking-checker/WhoUses";
@@ -15,7 +14,7 @@ import {
   FAQ_SCHEMA,
 } from "@/components/website-ranking-checker/data";
 import { DemoSection } from "@/components/demos/DemoSection";
-import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
+import { RankCheckResultDemo } from "@/components/demos/RankCheckResultDemo";
 import { withSeoMeta } from "@/lib/seoMeta";
 
 const PAGE_URL = "https://freeserp.com/website-ranking-checker";
@@ -60,13 +59,17 @@ export default function WebsiteRankingCheckerPage() {
 
       <Nav currentNav="Free SERP Checker" />
       <Hero />
-      <DemoSection title="Click a keyword, see its history">
-        <RankTrackerDemo />
+      <DemoSection
+        title="What Your Ranking Check Returns"
+        sub="One check, one keyword: your position in the top 100, the page that ranks and every site above you."
+        badge="EXAMPLE RESULT"
+      >
+        <RankCheckResultDemo />
       </DemoSection>
-      <Steps title="How the Free Website Ranking Checker Works" />
+      <HowItWorks />
       <WhyChecker />
       <WhoUses />
-      <SampleReport {...SAMPLE_REPORTS.rank} />
+      <TrackerCallout />
       <Faq />
       <Footer />
     </>

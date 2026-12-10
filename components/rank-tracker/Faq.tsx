@@ -1,3 +1,4 @@
+import { RichText } from "@/components/site/RichText";
 import { Reveal } from "@/components/site/Reveal";
 import { Tag } from "@/components/site/Tag";
 import { COLORS } from "@/components/site/constants";
@@ -52,7 +53,7 @@ export function Faq({ c }: { c: RankTrackerCopy }) {
                     maxWidth: 720,
                   }}
                 >
-                  {f.a}
+                  <RichText text={f.a} />
                 </p>
               </div>
             </Reveal>

@@ -10,6 +10,7 @@ import type { SampleReportCopy } from "@/components/landing/SampleReport";
 import { STEPS } from "@/components/serp-checker/data";
 import { USE_CASES, WHY_CALLOUTS } from "./data";
 import { FREE_PLAN } from "@/components/site/freePlan";
+import { plainText } from "@/components/site/RichText";
 
 export type Lang = "en" | "es" | "pt";
 export const LANGS: Lang[] = ["en", "es", "pt"];
@@ -25,7 +26,8 @@ type Item = { title: string; desc: string; alt: string };
 
 export interface RankTrackerCopy {
   meta: { title: string; description: string; keywords: string };
-  hero: { h1: string; sub: string; reportButton: string; languages: string };
+  /** `cta` is the main action (sign up and start tracking); the form below it is the quick try, headed `tryLabel`. */
+  hero: { h1: string; sub: string; cta: string; tryLabel: string; reportButton: string; languages: string };
   form: Partial<SerpFormLabels>;
   submitLabel: string;
   demo: { title: string; sub: string };
@@ -33,7 +35,15 @@ export interface RankTrackerCopy {
   why: { title: string; p1: string; p2: string; note: string; items: Item[] };
   useCases: { title: string; sub: string; items: Item[] };
   sampleReport: SampleReportCopy;
+  /** What daily tracking records, plus Google vs Bing. English only for now. */
+  serpTracking?: {
+    title: string;
+    intro: string;
+    items: { title: string; text: string }[];
+    bing: { title: string; text: string };
+  };
   faq: { tag: string; title: string; intro: string; items: { q: string; a: string }[] };
+  /** `signup` is the primary button, `check` the secondary. */
   cta: { badge: string; title: string; text: string; check: string; signup: string };
   /** App path for "Sign up free" (the app has /es; it has no Portuguese, so pt uses English). */
   signupPath: string;
@@ -54,15 +64,17 @@ export interface RankTrackerCopy {
 
 const EN: RankTrackerCopy = {
   meta: {
-    title: "Free Rank Tracker — Track Keyword Positions Daily | FreeSERP",
+    title: "Free Rank Tracker: Daily SERP Tracking, History & Alerts | FreeSERP",
     description:
-      "Track your Google keyword rankings daily with FreeSERP's free rank tracker. Monitor position changes, keyword performance and search visibility.",
+      "Track Google and Bing keyword rankings daily in 69 countries, by city and device. Position history, SERP features, competitor positions and drop alerts. Free plan, no card.",
     keywords:
       "rank tracker, free rank tracker, keyword rank tracker, keyword position tracking, Google rank tracker, local rank tracker, mobile rank tracker, competitor rank tracking, SERP feature tracking, ranking history",
   },
   hero: {
-    h1: "Free Rank Tracker",
+    h1: "Free Rank Tracker: Daily Keyword Tracking With History and Alerts",
     sub: "Monitor where your site ranks on Google for every keyword that matters — by country, city and device — with daily position history, SERP features and competitor positions in one place. One-off checks need no signup and no credit card.",
+    cta: "Start tracking free →",
+    tryLabel: "Try one keyword now",
     reportButton: "View sample report",
     languages: "Also in",
   },
@@ -78,8 +90,15 @@ const EN: RankTrackerCopy = {
     title: "What is rank tracking, and why monitor it?",
     p1: "Rank tracking means recording the position your pages hold in Google for each target keyword, again and again, so you can see the trend instead of a single moment. Checking by hand in your own browser cannot do that reliably — Google tailors results to your location, history, account and device, so the position you see is rarely the one your customers see.",
     p2: "A rank tracker runs a clean, depersonalized query from the location and device you choose, records your spot in the top 100, and keeps every result. Over weeks, that history shows whether a content update worked, when an algorithm update hit, and which competitors are climbing past you — long before the change shows up as lost traffic.",
-    note: "Run a free check above for your real position today, then save the keyword to a project to watch it move over time.",
-    items: WHY_CALLOUTS.map((c) => ({ title: c.title, desc: c.desc, alt: c.alt ?? "" })),
+    note: "Only need to [check a single keyword once](/website-ranking-checker) or [see the live Google results for a keyword](/serp-checker)? Those tools are free. To watch positions move over time, save the keyword to a tracking project.",
+    items: WHY_CALLOUTS.map((c) => ({
+      title: c.title,
+      desc:
+        c.title === "Local Tracking by Country and City"
+          ? `${c.desc} For map-pack positions, use the [Google Maps rank tracker](/google-maps-rank-tracker).`
+          : c.desc,
+      alt: c.alt ?? "",
+    })),
   },
   useCases: {
     title: "Who tracks rankings with this free Rank Tracker?",
@@ -101,6 +120,23 @@ const EN: RankTrackerCopy = {
     download: "Download",
     note: "Example data — opens in a new tab. The report, its PDF and email digests needs a paid plan.",
   },
+  serpTracking: {
+    title: "SERP tracking: what a daily SERP tracker records",
+    intro:
+      "A one-off check tells you where you stand today. A daily SERP tracker re-runs the same search every day and keeps everything it saw, so you can see what changed and when.",
+    items: [
+      { title: "Scheduled daily checks", text: "Every tracked keyword is checked automatically each day, without you clicking anything. Scheduled checks come with paid plans, from $9/month." },
+      { title: "Position history", text: "Each day's position in the top 100 is stored, so you can read the trend over weeks instead of a single snapshot." },
+      { title: "Ranking URL changes", text: "The tracker records which of your pages ranks each day, so you notice when Google swaps one page for another." },
+      { title: "SERP features", text: "Featured snippets, People Also Ask, local packs and videos are logged per keyword, because a new feature above you can cut clicks even when your position holds." },
+      { title: "Competitor positions", text: "See the competitors ranking around you for each keyword and how their positions move against yours." },
+      { title: "Drop alerts", text: "Get an email when a keyword moves sharply or drops off page 1, so a slide never goes unnoticed for weeks." },
+    ],
+    bing: {
+      title: "Google and Bing, tracked separately",
+      text: "Google and Bing build their own results, so one keyword can rank very differently on each. FreeSERP checks every keyword on each engine separately, with its own position history, so the free rank tracker doubles as a Bing rank tracker when Bing traffic matters to you. Bing tracking comes with paid plans.",
+    },
+  },
   faq: {
     tag: "Common Questions",
     title: "Frequently asked questions",
@@ -112,8 +148,8 @@ const EN: RankTrackerCopy = {
         a: "Rank tracking is monitoring the positions your pages hold in Google's organic results for the keywords you care about, checked repeatedly over time. A good rank tracker records each position by country, city and device, notes which URL is ranking and which SERP features appear, and keeps a history so you can tie movement to your own changes, competitor activity or algorithm updates.",
       },
       {
-        q: "How do I check a keyword's position on Google?",
-        a: "Searching yourself is unreliable — even in a private window, Google still tailors results to your location and device, and you can only scan one page at a time. Instead, enter your domain and keyword in the checker above, pick a country and device, and click Check Rankings. You get your exact position in the top 100 from a depersonalized query. To keep watching that keyword, save it to a tracking project.",
+        q: "Rank tracker or SERP checker: which do I need?",
+        a: "It depends on the question. For a one-off check of one keyword, use the [website ranking checker](/website-ranking-checker). To see the full Google results page for a keyword, use the [SERP checker](/serp-checker). For daily position monitoring with history and alerts, use this rank tracker.",
       },
       {
         q: "Is the rank tracker really free?",
@@ -157,8 +193,8 @@ const EN: RankTrackerCopy = {
     badge: "Get Started",
     title: "Start tracking your rankings",
     text: "Check any keyword free in under 10 seconds, then save it to a project and let the rank tracker watch your positions, competitors and SERP features every day.",
-    check: "Check My Rankings →",
-    signup: "Sign Up Free",
+    check: "Check one keyword first",
+    signup: "Start tracking my rankings →",
   },
   signupPath: "/signup",
   checkHref: "/serp-checker",
@@ -204,6 +240,8 @@ const ES: RankTrackerCopy = {
   hero: {
     h1: "Rank Tracker gratis",
     sub: "Mira en qué posición de Google está tu web para cada palabra clave que te importa — por país, ciudad y dispositivo — con historial diario, funciones de la SERP y posiciones de tus competidores en un solo lugar. Las comprobaciones puntuales no necesitan registro ni tarjeta.",
+    cta: "Empieza a hacer seguimiento gratis →",
+    tryLabel: "Prueba una palabra clave ahora",
     reportButton: "Ver informe de ejemplo",
     languages: "También en",
   },
@@ -299,8 +337,8 @@ const ES: RankTrackerCopy = {
     badge: "Empieza ya",
     title: "Empieza a seguir tus posiciones",
     text: "Comprueba gratis cualquier palabra clave en menos de 10 segundos, guárdala en un proyecto y deja que el rank tracker vigile cada día tus posiciones, tus competidores y las funciones de la SERP.",
-    check: "Comprobar mis posiciones →",
-    signup: "Regístrate gratis",
+    check: "Comprobar mis posiciones",
+    signup: "Empieza a seguir mis posiciones →",
   },
   signupPath: "/es/signup",
   checkHref: "#check",
@@ -346,6 +384,8 @@ const PT: RankTrackerCopy = {
   hero: {
     h1: "Rank Tracker grátis",
     sub: "Veja em que posição do Google seu site está para cada palavra-chave que importa — por país, cidade e dispositivo — com histórico diário, recursos da SERP e posições dos concorrentes em um só lugar. Verificações avulsas não precisam de cadastro nem de cartão.",
+    cta: "Comece a rastrear grátis →",
+    tryLabel: "Teste uma palavra-chave agora",
     reportButton: "Ver relatório de exemplo",
     languages: "Também em",
   },
@@ -441,8 +481,8 @@ const PT: RankTrackerCopy = {
     badge: "Comece agora",
     title: "Comece a acompanhar suas posições",
     text: "Verifique grátis qualquer palavra-chave em menos de 10 segundos, salve num projeto e deixe o rank tracker vigiar todo dia suas posições, seus concorrentes e os recursos da SERP.",
-    check: "Verificar minhas posições →",
-    signup: "Cadastre-se grátis",
+    check: "Verificar minhas posições",
+    signup: "Comece a rastrear minhas posições →",
   },
   signupPath: "/signup",
   checkHref: "#check",
@@ -519,7 +559,7 @@ export function rankTrackerSchemas(lang: Lang) {
       mainEntity: c.faq.items.map((f) => ({
         "@type": "Question",
         name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
+        acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
       })),
     },
   ];

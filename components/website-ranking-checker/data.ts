@@ -1,4 +1,5 @@
-import { FREE_PLAN } from "@/components/site/freePlan";
+import { FREE_PLAN_FACTS } from "@/components/site/freePlan";
+import { plainText } from "@/components/site/RichText";
 export type FeatureBlock = {
   title: string;
   paras: readonly string[];
@@ -20,7 +21,7 @@ export const FEATURE_BLOCKS: FeatureBlock[] = [
     title: "Check Your Website Ranking Free",
     paras: [
       "Most ranking tools lock your data behind expensive monthly plans, charging $29 to $99 per month for the same basic rank check you needed in the first place. FreeSERP gives you 100 free credits a month for your first 3 months — no credit card required — and paid plans start at $9 per month, with credits that also cover site audits, local grid scans and keyword research.",
-      `Your free checks work on any domain, for any keyword, in any country. Free accounts get ${FREE_PLAN.projects} tracking project with up to ${FREE_PLAN.keywordsPerProject} keywords, up to ${FREE_PLAN.checksPerDay} manual checks a day and full rank history — enough to see your real positions, spot ranking drops, and decide whether FreeSERP fits your workflow before spending anything.`,
+      `Your free checks work on any domain, for any keyword, in any country. ${FREE_PLAN_FACTS} When one check is not enough, [track these keywords every day with the free rank tracker](/rank-tracker).`,
     ],
     img: "/serp-image/sparkles.png",
     alt: "website-ranking-checker — check your website ranking free",
@@ -38,7 +39,7 @@ export const FEATURE_BLOCKS: FeatureBlock[] = [
     title: "Find the Ranking of Any Domain — Including Competitors",
     paras: [
       "A website rank checker is most useful when it works on any domain, not just your own. Enter any site and see its exact position for any keyword in any country. Check your own pages, audit a competitor, or confirm a client's position before a pitch meeting.",
-      "Results cover the top 100 positions, not just the first 10. If you are at position 34, you need to know that to plan the climb. FreeSERP also shows the specific URL holding each position, so you can see which page on a competitor's site is winning and what kind of content Google is rewarding for that search.",
+      "Results cover the top 100 positions, not just the first 10. If you are at position 34, you need to know that to plan the climb. FreeSERP also shows the specific URL holding each position, so you can see which page on a competitor's site is winning and what kind of content Google is rewarding for that search. To compare every result, [see the full Google results page for that keyword](/serp-checker).",
     ],
     img: "/serp-image/bullseye-arrow.png",
     alt: "website-ranking-checker — find rankings for any domain including competitors",
@@ -79,7 +80,7 @@ export const WHO_USES: WhoUsesItem[] = [
   },
   {
     title: "Small Business Owners",
-    desc: "Enter your domain and keyword, pick your country, and see where your site stands in seconds. No credit card, no setup — start with 100 free credits a month for your first 3 months. If your ranking slips, you find out right away instead of weeks later when the phone stops ringing.",
+    desc: "Enter your domain and keyword, pick your country, and see where your site stands in seconds. No credit card, no setup — start with 100 free credits a month for your first 3 months. Check again after you change a page and you see straight away whether it moved.",
     img: "/serp-image/home.png",
     alt: "website-ranking-checker — for small business owners checking keyword positions",
   },
@@ -98,7 +99,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Is the website ranking checker really free?",
-    a: `Yes — the free plan gives you ${FREE_PLAN.monthlyCredits} credits a month for your first ${FREE_PLAN.months} months with no credit card. Check any domain, any keyword, and any country. When you need more, plans start at $9/month. The free plan has ${FREE_PLAN.projects} project with up to ${FREE_PLAN.keywordsPerProject} keywords and up to ${FREE_PLAN.checksPerDay} manual checks a day; paid plans add more projects, unlimited keywords and scheduled daily checks.`,
+    a: `Yes. Check any domain, any keyword and any country. ${FREE_PLAN_FACTS} Paid plans start at $9/month and add more projects, unlimited keywords and scheduled daily checks.`,
   },
   {
     q: "Why does my ranking look different when I search for myself?",
@@ -161,18 +162,19 @@ export const SOFTWARE_APP_SCHEMA = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
 
+/** The three steps of a one-off check (shown on the page and in the HowTo markup). */
+export const CHECK_STEPS = [
+  { title: "Enter your domain", text: "Type the website whose ranking you want to check — yours or a competitor's." },
+  { title: "Enter a keyword and pick country + device", text: "Type the search term, then choose one of 69 countries and desktop or mobile." },
+  { title: "Read your position", text: "See your position in the top 100, the URL that ranks and the sites above you, from a live, depersonalized Google query." },
+];
+
 export const HOWTO_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   name: "How to check your website ranking on Google",
   description: "Check the live Google ranking of any website for any keyword in under 10 seconds.",
-  step: [
-    { "@type": "HowToStep", position: 1, name: "Enter your domain", text: "Type the domain whose ranking you want to check in the Domain field." },
-    { "@type": "HowToStep", position: 2, name: "Enter the keyword", text: "Type the search term you want to find your position for." },
-    { "@type": "HowToStep", position: 3, name: "Pick country and device", text: "Choose the country and whether you want desktop or mobile rankings." },
-    { "@type": "HowToStep", position: 4, name: "Click Check Rankings", text: "FreeSERP pulls live, depersonalized results and shows your exact position in the top 100 and the URL that ranks." },
-    { "@type": "HowToStep", position: 5, name: "Compare and act", text: "See which competitors rank above you, then use the recommendation plan to find what is holding your page back." },
-  ],
+  step: CHECK_STEPS.map((st, n) => ({ "@type": "HowToStep", position: n + 1, name: st.title, text: st.text })),
 };
 
 export const FAQ_SCHEMA = {
@@ -181,6 +183,6 @@ export const FAQ_SCHEMA = {
   mainEntity: FAQ_ITEMS.map((f) => ({
     "@type": "Question",
     name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
+    acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
   })),
 };

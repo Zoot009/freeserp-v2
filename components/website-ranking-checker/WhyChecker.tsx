@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/SectionHead";
 import { COLORS } from "@/components/site/constants";
+import { RichText } from "@/components/site/RichText";
 import { FEATURE_BLOCKS } from "./data";
 
 export function WhyChecker() {
@@ -102,7 +103,7 @@ export function WhyChecker() {
                       margin: j === 0 ? 0 : "12px 0 0",
                     }}
                   >
-                    {para}
+                    <RichText text={para} />
                   </p>
                 ))}
               </div>

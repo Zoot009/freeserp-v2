@@ -10,6 +10,7 @@ import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
 import { Hero } from "./Hero";
 import { WhyTracker } from "./WhyTracker";
 import { UseCases } from "./UseCases";
+import { SerpTracking } from "./SerpTracking";
 import { Faq } from "./Faq";
 import { Cta } from "./Cta";
 import { HREFLANG, PATHS, RANK_TRACKER_COPY, pageUrl, rankTrackerSchemas, type Lang } from "./copy";
@@ -78,6 +79,7 @@ export function RankTrackerPage({ lang }: { lang: Lang }) {
         <Steps title={c.steps.title} sub={c.steps.sub} steps={steps} />
         <WhyTracker c={c} />
         <UseCases c={c} />
+        {c.serpTracking && <SerpTracking s={c.serpTracking} />}
         <SampleReport {...SAMPLE_REPORTS.rank} copy={c.sampleReport} />
         <Faq c={c} />
         <Cta c={c} />

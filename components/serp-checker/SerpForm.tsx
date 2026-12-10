@@ -995,8 +995,8 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
                 <LockIcon size={18} />
               </span>
               <p style={{ margin: "10px 0 0", maxWidth: 420, fontSize: 13, fontWeight: 600, color: COLORS.black, textAlign: "center", lineHeight: 1.4 }}>
-                Create a free account to unlock the full top 100 results, daily tracking, ranking history and
-                alerts.
+                Create a free account to unlock the full top 100 results and save keywords to a tracking
+                project.
               </p>
             </div>
           </div>

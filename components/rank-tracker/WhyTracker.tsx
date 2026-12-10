@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RichText } from "@/components/site/RichText";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/SectionHead";
 import { COLORS } from "@/components/site/constants";
@@ -46,7 +47,7 @@ export function WhyTracker({ c }: { c: RankTrackerCopy }) {
               lineHeight: 1.5,
             }}
           >
-            {c.why.note}
+            <RichText text={c.why.note} />
           </div>
         </Reveal>
 
@@ -92,7 +93,7 @@ export function WhyTracker({ c }: { c: RankTrackerCopy }) {
                     {c.title}
                   </h3>
                   <p style={{ color: COLORS.gray, fontSize: 15, lineHeight: 1.55, margin: "6px 0 0" }}>
-                    {c.desc}
+                    <RichText text={c.desc} />
                   </p>
                 </div>
               </div>

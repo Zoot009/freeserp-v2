@@ -15,3 +15,12 @@ export const FREE_PLAN = {
   /** Manual rank checks a day (limits.dailyChecks). */
   checksPerDay: 3,
 } as const;
+
+// The free plan in one sentence, as the /pricing page states it (Free Trial card
+// and compare table). Pages quote this verbatim instead of paraphrasing limits.
+export const FREE_PLAN_FACTS =
+  `The Free Trial gives you ${FREE_PLAN.months} months of free access to Google rank tracking, no credit card required: ` +
+  `${FREE_PLAN.monthlyCredits} credits a month, refilled on the 1st, and ${FREE_PLAN.creditsPerCheck} credits check one keyword. ` +
+  `It includes ${FREE_PLAN.projects} project, up to ${FREE_PLAN.keywordsPerProject} keywords per project and up to ${FREE_PLAN.checksPerDay} manual rank checks a day. ` +
+  `Automated recurring checks, Bing and YouTube tracking and CSV/PDF export need a paid plan. ` +
+  `Free access ends after ${FREE_PLAN.months} months — then pick a plan to keep going.`;

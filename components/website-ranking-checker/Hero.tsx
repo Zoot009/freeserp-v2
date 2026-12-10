@@ -34,7 +34,7 @@ export function Hero() {
               margin: 0,
             }}
           >
-            Website Ranking Checker
+            Website Ranking Checker: Where Does Your Site Rank on Google?
           </h1>
           <p
             style={{

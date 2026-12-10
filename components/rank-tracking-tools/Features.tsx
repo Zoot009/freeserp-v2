@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RichText } from "@/components/site/RichText";
 
 type Feature = {
   tag: string;
@@ -17,7 +18,7 @@ const FEATURES: Feature[] = [
   {
     tag: "Keyword Rank Tracker",
     title: "Daily positions in any country, with history",
-    body: "Add the keywords you care about, pick the engine, the location and the device — mobile or desktop — and watch the line move. Checked every day without you clicking anything.",
+    body: "Add the keywords you care about, pick the engine, the location and the device — mobile or desktop — and watch the line move. Checked every day without you clicking anything. Start with the [free rank tracker](/rank-tracker).",
     checks: [
       "Mobile and desktop tracked separately, so device gaps show up",
       "Per-keyword history charts and SERP snapshots",
@@ -87,7 +88,7 @@ function Copy({ feature }: { feature: Feature }) {
     <div>
       <div className="l2-tag l2-mono">{feature.tag}</div>
       <h3 className="l2-h3">{feature.title}</h3>
-      <p className="l2-feature-p">{feature.body}</p>
+      <p className="l2-feature-p"><RichText text={feature.body} /></p>
       {feature.checks && (
         <ul className="l2-checks">
           {feature.checks.map((c) => (
