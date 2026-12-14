@@ -5,6 +5,7 @@ import Script from "next/script";
 import { UtmCapture } from "@/components/site/UtmCapture";
 import { SessionReplay } from "@/components/site/SessionReplay";
 import { CookieNotice } from "@/components/site/CookieNotice";
+import { GoogleOneTap } from "@/components/site/GoogleOneTap";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -137,6 +138,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </Suspense>
         <SessionReplay />
         <CookieNotice />
+        <GoogleOneTap />
       </body>
     </html>
   );

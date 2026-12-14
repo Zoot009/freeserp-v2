@@ -32,7 +32,7 @@ type GoogleId = {
 };
 type Device = "desktop" | "mobile";
 
-function loadGoogleId(): Promise<GoogleId | null> {
+export function loadGoogleId(): Promise<GoogleId | null> {
   const w = window as unknown as { google?: { accounts?: { id?: GoogleId } } };
   if (w.google?.accounts?.id) return Promise.resolve(w.google.accounts.id);
   return new Promise((resolve) => {
