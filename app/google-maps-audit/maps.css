@@ -470,11 +470,14 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 14px;
+  /* Eight areas, the smallest 5%: tight padding and clipping keep the thin
+     segments from spilling. The rubric table below spells every one out. */
+  padding: 0 8px;
   min-width: 0;
+  overflow: hidden;
   border-radius: 14px;
   color: #fff;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.5px;
 }

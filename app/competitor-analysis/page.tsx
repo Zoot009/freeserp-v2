@@ -29,7 +29,8 @@ import {
 } from "lucide-react";
 import { LogoMark } from "@/components/landing/ui/Logo";
 import { TESTIMONIALS } from "@/components/home/data";
-import { CREDIT_PLANS } from "@/app/pricing/PricingPlans";
+import { CREDIT_PLANS, FREE_CREDITS, FREE_MONTHS } from "@/app/pricing/PricingPlans";
+import { RichText, plainText } from "@/components/site/RichText";
 import { Cta } from "./Cta";
 import { SignupPopup } from "./SignupPopup";
 import "./ads.css";
@@ -85,11 +86,21 @@ const inter = Inter({
   display: "swap",
 });
 
+/** The cheapest paid plan — the "from $X" every price line on this page quotes. */
+const STARTER = CREDIT_PLANS[0]!;
+
+/** Credits per analysis, from the backend's credits catalog (5 × CREDIT_PRICE_MULTIPLIER 5). */
+const CREDITS_PER_ANALYSIS = 25;
+
+const SITE = "https://freeserp.com";
+
+const META_DESCRIPTION = `Compare your page with up to 10 pages outranking it on content, Core Web Vitals, internal links and backlinks, then get a prioritised fix list. See a sample report. From $${STARTER.price}/mo.`;
+
 const baseMetadata: Metadata = {
-  title: "SEO Competitor Analysis Tool & Audit Guide — FreeSERP",
-  description:
-    "Run a competitive SEO audit: compare your page with the pages outranking it on content, speed and authority, then get a prioritised plan. Plans from $9/month.",
+  title: "SEO Competitor Analysis Tool – Why Rivals Outrank You | FreeSERP",
+  description: META_DESCRIPTION,
   keywords: [
+    "SEO competitor analysis tool",
     "competitor analysis",
     "SEO competitor analysis",
     "competitor analysis tool",
@@ -103,18 +114,16 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical: "/competitor-analysis" },
   openGraph: {
-    title: "SEO Competitor Analysis: why are they ranking above you?",
-    description:
-      "A competitive audit for one keyword: your page and the pages outranking it, compared on content, technical health, internal links and authority, with a prioritised action plan.",
+    title: "SEO Competitor Analysis Tool: see why rivals outrank you",
+    description: META_DESCRIPTION,
     url: "/competitor-analysis",
     siteName: "FreeSERP",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SEO Competitor Analysis Tool — FreeSERP",
-    description:
-      "Compare your page with the pages outranking it on content, speed, internal links and authority, and get a prioritised plan to close the gaps.",
+    title: "SEO Competitor Analysis Tool: see why rivals outrank you",
+    description: META_DESCRIPTION,
   },
 };
 
@@ -371,6 +380,55 @@ const DELIVERABLES = [
   },
 ];
 
+/** "When to run one" — the moments an SEO competitor analysis earns its credits. */
+const WHEN_TO_RUN = [
+  {
+    title: "A new site or page",
+    text: "Before you write, see how the pages already ranking for the keyword are built and how much authority they carry, so the brief starts from the bar you have to clear.",
+  },
+  {
+    title: "Planning strategy",
+    text: "Run it on the terms you are close on to see which gaps are content you can write this week and which are authority that will take months.",
+  },
+  {
+    title: "Rankings dropped",
+    text: "When a position slips, compare the page with the ones now above it to see whether they changed, or you did.",
+  },
+  {
+    title: "A rival overtook you",
+    text: "Put the page that passed you beside yours, row by row, and find the specific differences rather than guessing at an algorithm update.",
+  },
+];
+
+/**
+ * The two AI-search tools, described only as far as the backend backs it:
+ * llm-tracker (ChatGPT, Gemini, Perplexity, Claude; competitorsMentioned /
+ * competitorsCited) and aeo-audit (ENGINE_UNITS: five engines, ten questions,
+ * the domains cited instead).
+ */
+const AI_TOOLS: { icon: LucideIcon; href: string; title: string; text: string; cta: string }[] = [
+  {
+    icon: Sparkles,
+    href: "/ai-rank-tracker",
+    title: "AI Rank Tracker",
+    text: "Asks ChatGPT, Claude, Gemini and Perplexity the questions your buyers ask, on a schedule, and records whether your brand — and each competitor you list — is named or cited in the answers, with share of voice over time.",
+    cta: "See the AI Rank Tracker",
+  },
+  {
+    icon: Search,
+    href: "/aeo-geo-audit",
+    title: "AEO & GEO audit",
+    text: "Puts ten customer questions to the engines you pick — ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews — marks whether each answer cites your site, and lists the domains cited instead.",
+    cta: "See the AEO & GEO audit",
+  },
+];
+
+/** "Starter $9/month for 500 credits (about 20 analyses), …" — straight from CREDIT_PLANS. */
+const PLAN_RUNS = CREDIT_PLANS.map(
+  (p) =>
+    `${p.label} ${p.sizes ? "from " : ""}$${p.price}/month for ${p.credits.toLocaleString("en-US")} credits (about ${(p.credits / CREDITS_PER_ANALYSIS).toLocaleString("en-US")} analyses)`,
+).join(", ");
+
 /** The shapes of keyword this tool is actually won and lost on. */
 const CHIPS = [
   "best project management software",
@@ -485,12 +543,24 @@ const FAQS = [
     a: "On the page: title, meta description, headings, word count, keyword placement, images and alt text, and content formats such as FAQs, lists and video. Technically: page speed, Core Web Vitals, schema markup and security headers. Structurally: the internal links pointing at the page. Off-page: domain authority, page authority and backlinks. A wider audit also looks at their top pages, organic versus paid keywords, branded versus non-branded demand and how they position the offer — useful context that sits outside the comparison table.",
   },
   {
+    q: "How do I find competitor keywords for free?",
+    a: "Start with the search results themselves: search your keyword and note who ranks above you. The free [SERP checker](/serp-checker) shows where any domain ranks for a keyword in any country and device, with no sign-up. To widen the list — volume, difficulty and intent for related terms — FreeSERP's [keyword research tool](/keyword-research) runs on paid plans, on the same credits as competitor analysis.",
+  },
+  {
     q: "What does the competitor analysis actually do?",
     a: "It takes one keyword, your page and the pages ranking around you, crawls all of them the same way, and lays every check side by side: title, meta description, headings, word count, keyword placement, images and alt text, internal and external links, Lighthouse scores, Core Web Vitals, schema markup, security headers, domain authority, page authority and backlinks. Then it writes a prioritised action plan out of the differences.",
   },
   {
+    q: "Does it show how competitors appear in AI answers?",
+    a: "Not in this report — it compares pages in Google's results. For AI answers, the [AI Rank Tracker](/ai-rank-tracker) asks ChatGPT, Claude, Gemini and Perplexity your buyers' questions on a schedule and records whether you and the competitors you list are named or cited, and the [AEO & GEO audit](/aeo-geo-audit) shows which domains ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews cite instead of you. Both run on the same credit balance.",
+  },
+  {
     q: "How do I choose who to compare against?",
     a: "Start with your primary competitors — the pages chasing the same keyword and the same audience as yours — then add secondary ones that overlap only partly, such as a marketplace, a publisher or a directory. Type the keyword and FreeSERP pulls the live search results so you can tick the pages actually ranking for it, or paste URLs yourself — up to 10 in a single analysis. Your own domain is filtered out of the competitor list, subdomains included, so you cannot end up comparing yourself with yourself.",
+  },
+  {
+    q: "How many competitors can I compare?",
+    a: `Up to 10 in one analysis, ticked from the live results or pasted as URLs. The price is the same ${CREDITS_PER_ANALYSIS} credits whether you add one competitor or ten, and your own domain is filtered out of the list.`,
   },
   {
     q: "How is the overall score calculated?",
@@ -509,8 +579,12 @@ const FAQS = [
     a: "Re-run it after you ship changes, to see whether the gap closed, and on a regular rhythm — monthly or quarterly for the keywords that matter most — because competitors rewrite pages and new ones enter the results. Run it from a tracked keyword and the score sits beside that keyword's position history in your project, so a slipping position tells you when it is time to look again.",
   },
   {
-    q: "What does it cost in credits?",
-    a: "25 credits an analysis, however many competitors you put in it, and 5 credits a chat message. Competitor analysis runs on any paid plan, from $9/month; the free plan covers Google rank tracking only.",
+    q: "How much does competitor analysis cost?",
+    a: `${CREDITS_PER_ANALYSIS} credits an analysis, however many competitors you put in it, and 5 credits a chat message. It runs on any paid plan: ${PLAN_RUNS}. The free plan covers Google rank tracking only.`,
+  },
+  {
+    q: "Is there a free SEO competitor analysis tool?",
+    a: `Not from FreeSERP, to be straight about it: competitor analysis runs on paid plans, from $${STARTER.price}/month for about ${STARTER.credits / CREDITS_PER_ANALYSIS} analyses. The free plan covers Google rank tracking with ${FREE_CREDITS} credits a month for your first ${FREE_MONTHS} months, no card needed, and the sample report on this page shows a complete analysis before you pay anything.`,
   },
   {
     q: "Can I share the report with a client?",
@@ -521,9 +595,6 @@ const FAQS = [
     a: "For competitor analysis, yes: it runs on paid plans, from $9/month. The free plan needs no card and covers Google rank tracking with 100 credits a month for your first 3 months. Plans can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.",
   },
 ];
-
-/** Credits per analysis, from the backend's credits catalog. */
-const CREDITS_PER_ANALYSIS = 25;
 
 /** The page column. 1139px, matching /ai-rank-tracker. */
 const WRAP = "mx-auto w-full max-w-[1139px] px-5 sm:px-8";
@@ -539,16 +610,47 @@ export default function CompetitorAnalysisPage() {
     mainEntity: FAQS.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
     })),
+  };
+  const url = `${SITE}/competitor-analysis`;
+  // Pattern: components/rank-tracker/copy.ts. Offers come from CREDIT_PLANS —
+  // the paid plans only, since the free plan does not run this tool.
+  const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "FreeSERP SEO Competitor Analysis",
+    description: META_DESCRIPTION,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url,
+    offers: CREDIT_PLANS.map((p) => ({
+      "@type": "Offer",
+      name: p.label,
+      price: String(p.price),
+      priceCurrency: "USD",
+      description: `${p.credits.toLocaleString("en-US")} credits a month — about ${(p.credits / CREDITS_PER_ANALYSIS).toLocaleString("en-US")} competitor analyses`,
+    })),
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Audit Suite", item: `${SITE}/audit-suite` },
+      { "@type": "ListItem", position: 3, name: "Competitor Analysis", item: url },
+    ],
   };
 
   return (
     <div className={`cmpa-scope ${inter.className} w-full overflow-x-hidden`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      {[faqSchema, appSchema, breadcrumbSchema].map((s) => (
+        <script
+          key={s["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+        />
+      ))}
 
       <Nav />
 
@@ -574,11 +676,15 @@ export default function CompetitorAnalysisPage() {
                 moment, and the only place on the band where the ramp appears
                 as type rather than as atmosphere. */}
             <h1 className="cmpa-h1 mx-auto mt-7 max-w-[20ch] text-white">
+              <span className="mb-4 block text-[15px] font-semibold tracking-[0.02em] text-white/70 sm:text-[17px]">
+                SEO competitor analysis tool
+              </span>
+              <span className="sr-only">: </span>
               See exactly <span className="cmpa-grad-text">why they rank above you</span>
             </h1>
 
             <p className="cmpa-lead mx-auto mt-6 max-w-[62ch]">
-              A competitor analysis built around one keyword. FreeSERP crawls your page and the
+              An SEO competitor analysis built around one keyword. FreeSERP crawls your page and the
               pages beating you, scores both sides on the same checks, and turns every difference
               into a list of changes worth making — in the order worth making them.
             </p>
@@ -644,9 +750,45 @@ export default function CompetitorAnalysisPage() {
           </p>
         </div>
 
-        <DemoSection title="Click a row, see where you trail">
+        <DemoSection title="Try the competitor comparison: click a row, see where you trail">
           <CompetitorDemo />
         </DemoSection>
+
+        {/* ── definition ───────────────────────────────────────────────────
+            What the term means, when to reach for it, and which kind of
+            competitor analysis this page sells — page-level, not domain-level. */}
+        <section id="what" className="scroll-mt-24 pt-20 sm:pt-28">
+          <div className={WRAP}>
+            <SectionHead
+              label="Basics"
+              name="Definition"
+              title="What is SEO competitor analysis?"
+              sub="SEO competitor analysis is the study of the pages that outrank you for a keyword: what they say, how fast and well built they are, how your own site links to the page you want ranking, and how much authority sits behind them. Done properly, it ends in a list of changes, each tied to a measured gap."
+            />
+
+            <h3 className="cmpa-h3 mt-14 text-center">When to run one</h3>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {WHEN_TO_RUN.map((w) => (
+                <div key={w.title} className="cmpa-card p-7">
+                  <h4 className="text-[17px] font-semibold tracking-[-0.5px]">{w.title}</h4>
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">{w.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="cmpa-soft mt-4 px-8 py-7">
+              <p className="text-[17px] font-semibold tracking-[-0.5px]">
+                Page-level, not domain-level
+              </p>
+              <p className="mt-1.5 text-[14.5px] leading-[1.55] text-[var(--body)]">
+                This tool compares one page with the pages above it for one keyword, check by
+                check. Domain-level research — a competitor&apos;s estimated traffic, every keyword
+                they rank for, their ads — answers a different question, and this report does not
+                estimate it.
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* ── the four layers ───────────────────────────────────────────────
             The centre of the page. One tinted panel per layer, each a step
@@ -804,7 +946,7 @@ export default function CompetitorAnalysisPage() {
             <SectionHead
               label="Keywords"
               name="What to run it on"
-              title="The terms you are close on"
+              title="Which keywords to run a competitor analysis on"
               sub="Not the ones you already own and not the ones you will never touch — the ones where you are on page one and someone else is above you."
             />
             <div className="mx-auto mt-11 flex max-w-[900px] flex-wrap justify-center gap-2.5">
@@ -881,7 +1023,49 @@ export default function CompetitorAnalysisPage() {
           </div>
         </section>
 
-        <SampleReport {...SAMPLE_REPORTS.competitor} spacing="pb-20 sm:pb-28" />
+        {/* ── AI search ────────────────────────────────────────────────────
+            The comparison reads Google's results. Who the AI assistants name
+            and cite is measured by two other tools; this points at them. */}
+        <section id="ai-search" className="scroll-mt-24 pb-20 sm:pb-28">
+          <div className={WRAP}>
+            <SectionHead
+              label="AI search"
+              name="Beyond the SERP"
+              title="Competitor analysis for AI search"
+              sub="The page comparison reads Google's results. Whether ChatGPT, Gemini, Perplexity, Claude or Google's AI Overviews name your rivals instead of you is a separate question — run these alongside it, on the same credit balance."
+            />
+
+            <div className="mt-12 grid gap-4 md:grid-cols-2">
+              {AI_TOOLS.map((t) => (
+                <div key={t.href} className="cmpa-card flex flex-col p-7">
+                  <span className="cmpa-icon">
+                    <t.icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                  </span>
+                  <h3 className="mt-5 text-[17px] font-semibold tracking-[-0.5px]">{t.title}</h3>
+                  <p className="mt-2 mb-5 text-[14.5px] leading-[1.6] text-[var(--body)]">{t.text}</p>
+                  <a
+                    href={t.href}
+                    className="mt-auto inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[var(--accent)]"
+                  >
+                    {t.cta}
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <SampleReport
+          {...SAMPLE_REPORTS.competitor}
+          copy={{
+            ...SAMPLE_REPORTS.competitor.copy,
+            title: "SEO competitor analysis report: sample & template",
+            description:
+              "Open a full sample report: one keyword, your page against the pages outranking it, scored check by check, with the gaps turned into a prioritised plan. Its rows — title, meta description, word count, Core Web Vitals, inbound internal links, domain and page authority, backlinks — work as the checklist for any SEO competitor analysis.",
+          }}
+          spacing="pb-20 sm:pb-28"
+        />
 
         {/* ── pricing ──────────────────────────────────────────────────────
             Prices come from CREDIT_PLANS. An analysis is 25 credits whatever it
@@ -1061,7 +1245,9 @@ export default function CompetitorAnalysisPage() {
                       aria-hidden
                     />
                   </summary>
-                  <p className="pb-6 text-[15px] leading-[1.65] text-[var(--body)]">{f.a}</p>
+                  <p className="pb-6 text-[15px] leading-[1.65] text-[var(--body)]">
+                    <RichText text={f.a} />
+                  </p>
                 </details>
               ))}
             </div>

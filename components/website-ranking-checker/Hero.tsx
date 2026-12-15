@@ -9,6 +9,7 @@ export function Hero() {
       className="fs-serp-hero"
       style={{
         minHeight: "100vh",
+        paddingTop: 60,
         display: "flex",
         alignItems: "center",
         textAlign: "center",

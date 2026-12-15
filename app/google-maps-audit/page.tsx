@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SampleReport } from "@/components/landing/SampleReport";
 import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
 import Image from "next/image";
+import Link from "next/link";
 import { Inter } from "next/font/google";
 import {
   ArrowRight,
@@ -44,7 +45,8 @@ import { withSeoMeta } from "@/lib/seoMeta";
  * (Business Profile) audit.
  *
  * Every claim is taken from freeserp-backend-v2/src/modules/gbp-audit:
- * report.ts (53 checks in 8 categories, weighted citations 30 / profile 14 /
+ * report.ts (51 scored checks, +1 business-status check when Google shows the
+ * business closed, +7 unscored manual ones, in 8 categories, weighted citations 30 / profile 14 /
  * reviews 14 / visibility 11 / keywords 11 / website 9 / engagement 6 /
  * photos 5 — the tiles below group them, pass 1 / warn ½ / fail 0, "Not
  * verified" checks left out of the score, the 30-day plan's three phases),
@@ -66,14 +68,23 @@ const inter = Inter({
   display: "swap",
 });
 
+const TITLE = "Google Business Profile Audit (GMB Audit): 50+ Checks | FreeSERP";
+const DESCRIPTION =
+  "Audit any Google Business Profile (GMB) from a Maps link: 50+ checks, a 3×3 local rank grid, your top Maps competitors and a 30-day fix plan. No Google sign-in needed.";
+
 const baseMetadata: Metadata = {
-  title: "Google Maps Audit — Get Into the Local Pack — FreeSERP",
-  description:
-    "Audit your Google Business Profile in 50+ checks: categories, reviews, photos, posts, keywords, citations and website, plus a local rank grid and a 30-day plan.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
-    "Google Maps audit",
     "Google Business Profile audit",
+    "Google Business Profile audit tool",
+    "GMB audit",
+    "GMB audit tool",
     "GBP audit",
+    "Google My Business audit",
+    "Maps audit",
+    "Google Maps audit",
+    "why is my business not showing up on Google Maps",
     "Google local pack",
     "local pack ranking factors",
     "local SEO audit",
@@ -85,18 +96,16 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical: "/google-maps-audit" },
   openGraph: {
-    title: "Why isn't your business in the Google local pack?",
-    description:
-      "A 50+ check Business Profile audit, a 3×3 local rank grid, a competitor comparison and a 30-day action plan, from one pasted Google Maps link.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "/google-maps-audit",
     siteName: "FreeSERP",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Why isn't your business in the Google local pack?",
-    description:
-      "Audit your Google Business Profile in 50+ checks, see where you rank around your location and get a 30-day plan to climb the map.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
@@ -148,14 +157,69 @@ const STARS = [
   { n: 1, w: 4 },
 ];
 
-/** Category weights from gbp-audit/report.ts, grouped the way the tiles are. */
+/**
+ * The scoring rubric, straight from gbp-audit/report.ts: CATEGORY_WEIGHTS,
+ * the number of scored checks per category (manual checks have weight 0) and
+ * one real check's pass / warn / fail thresholds as the example. The score bar
+ * and the rubric table both read this, so they cannot disagree.
+ */
 const SCORE_PARTS = [
-  { name: "Local citations", w: 30, c: "#03155a" },
-  { name: "Profile & keywords", w: 25, c: "#0b3bd0" },
-  { name: "Reviews", w: 14, c: "#0454ff" },
-  { name: "Visibility", w: 11, c: "#2f6bff" },
-  { name: "Photos & activity", w: 11, c: "#3f7fff" },
-  { name: "Website", w: 9, c: "#4a8fff" },
+  {
+    name: "Local citations",
+    w: 30,
+    c: "#03155a",
+    checks: "2",
+    ex: "Listed on the directories checked: pass at 80%+, warn at 30%+, fail below",
+  },
+  {
+    name: "Profile information",
+    w: 14,
+    c: "#0a2a99",
+    checks: "9 (+1 if Google shows the business as closed)",
+    ex: "Description: pass at 250+ characters, warn when shorter, fail when missing",
+  },
+  {
+    name: "Reviews & reputation",
+    w: 14,
+    c: "#0b3bd0",
+    checks: "9",
+    ex: "Average rating: pass at 4.5★+, warn at 4.0–4.4★, fail below 4.0★",
+  },
+  {
+    name: "Local ranking visibility",
+    w: 11,
+    c: "#0454ff",
+    checks: "4",
+    ex: "Top 3 across the grid: pass at ⅔ of the points, warn at ⅓, fail below",
+  },
+  {
+    name: "Keyword optimization",
+    w: 11,
+    c: "#2f6bff",
+    checks: "7",
+    ex: "Main keyword in the description: pass when named, warn when partly, fail when absent",
+  },
+  {
+    name: "Website SEO health",
+    w: 9,
+    c: "#3f7fff",
+    checks: "12",
+    ex: "Mobile speed: pass at PageSpeed 70+ with LCP ≤ 2.5s, warn at 50+ or LCP ≤ 4s, fail slower",
+  },
+  {
+    name: "Engagement & activity",
+    w: 6,
+    c: "#4a8fff",
+    checks: "4",
+    ex: "Latest Google Post: pass within 30 days, warn within 90, fail older or none",
+  },
+  {
+    name: "Photos & visual content",
+    w: 5,
+    c: "#6fa5ff",
+    checks: "4 (+6 for you to check yourself, not scored)",
+    ex: "Photo count: pass at 50+, warn at 10–49, fail under 10",
+  },
 ];
 
 const VERDICTS = [
@@ -226,7 +290,7 @@ const STEPS = [
   {
     n: "01",
     title: "Paste the Google Maps link",
-    text: "A share link, a full Maps URL or a Place ID — whatever you copied from Google works. No business name to type, no account to connect.",
+    text: "A share link, a full Maps URL or a Place ID — whatever you copied from Google works. No business name to type, no Google account to connect, so it works as a GMB audit tool for any listing, yours or a competitor's.",
   },
   {
     n: "02",
@@ -242,6 +306,106 @@ const STEPS = [
     n: "04",
     title: "Work the plan, then run again",
     text: "Fix what the 30-day plan puts first, then run the audit again to see the score move. Every past audit of the profile stays in its history.",
+  },
+];
+
+/**
+ * The checklist table. "What we check" lists real check ids' labels from
+ * report.ts; "why" and "fix" paraphrase that check's own detail / fix strings.
+ */
+const CHECKLIST = [
+  {
+    area: "Categories",
+    what: "Primary category set, additional categories, whether they match your keyword, and the categories top competitors use that you don't",
+    why: "The primary category is the strongest relevance signal a profile has",
+    fix: "Pick the most specific primary category; add secondary categories for services you actually provide (up to 9)",
+  },
+  {
+    area: "Description",
+    what: "Length (250+ characters passes; Google allows 750), your main keyword, related services and your town",
+    why: "Short descriptions leave out services and the areas you serve",
+    fix: "Expand towards 750 characters: say the main service in the first sentence, with the town and the neighbourhoods you serve",
+  },
+  {
+    area: "Hours, phone & address",
+    what: "Opening hours, phone number, a visible address, business name and whether Google shows the business as closed",
+    why: "Profiles without hours can be filtered out of “open now” searches, and no phone means no call button",
+    fix: "Add regular and holiday hours and a local phone answered during opening hours",
+  },
+  {
+    area: "Attributes",
+    what: "How many attributes are set (5 or more passes)",
+    why: "Attributes show on the profile and in search filters",
+    fix: "Fill in every attribute that applies: accessibility, amenities, payments, highlights",
+  },
+  {
+    area: "Reviews",
+    what: "Rating, review count against the median of competitors ranking nearby, reviews in the last 30 / 90 days, pace against the top 3, share of 1–2★ reviews, reply rate, reply time, unanswered low ratings and reviews that name your service",
+    why: "Volume and rating are prominence signals, and searchers read the low ratings first",
+    fix: "Ask every customer for a review with a short link, without incentives, and reply to every review within 48 hours",
+  },
+  {
+    area: "Photos",
+    what: "Photo count (50+ passes, under 10 fails), logo, cover photo and your count against the competitors' median",
+    why: "Searchers compare profiles side by side, photos included",
+    fix: "Add recent photos of the exterior, interior, team and work, a few every month",
+  },
+  {
+    area: "Google Posts",
+    what: "Date of the latest post (within 30 days passes), posts in the last 90 days and offer or event posts",
+    why: "Recent posts show the business is active next to competitors",
+    fix: "Publish a post each week, an offer, a recent job, news or an event, with a photo and a button",
+  },
+  {
+    area: "Website, UTM & booking link",
+    what: "Website link, HTTPS, homepage open to Google, mobile speed, mobile layout, title, meta description, broken links, LocalBusiness schema, service and location pages, UTM tags on the link and a booking or quote link",
+    why: "Searchers go from the profile to your site, most of them on a phone",
+    fix: "Link a fast, indexable page with UTM tags, add LocalBusiness schema that matches the profile, and add a booking link",
+  },
+  {
+    area: "Local citations",
+    what: "Whether you're listed on the local citation directories checked, and on the ones your top competitors use",
+    why: "Each listing is a citation (name, address, phone) and a link Google can follow to your site",
+    fix: "Add the business to each missing directory with exactly the same name, address and phone as the profile",
+  },
+];
+
+/** Reasons a listing doesn't show, each tied to the report.ts checks that catch it. */
+const CAUSES = [
+  {
+    title: "The profile isn't claimed, or shows as closed",
+    text: "An unclaimed profile can be edited by anyone. A profile Google marks as temporarily or permanently closed tells searchers not to come.",
+    checks: "Claimed by the owner · Business status",
+  },
+  {
+    title: "The primary category is wrong",
+    text: "Categories carry the most relevance weight. If yours doesn't match what people search for, Google has little to match against.",
+    checks: "Primary category · Category matches the keyword",
+  },
+  {
+    title: "No additional categories",
+    text: "Without secondary categories the profile can only show for one service, while competitors cover the rest.",
+    checks: "Additional categories · Competitor keyword gaps · Category vs. top competitors",
+  },
+  {
+    title: "No opening hours",
+    text: "Profiles without hours can be filtered out of “open now” searches.",
+    checks: "Opening hours",
+  },
+  {
+    title: "Fewer reviews than the businesses around you",
+    text: "Review volume, rating and a steady flow of new reviews feed prominence. The audit measures yours against the listings ranking at your location.",
+    checks: "Review volume · Review growth vs. competitors · Average rating",
+  },
+  {
+    title: "The searcher is too far away",
+    text: "Distance is one of Google's three local factors. You may rank at your door and vanish a short drive away — the rank grid shows exactly where.",
+    checks: "Rank at the business · Top 3 across the area",
+  },
+  {
+    title: "Missing from the directories competitors use",
+    text: "Listings on local directories back up your name, address and phone, and link to your site.",
+    checks: "Listed on local citation directories · Listed where competitors are",
   },
 ];
 
@@ -309,8 +473,16 @@ const FAQS = [
     a: "Google describes three factors: relevance (how well the profile matches the search), distance (how close the business is to the searcher or the place named) and prominence (how well known and well reviewed it is, on Google and across the web). You can't move your building, so the audit focuses on what you control: categories, description and keywords for relevance; reviews, photos, posts, citations and the website for prominence; and a 3×3 rank grid to show how far your visibility reaches from your door.",
   },
   {
-    q: "What does the Google Maps audit check?",
-    a: "More than 50 checks across eight areas: the profile (claimed status, categories, description, phone, hours, address, attributes, business name), keywords (main and secondary keywords, service and location terms, category fit, competitor gaps, buying-intent searches), reviews (rating, volume, recency, growth against competitors, reply rate and speed, unanswered low ratings, reviews that mention your service), photos (count, logo, cover, against competitors), activity (Google Posts, offers, Q&A, booking and contact options), the website (HTTPS, speed, mobile, title and meta description, broken links, LocalBusiness schema, service and location pages, a trackable link), local citations, and local visibility from the rank grid.",
+    q: "What is a GMB audit?",
+    a: "A GMB (Google My Business) audit, also called a GBP or Google Business Profile audit, checks everything on and around a business listing that affects whether it shows up on Google Maps and in the local pack: categories, description, hours, reviews, photos, posts, the linked website and local citations. FreeSERP's audit runs 50+ of those checks from a Google Maps link, adds a 3×3 local rank grid and a comparison with the competitors ranking around you, and turns what failed into a 30-day plan.",
+  },
+  {
+    q: "Is GMB now called Google Business Profile?",
+    a: "Yes. Google renamed Google My Business to Google Business Profile, so a GMB audit, a GBP audit and a Google My Business audit are the same thing.",
+  },
+  {
+    q: "What does the Google Business Profile audit check?",
+    a: "More than 50 checks across eight areas: the profile (claimed status, categories, description, phone, hours, address, attributes, business name), keywords (main and secondary keywords, service and location terms, category fit, competitor gaps, buying-intent searches), reviews (rating, volume, recency, growth against competitors, reply rate and speed, unanswered low ratings, reviews that mention your service), photos (count, logo, cover, against competitors), activity (Google Posts, offers, booking and contact options), the website (HTTPS, speed, mobile, title and meta description, broken links, LocalBusiness schema, service and location pages, a trackable link), local citations, and local visibility from the rank grid.",
   },
   {
     q: "How complete does my Google Business Profile need to be?",
@@ -337,6 +509,26 @@ const FAQS = [
     a: "Any Google Maps link to the business — a share link from maps.app.goo.gl, a full /maps/place/ URL, a link with a CID or Place ID, or the Place ID itself. Paste what you copied; you do not need to own or have access to the listing.",
   },
   {
+    q: "Do I need to own the profile to audit it?",
+    a: "No. The audit reads what Google shows publicly about the listing, so you paste its Maps link and never sign in with Google or connect the profile.",
+  },
+  {
+    q: "Can I audit a competitor's GMB profile?",
+    a: "Yes. Paste the competitor's Google Maps link and it gets the same checks, rank grid and plan as your own listing. Every audit also lines the business up against the listings ranking at its location.",
+  },
+  {
+    q: "Does the audit change anything on my profile?",
+    a: "No. It only reads public data and has no access to your Google account, so nothing on the profile changes. You make the fixes yourself in your Business Profile, then re-run the audit to see the score move.",
+  },
+  {
+    q: "Public-data audit vs Google sign-in audit: what's the difference?",
+    a: "An audit that signs in with Google connects to the owner's account, so it only works for profiles you manage, though it can read owner-only figures such as Insights. FreeSERP's audit reads the public listing instead: it works for any business, competitors included, with nothing to connect, but owner-only figures like calls and direction requests aren't part of it.",
+  },
+  {
+    q: "How often should I audit my Google Business Profile?",
+    a: "After each round of fixes from the 30-day plan (its last step is to re-run the audit and measure progress), and whenever your hours, phone, address or categories change. The listing and reviews are reused for 10 days, so a re-run inside that window often costs less.",
+  },
+  {
     q: "Which keyword does the rank grid use?",
     a: "The one you type. Leave it blank and it uses the listing's primary category. The grid searches from nine points around the business, 1 km apart, and reads the top 20 Maps results at each one.",
   },
@@ -347,6 +539,10 @@ const FAQS = [
   {
     q: "What does an audit cost?",
     a: "95 credits: 60 for the listing and reviews and 35 for the rank grid. The listing and reviews part is free when they were fetched in the last 10 days, and the grid is free when you already have a recent scan for the same keyword. A failed audit is refunded. Maps audits run on any paid plan, from $9/month.",
+  },
+  {
+    q: "Is there a free tool to audit my Google Business Profile?",
+    a: "Not on FreeSERP: the audit needs a paid plan, from $9/month for 500 credits, which covers about 5 audits. The free plan covers Google rank tracking. You can open the sample report without an account to see everything an audit contains before you pay.",
   },
   {
     q: "Can I give the report to a client?",
@@ -367,8 +563,44 @@ const WRAP = "mx-auto w-full max-w-[1139px] px-5 sm:px-8";
    PAGE
    ══════════════════════════════════════════════════════════════════════════ */
 
-export default function GoogleMapsAuditPage() {
-  const faqSchema = {
+const SITE = "https://freeserp.com";
+const PAGE_URL = `${SITE}/google-maps-audit`;
+
+/** JSON-LD, same shape as components/rank-tracker/copy.ts. No aggregateRating: there are no real reviews to cite. */
+const SCHEMAS = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Audit Suite", item: `${SITE}/audit-suite` },
+      { "@type": "ListItem", position: 3, name: "Google Business Profile Audit", item: PAGE_URL },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "FreeSERP Google Business Profile Audit",
+    description: DESCRIPTION,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: PAGE_URL,
+    offers: CREDIT_PLANS.map((p) => ({
+      "@type": "Offer",
+      name: p.label,
+      price: String(p.price),
+      priceCurrency: "USD",
+      description: `${p.credits.toLocaleString("en-US")} credits a month, about ${Math.floor(p.credits / CREDITS_PER_AUDIT).toLocaleString("en-US")} audits`,
+    })),
+    featureList: HERO_POINTS,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How to audit a Google Business Profile",
+    step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text })),
+  },
+  {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: FAQS.map((f) => ({
@@ -376,14 +608,28 @@ export default function GoogleMapsAuditPage() {
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
-  };
+  },
+];
 
+/** Inline link inside body copy. */
+function InLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="font-medium text-[var(--accent)] underline underline-offset-2">
+      {children}
+    </Link>
+  );
+}
+
+export default function GoogleMapsAuditPage() {
   return (
     <div className={`cmpa-scope ${inter.className} w-full overflow-x-hidden`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      {SCHEMAS.map((s) => (
+        <script
+          key={s["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+        />
+      ))}
 
       <Nav />
 
@@ -398,8 +644,9 @@ export default function GoogleMapsAuditPage() {
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
               </a>
 
-              <h1 className="cmpa-h1 mx-auto mt-7 max-w-[17ch] text-white lg:mx-0">
-                Find out <span className="cmpa-grad-text">why you&rsquo;re not showing up on Google Maps</span>
+              <h1 className="cmpa-h1 mx-auto mt-7 max-w-[20ch] text-white lg:mx-0">
+                Google Business Profile audit:{" "}
+                <span className="cmpa-grad-text">find out why you&rsquo;re not showing up on Google Maps</span>
               </h1>
 
               <p className="cmpa-lead mx-auto mt-6 max-w-[54ch] lg:mx-0">
@@ -439,18 +686,45 @@ export default function GoogleMapsAuditPage() {
           </div>
         </div>
 
-        <DemoSection title="Fix a check, watch the score climb">
+        {/* The demo component shows a simplified five-area version with its own
+            weights; the caption points at the real rubric so the page doesn't
+            contradict report.ts. */}
+        <DemoSection
+          title="Fix a check, watch the score climb"
+          sub="A simplified, interactive example with five of the audit's eight areas. Click, toggle and drag. The real areas and weights are in the score rubric below."
+        >
           <GbpAuditDemo />
         </DemoSection>
 
-        {/* ── bento: the five scored areas, each shown as the report shows it ── */}
+        {/* ── definition ── */}
+        <section id="what" className="scroll-mt-24 pt-20 sm:pt-28">
+          <div className={WRAP}>
+            <SectionHead label="Basics" name="Definition" title="What is a Google Business Profile (GMB) audit?" />
+            <div className="cmpa-lead mx-auto mt-6 max-w-[68ch] space-y-4 text-center">
+              <p>
+                A Google Business Profile audit checks everything on and around a listing that decides
+                whether it shows up on Google Maps and in the local pack. Google renamed Google My
+                Business to Google Business Profile, so a GMB audit, a GBP audit and a Google My
+                Business audit are the same thing.
+              </p>
+              <p>
+                FreeSERP&rsquo;s Maps audit reads the public listing from a Google Maps link, with no
+                Google sign-in, so it works on any business, yours or a competitor&rsquo;s. It runs 50+
+                checks across the profile, reviews, keywords, photos, posts, website and local
+                citations, maps where you rank on a 3×3 grid and turns what failed into a 30-day plan.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── bento: the eight scored areas grouped into five tiles ── */}
         <section id="checks" className="scroll-mt-24 pt-20 sm:pt-28">
           <div className={WRAP}>
             <SectionHead
               label="Audit"
               name="The checks"
-              title="Eight areas, 50+ checks, one score"
-              sub="Google ranks the local pack on relevance, distance and prominence. The audit checks everything you control behind them — profile, keywords, reviews, photos, posts, website and local citations."
+              title="What the GMB audit checks: 50+ checks in eight areas"
+              sub="Google ranks the local pack on relevance, distance and prominence. The audit checks everything you control behind them — profile, keywords, reviews, photos, posts, website and local citations. The tiles group related areas; the full checklist and rubric follow."
             />
             <p className="mt-5 text-center">
               <span className="gma-example">Example report · illustrative figures</span>
@@ -459,7 +733,7 @@ export default function GoogleMapsAuditPage() {
             <div className="gma-bento mt-12">
               {/* Profile */}
               <article className="cmpa-card gma-tile gma-span-3">
-                <TileHead icon={Store} name="Profile & keywords" sub="17 checks" weight="25%" />
+                <TileHead icon={Store} name="Profile & keywords" sub="16 checks" weight="25%" />
                 <div className="mt-5 grid gap-2">
                   {PROFILE_ROWS.map((r) => (
                     <div key={r.label} className="gma-check">
@@ -556,7 +830,7 @@ export default function GoogleMapsAuditPage() {
 
               {/* Photos — count against the 10 / 50 thresholds, then logo and cover */}
               <article className="cmpa-card gma-tile gma-span-2">
-                <TileHead icon={Camera} name="Photos & activity" sub="10 checks · posts, Q&A" weight="11%" />
+                <TileHead icon={Camera} name="Photos & activity" sub="8 checks · photos & posts" weight="11%" />
                 <div className="gma-photos mt-5">
                   {[0, 1, 2, 3, 4, 5, 6].map((i) => (
                     <span key={i} />
@@ -625,14 +899,79 @@ export default function GoogleMapsAuditPage() {
           </div>
         </section>
 
+        {/* ── why you're not showing: each cause tied to the checks that catch it ── */}
+        <section id="not-showing" className="scroll-mt-24 pt-20 sm:pt-28">
+          <div className={WRAP}>
+            <SectionHead
+              label="Causes"
+              name="Not on the map?"
+              title="Why your business isn't showing up on Google Maps"
+              sub="The common reasons a listing misses the map or the local pack, and the audit checks that catch each one."
+            />
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {CAUSES.map((c) => (
+                <div key={c.title} className="cmpa-card flex flex-col p-7">
+                  <h3 className="text-[17px] font-semibold tracking-[-0.5px]">{c.title}</h3>
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">{c.text}</p>
+                  <p className="mt-auto pt-4 text-[12.5px] leading-[1.5] text-[var(--muted)]">
+                    <b className="font-semibold text-[var(--ink)]">Caught by:</b> {c.checks}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mx-auto mt-8 max-w-[66ch] text-center text-[14.5px] leading-[1.6] text-[var(--body)]">
+              For the signals behind these, read our guide to{" "}
+              <InLink href="/blog/google-maps-ranking-factors-freeserp">Google Maps ranking factors</InLink>.
+            </p>
+          </div>
+        </section>
+
+        {/* ── the checklist ── */}
+        <section id="checklist" className="scroll-mt-24 pt-20 sm:pt-28">
+          <div className={WRAP}>
+            <SectionHead
+              label="Checklist"
+              name="Area by area"
+              title="Google Business Profile audit checklist"
+              sub="What the audit looks at in each area, why it matters and the fix it usually leads to."
+            />
+            <div className="cmpa-table-scroll mt-12">
+              <table className="cmpa-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Area</th>
+                    <th scope="col">What we check</th>
+                    <th scope="col">Why it matters</th>
+                    <th scope="col">Typical fix</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {CHECKLIST.map((r) => (
+                    <tr key={r.area}>
+                      <th scope="row">{r.area}</th>
+                      <td>{r.what}</td>
+                      <td>{r.why}</td>
+                      <td>{r.fix}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mx-auto mt-6 max-w-[66ch] text-center text-[14px] leading-[1.6] text-[var(--muted)]">
+              The website checks cover the homepage and the pages for your services and town. For a
+              full site audit, use the <InLink href="/audit-suite">Audit Suite</InLink>.
+            </p>
+          </div>
+        </section>
+
         {/* ── how the score adds up ── */}
-        <section className="py-20 sm:py-28">
+        <section id="score" className="scroll-mt-24 py-20 sm:py-28">
           <div className={WRAP}>
             <SectionHead
               label="Score"
               name="How it adds up"
               title="One number, and exactly where it came from"
-              sub="Each check passes, warns or fails. Each area is weighted. The total lands on a plain verdict, and it is FreeSERP's score — not one Google publishes."
+              sub="Each check passes, warns or fails. Each of the eight areas is weighted. The total lands on a plain verdict, and it is FreeSERP's score — not one Google publishes."
             />
 
             <div className="cmpa-soft mt-12 p-6 sm:p-10">
@@ -693,6 +1032,64 @@ export default function GoogleMapsAuditPage() {
                   </p>
                 </div>
               </div>
+            </div>
+
+            <h3 className="mt-14 text-center text-[22px] font-semibold tracking-[-0.6px]">The score rubric</h3>
+            <div className="cmpa-table-scroll mt-6">
+              <table className="cmpa-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Area</th>
+                    <th scope="col">Scored checks</th>
+                    <th scope="col">Weight</th>
+                    <th scope="col">Example: pass / warn / fail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SCORE_PARTS.map((p) => (
+                    <tr key={p.name}>
+                      <th scope="row">{p.name}</th>
+                      <td>{p.checks}</td>
+                      <td className="cmpa-yes">{p.w}%</td>
+                      <td>{p.ex}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="cmpa-soft mt-10 p-6 sm:p-10">
+              <h3 className="text-[19px] font-semibold tracking-[-0.6px]">What the audit can&rsquo;t tell you</h3>
+              <ul className="mt-5 space-y-3">
+                <Point>
+                  The score is FreeSERP&rsquo;s, not one Google publishes, so read it as a to-do list,
+                  not a ranking prediction.
+                </Point>
+                <Point>
+                  {/* One span: Point is a flex row, so bare text and links would split into columns. */}
+                  <span>
+                    How close the searcher is matters a lot, and the grid only covers a neighbourhood:
+                    3×3 points, 1 km from the business to each edge. For a wider area, track bigger
+                    grids (up to 21×21) in{" "}
+                    <InLink href="/google-maps-rank-tracker">Google Maps Tracker</InLink>, and see our{" "}
+                    <InLink href="/blog/hyperlocal-seo-strategy-guide-2026-freeserp">hyperlocal SEO guide</InLink>.
+                  </span>
+                </Point>
+                <Point>
+                  It reads the public listing, so owner-only Insights figures, such as calls and
+                  direction requests, aren&rsquo;t in it. It sees whether a profile is claimed, not
+                  whether Google has verified or suspended it.
+                </Point>
+                <Point>
+                  Google shares a photo count but no photo dates or types, so new, team, premises and
+                  product photos, regular uploads and video are listed for you to check yourself and
+                  never scored.
+                </Point>
+                <Point>
+                  When Google returns no data for a check, it&rsquo;s marked Not verified and left out
+                  of the score.
+                </Point>
+              </ul>
             </div>
           </div>
         </section>
@@ -804,7 +1201,7 @@ export default function GoogleMapsAuditPage() {
         {/* ── how it works ── */}
         <section id="how" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
-            <SectionHead label="Setup" name="How it works" title="One link in, one plan out" />
+            <SectionHead label="Setup" name="How it works" title="How to audit a Google Business Profile in 4 steps" />
             <div className="cmpa-steps mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {STEPS.map((s) => (
                 <div key={s.n} className="cmpa-card flex flex-col p-7">
@@ -858,7 +1255,15 @@ export default function GoogleMapsAuditPage() {
           </div>
         </section>
 
-        <SampleReport {...SAMPLE_REPORTS.maps} spacing="pb-20 sm:pb-28" />
+        {/* Note overridden here: the shared one reads "Google Maps audits needs a paid plan". */}
+        <SampleReport
+          {...SAMPLE_REPORTS.maps}
+          copy={{
+            ...SAMPLE_REPORTS.maps.copy,
+            note: "Example data — opens in a new tab. Google Business Profile audits need a paid plan.",
+          }}
+          spacing="pb-20 sm:pb-28"
+        />
 
         {/* ── pricing ── */}
         <section id="pricing" className="scroll-mt-24 pb-20 sm:pb-28">

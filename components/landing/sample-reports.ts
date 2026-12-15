@@ -59,7 +59,7 @@ export const SAMPLE_REPORTS = {
       "SERP features for each keyword",
     ],
     // reports.routes.ts: generating the report and its PDF is behind requirePaidPlan.
-    note: `Example data — opens in a new tab. The report, its PDF and email digests ${PAID}.`,
+    note: `Example data — opens in a new tab. The report, its PDF and email digests need a paid plan.`,
   }),
   audit: entry("website-audit-report", "Website Audit Report", {
     title: "See what a website audit looks like",
@@ -100,7 +100,7 @@ export const SAMPLE_REPORTS = {
       "AI crawler access, bot by bot",
     ],
     // The sample asks all five engines; each audit asks only the engines picked (and paid for).
-    note: `Example data with all five AI engines asked — opens in a new tab. AEO & GEO audits ${PAID}.`,
+    note: `Example data with all five AI engines asked — opens in a new tab. AEO & GEO audits need a paid plan.`,
   }),
   maps: entry("google-maps-audit-report", "Google Maps Audit", {
     title: "See a Google Maps audit before you run one",
@@ -113,7 +113,7 @@ export const SAMPLE_REPORTS = {
       "The 3×3 local rank grid and competitors",
       "A 30-day action plan",
     ],
-    note: `Example data — opens in a new tab. Google Maps audits ${PAID}.`,
+    note: `Example data — opens in a new tab. Google Maps audits need a paid plan.`,
   }),
 
   // ── Sample *results* pages: these tools have no downloadable report, so

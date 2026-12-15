@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { BadgeCheck, Check, Clock3, Languages, ShieldCheck, UserRound, Wallet, X } from "lucide-react";
 import { Nav } from "@/components/site/Nav";
@@ -15,7 +16,8 @@ import { DemoForm } from "./DemoForm";
 
 // The AI chatbot pages for one messaging channel (WhatsApp, Instagram, Messenger): /ai-chat's look and its demo form,
 // with the channel's own copy from channels.ts. Hero with a sample chat → benefits → what it is (with a comparison)
-// → use cases → setup steps → features (dark) → Meta's rules → industry examples → FAQ → related pages → final call.
+// → use cases → setup steps → notes (optional) → features (dark) → Meta's rules (+ checklist) → industry examples → cost
+// → FAQ → related pages → final call.
 
 const SITE = "https://freeserp.com";
 const BENEFIT_ICONS = [Clock3, Languages, UserRound, Wallet];
@@ -30,6 +32,9 @@ const MORE = [
   { href: "/google-maps-audit", title: "Google Maps audit", text: "Get into the local pack, so nearby customers find you before they message anyone." },
   { href: "/aeo-geo-audit", title: "AEO & GEO audit", text: "See whether ChatGPT, Gemini and Perplexity recommend your business." },
 ];
+
+/** The other chatbots, linked in the copy under "What is". */
+const siblingLinks = (c: Channel) => MORE.slice(0, 4).filter((m) => m.href !== c.path).map((m) => ({ href: m.href, text: m.href === "/ai-chat" ? "website AI chatbot" : m.title }));
 
 const card: React.CSSProperties = { padding: 24, borderRadius: 20, border: `1px solid ${COLORS.border}`, background: "#fff", height: "100%" };
 const h3Style: React.CSSProperties = { margin: 0, fontSize: 19, fontWeight: 600, letterSpacing: "-0.3px" };
@@ -47,6 +52,27 @@ export function channelMetadata(c: Channel): Metadata {
     openGraph: { title: c.title, description: c.description, url, siteName: "FreeSERP", type: "website" },
     twitter: { card: "summary_large_image", title: c.title, description: c.description },
   };
+}
+
+/** Rules and costs: soft cards with a check, and an optional link. */
+function InfoCards({ items }: { items: Channel["rules"]["items"] }) {
+  return (
+    <div style={grid(320)}>
+      {items.map((r, i) => (
+        <Reveal key={r.title} delay={(i % 3) * 0.06} style={{ height: "100%" }}>
+          <div style={{ ...card, background: COLORS.softGray, border: "none" }}>
+            <h3 style={{ ...h3Style, display: "flex", gap: 10, alignItems: "flex-start" }}>
+              <BadgeCheck size={22} color={COLORS.blue} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} /> {r.title}
+            </h3>
+            <p style={pStyle}>
+              {r.text}
+              {r.link && <> <Link href={r.link.href} style={{ color: COLORS.blue, fontWeight: 600 }}>{r.link.text} →</Link></>}
+            </p>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
 }
 
 /** The channel's app, drawn: a phone with the business's chat in the app's own colours. */
@@ -91,10 +117,43 @@ export async function ChannelPage({ c }: { c: Channel }) {
     "@type": "FAQPage",
     mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
+  const url = SITE + c.path;
+  const schemas = [
+    faqSchema,
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: `FreeSERP ${c.linkText}`,
+      description: c.description,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url,
+      // Only the demo has a public price; going live is quoted by our team, so it isn't an Offer here.
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free demo: build and test it from your website, with no sign-up and no card." },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "AI chatbots", item: `${SITE}/ai-chat` },
+        { "@type": "ListItem", position: 3, name: c.linkText, item: url },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: c.steps.h2,
+      step: c.steps.items.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text })),
+    },
+  ];
+  const ours = c.whatIs.cols[c.whatIs.cols.length - 1]; // the columns run the others, then ours; ours is shown first
+  const others = c.whatIs.cols.slice(0, -1);
+  const siblings = siblingLinks(c);
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      {schemas.map((s) => <script key={s["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <Nav />
 
       {/* Hero: the promise, the form, and the chatbot in the channel's app. */}
@@ -155,29 +214,41 @@ export async function ChannelPage({ c }: { c: Channel }) {
           <Tag text="The Basics" />
           <h2 style={h2Style}>{c.whatIs.h2}</h2>
           {c.whatIs.body.map((p) => <p key={p.slice(0, 40)} style={{ ...pStyle, fontSize: 17.5, margin: "16px 0 0", color: "#3d3d45" }}>{p}</p>)}
+          <p style={{ ...pStyle, fontSize: 17.5, margin: "16px 0 0", color: "#3d3d45" }}>
+            Trained once, the same assistant also works as your{" "}
+            {siblings.map((m, i) => (
+              <Fragment key={m.href}>
+                {i === 0 ? "" : i === siblings.length - 1 ? " and " : ", "}
+                <Link href={m.href} style={{ color: COLORS.blue, fontWeight: 600 }}>{m.text}</Link>
+              </Fragment>
+            ))}
+            .
+          </p>
         </Reveal>
         <Reveal style={{ maxWidth: 1000, margin: "56px auto 0" }}>
           <h3 style={{ ...h3Style, fontSize: 24, textAlign: "center" }}>{c.whatIs.compareH3}</h3>
           <div style={{ overflowX: "auto", marginTop: 24, border: `1px solid ${COLORS.border}`, borderRadius: 20 }}>
-            <table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse", fontSize: 15.5, textAlign: "left" }}>
+            <table style={{ width: "100%", minWidth: 320 * c.whatIs.cols.length, borderCollapse: "collapse", fontSize: 15.5, textAlign: "left" }}>
               <thead>
                 <tr style={{ background: COLORS.softGray }}>
                   <th scope="col" style={{ padding: "16px 20px" }}><span className="sr-only">Compared on</span></th>
                   {/* Ours first: on a phone the table scrolls sideways, and this is the column that has to be seen. */}
-                  <th scope="col" style={{ padding: "16px 20px", fontWeight: 600, color: COLORS.blue }}>{c.whatIs.cols[1]}</th>
-                  <th scope="col" style={{ padding: "16px 20px", fontWeight: 600, color: COLORS.gray }}>{c.whatIs.cols[0]}</th>
+                  <th scope="col" style={{ padding: "16px 20px", fontWeight: 600, color: COLORS.blue }}>{ours}</th>
+                  {others.map((o) => <th key={o} scope="col" style={{ padding: "16px 20px", fontWeight: 600, color: COLORS.gray }}>{o}</th>)}
                 </tr>
               </thead>
               <tbody>
-                {c.whatIs.rows.map(([label, them, us]) => (
+                {c.whatIs.rows.map(([label, ...cells]) => (
                   <tr key={label} style={{ borderTop: `1px solid ${COLORS.border}` }}>
                     <th scope="row" style={{ padding: "14px 20px", fontWeight: 600 }}>{label}</th>
                     <td style={{ padding: "14px 20px" }}>
-                      <span style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><Check size={17} color={COLORS.green} aria-hidden="true" style={{ flexShrink: 0, marginTop: 3 }} />{us}</span>
+                      <span style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><Check size={17} color={COLORS.green} aria-hidden="true" style={{ flexShrink: 0, marginTop: 3 }} />{cells[cells.length - 1]}</span>
                     </td>
-                    <td style={{ padding: "14px 20px", color: COLORS.gray }}>
-                      <span style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><X size={17} color={COLORS.red} aria-hidden="true" style={{ flexShrink: 0, marginTop: 3 }} />{them}</span>
-                    </td>
+                    {cells.slice(0, -1).map((them, j) => (
+                      <td key={j} style={{ padding: "14px 20px", color: COLORS.gray }}>
+                        <span style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><X size={17} color={COLORS.red} aria-hidden="true" style={{ flexShrink: 0, marginTop: 3 }} />{them}</span>
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -218,6 +289,17 @@ export async function ChannelPage({ c }: { c: Channel }) {
         </Reveal>
       </section>
 
+      {/* Notes: short answers to what searchers ask next (is it free, is it Meta AI). */}
+      {c.notes?.map((n) => (
+        <section key={n.h2} className="fs-section" style={section}>
+          <Reveal style={{ maxWidth: 820, margin: "0 auto" }}>
+            <h2 style={h2Style}>{n.h2}</h2>
+            {n.body.map((p) => <p key={p.slice(0, 40)} style={{ ...pStyle, fontSize: 17.5, margin: "16px 0 0", color: "#3d3d45" }}>{p}</p>)}
+            {n.cta && <a href="#start" className="fs-cta-btn fs-ai-link" style={{ background: COLORS.blue, color: "#fff", marginTop: 28 }}>Build my chatbot →</a>}
+          </Reveal>
+        </section>
+      ))}
+
       {/* Key features, on dark. */}
       <section id="features" style={{ width: "100%", background: DARK, marginTop: 100, scrollMarginTop: 60 }}>
         <div className="fs-section" style={{ ...section, padding: "100px 40px" }}>
@@ -248,21 +330,19 @@ export async function ChannelPage({ c }: { c: Channel }) {
       {/* Meta's rules for the channel. */}
       <section id="rules" className="fs-section" style={section}>
         <SectionHead tag="Good To Know" title={c.rules.h2} sub={c.rules.sub} />
-        <div style={grid(320)}>
-          {c.rules.items.map((r, i) => (
-            <Reveal key={r.title} delay={(i % 3) * 0.06} style={{ height: "100%" }}>
-              <div style={{ ...card, background: COLORS.softGray, border: "none" }}>
-                <h3 style={{ ...h3Style, display: "flex", gap: 10, alignItems: "flex-start" }}>
-                  <BadgeCheck size={22} color={COLORS.blue} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} /> {r.title}
-                </h3>
-                <p style={pStyle}>
-                  {r.text}
-                  {r.link && <> <Link href={r.link.href} style={{ color: COLORS.blue, fontWeight: 600 }}>{r.link.text} →</Link></>}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <InfoCards items={c.rules.items} />
+        {c.rules.checklist && (
+          <Reveal style={{ maxWidth: 820, margin: "56px auto 0" }}>
+            <h3 style={{ ...h3Style, fontSize: 24 }}>{c.rules.checklist.h3}</h3>
+            <ul style={{ listStyle: "none", padding: 0, margin: "16px 0 0", display: "grid", gap: 12 }}>
+              {c.rules.checklist.items.map((t) => (
+                <li key={t} style={{ ...pStyle, margin: 0, display: "flex", gap: 10, alignItems: "flex-start", color: "#3d3d45" }}>
+                  <Check size={18} color={COLORS.green} aria-hidden="true" style={{ flexShrink: 0, marginTop: 3 }} />{t}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
       </section>
 
       {/* Examples by industry. */}
@@ -281,6 +361,12 @@ export async function ChannelPage({ c }: { c: Channel }) {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* What it costs. */}
+      <section id="cost" className="fs-section" style={section}>
+        <SectionHead tag="Pricing" title={c.cost.h2} sub={c.cost.sub} />
+        <InfoCards items={c.cost.items} />
       </section>
 
       {/* FAQ, in the site's two-column layout. */}

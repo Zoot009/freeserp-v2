@@ -76,9 +76,9 @@ const inter = Inter({
 });
 
 const baseMetadata: Metadata = {
-  title: "AI Rank Tracker: ChatGPT, Claude, Gemini, Perplexity | FreeSERP",
+  title: "AI Rank Tracker & AI Visibility Tracker from $9/mo | FreeSERP",
   description:
-    "Track your AI visibility. See whether ChatGPT, Claude, Gemini and Perplexity name and cite your brand or your competitors. Plans from $9/month.",
+    "AI rank tracker for ChatGPT, Claude, Gemini and Perplexity. See mention rate, citations, share of voice and the fan-out queries behind each answer. From $9/month.",
   keywords: [
     "AI rank tracker",
     "AI visibility tracker",
@@ -97,18 +97,18 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical: "/ai-rank-tracker" },
   openGraph: {
-    title: "Do ChatGPT, Claude, Gemini and Perplexity name your brand?",
+    title: "AI Rank Tracker & AI Visibility Tracker from $9/mo | FreeSERP",
     description:
-      "An AI visibility tracker for GEO and AEO — brand mentions, citations, prominence and share of voice against your competitors, re-checked on a schedule.",
+      "AI rank tracker for ChatGPT, Claude, Gemini and Perplexity. See mention rate, citations, share of voice and the fan-out queries behind each answer. From $9/month.",
     url: "/ai-rank-tracker",
     siteName: "FreeSERP",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Do ChatGPT, Claude, Gemini and Perplexity name your brand?",
+    title: "AI Rank Tracker & AI Visibility Tracker from $9/mo | FreeSERP",
     description:
-      "Track AI visibility for GEO and AEO: mentions, citations, prominence and share of voice on every platform. Plans from $9/month.",
+      "AI rank tracker for ChatGPT, Claude, Gemini and Perplexity. See mention rate, citations, share of voice and the fan-out queries behind each answer. From $9/month.",
   },
 };
 
@@ -374,7 +374,7 @@ const STEPS = [
   {
     n: "04",
     title: "Set a cadence",
-    text: "Daily, every three days, weekly or monthly — or leave it manual and run it yourself. Weekly is the default because AI answers drift slowly enough that daily mostly buys noise.",
+    text: "Daily, every three days, weekly or monthly — or leave it manual and run it yourself. Weekly is what we recommend, because AI answers drift slowly enough that daily mostly buys noise.",
   },
 ];
 
@@ -394,7 +394,7 @@ const BENEFITS = [
   {
     icon: Clock,
     title: "Runs without you",
-    text: "Give a prompt a cadence — weekly is the default — and it re-runs itself. Movement lands in the dashboard, so you can see whether a change you shipped moved the numbers.",
+    text: "Give a prompt a cadence — weekly suits most — and it re-runs itself. Movement lands in the dashboard, so you can see whether a change you shipped moved the numbers.",
   },
   {
     icon: Globe,
@@ -415,6 +415,57 @@ const BENEFITS = [
     icon: Wallet,
     title: "One balance, every tool",
     text: "On any paid plan, the same credits run Google, Maps and YouTube rank tracking, site audits and keyword research. No tool is reserved for a higher tier.",
+  },
+];
+
+/**
+ * The loop after a low score. Every step is a FreeSERP tool, so the page links
+ * the tracker to the three that turn a gap into a fix.
+ */
+const FIX_STEPS = [
+  {
+    n: "01",
+    title: "Find the searches you are missing",
+    text: "Open the fan-out queries behind the answers you were left out of. Those are the searches the assistant ran, so research them for volume, difficulty and intent.",
+    href: "/keyword-research",
+    cta: "Keyword research",
+  },
+  {
+    n: "02",
+    title: "Audit the pages that should be cited",
+    text: "Put the pages that ought to be the source through the AEO & GEO audit: whether AI crawlers can reach them, whether the schema is there, and whether AI answers cite you.",
+    href: "/aeo-geo-audit",
+    cta: "AEO & GEO audit",
+  },
+  {
+    n: "03",
+    title: "Fix the page",
+    text: "Run the page through the on-page audit and work down the list: title, headings, schema, speed and mobile, each failure explained with what to fix first.",
+    href: "/page-audit",
+    cta: "On-page audit",
+  },
+  {
+    n: "04",
+    title: "Re-run the prompts and compare",
+    text: "Run the same prompts again, or let the cadence do it, and compare mention rate, citation rate and prominence with the run before the change.",
+    href: "#how",
+    cta: "How runs work",
+  },
+];
+
+/** Who the tracker is for. White-label reporting is deliberately not claimed. */
+const AUDIENCES = [
+  {
+    title: "Brands",
+    text: "See whether you make the shortlist when buyers ask an assistant, and whether PR, reviews and new pages move your mention and citation rates.",
+  },
+  {
+    title: "SEO teams",
+    text: "AI visibility next to Google, Maps and YouTube rank tracking, site audits and keyword research, all on one credit balance.",
+  },
+  {
+    title: "Agencies",
+    text: "A brand per client with its own prompts and competitors, the platform view across every brand you track, and CSV export for client reporting.",
   },
 ];
 
@@ -451,8 +502,12 @@ const FAQS = [
     a: "ChatGPT, Claude, Gemini and Perplexity are where AI answers are actually being read, and each is reached in the way that gives the truest result: ChatGPT and Gemini are read from their own product output, while Claude and Perplexity are answered through their APIs on a pinned model version with web search on.",
   },
   {
-    q: "Does it track Google AI Overviews or AI Mode?",
-    a: "Not in this tracker — it covers ChatGPT, Claude, Gemini and Perplexity, and Gemini is Google's own assistant. If you want to know whether Google AI Overviews cites your site, FreeSERP's AEO & GEO audit puts real questions to AI Overviews alongside the other engines, and it runs on the same credit balance.",
+    q: "Can you track rankings in ChatGPT?",
+    a: "Yes. Add the prompts your buyers type, pick ChatGPT, and each run collects up to five answers read from the ChatGPT product itself, with web search on and a country if you set one. You get the share of answers that named you, the share that cited your site, how early you appeared, which competitors were named instead, and the searches ChatGPT ran to build the answer.",
+  },
+  {
+    q: "Do you track Google AI Overviews or AI Mode?",
+    a: "Not in this tracker, and AI Mode not at all yet. The AI Rank Tracker covers ChatGPT, Claude, Gemini and Perplexity. For AI Overviews there are two other places in FreeSERP: the Google rank tracker records, for each tracked keyword, whether an AI Overview appeared and whether your site was cited in it, and the AEO & GEO audit puts real questions to AI Overviews alongside the other engines. Both run on the same credit balance.",
   },
   {
     q: "How do I get my brand into AI answers?",
@@ -463,8 +518,20 @@ const FAQS = [
     a: "Put your prompts on a weekly cadence and watch mention rate, citation rate and prominence move, platform by platform. Each run collects several answers per prompt, so a change in the chart is a change in the rate rather than one lucky answer, and Claude and Perplexity run on pinned models, so a shift there reflects your visibility rather than a model swap. Share of voice tells you whether you gained on the competitors you listed or the whole category moved.",
   },
   {
-    q: "What does it cost in credits?",
-    a: "Five credits per answer on ChatGPT and Gemini, ten on Perplexity and thirty-five on Claude — Claude costs us about six times as much an answer, and pricing it apart stops the cheap platforms subsidising it. A run is one prompt × the platforms you picked × your samples per run, so one prompt on every platform at three samples each is 165 credits.",
+    q: "How much does AI rank tracking cost?",
+    a: "Plans start at $9/month for 500 credits. An answer costs 5 credits on ChatGPT and Gemini, 10 on Perplexity and 35 on Claude — Claude costs us about six times as much an answer, and pricing it apart stops the cheap platforms subsidising it. A run is one prompt × the platforms you picked × your samples per run, so one prompt on every platform at three samples each is 165 credits.",
+  },
+  {
+    q: "How often should I check AI rankings?",
+    a: "Weekly, for most prompts. That is the cadence we recommend because AI answers drift slowly enough that daily checks mostly buy noise. You can also run a prompt daily, every three days or monthly, or leave it manual and run it yourself — after you ship a change, for example.",
+  },
+  {
+    q: "Why does my AI rank change when I check again?",
+    a: "Because the assistants do not answer the same question the same way twice: they sample with temperature, and the sources they retrieve shift. A single answer is one roll of the dice. That is why every run collects up to five answers per prompt and platform and reports a rate, and why Claude and Perplexity run on a pinned model, so a model update does not move your numbers on its own.",
+  },
+  {
+    q: "What's the difference between a mention and a citation?",
+    a: "A mention is the assistant naming your brand in the text of its answer. A citation is the assistant linking to your site as a source. They are tracked separately and never merged: being named is awareness, being cited means your page was used to build the answer, and the two take different work to win.",
   },
   {
     q: "Why use a tracker instead of asking ChatGPT myself?",
@@ -475,14 +542,16 @@ const FAQS = [
     a: "On ChatGPT, Claude and Perplexity, yes — set a country on the prompt and the answer is retrieved for that market. Gemini rejects country targeting at the API level, so Gemini answers are global. We would rather say that than quietly return a global answer labelled as a local one.",
   },
   {
-    q: "Is this the same as Google rank tracking?",
+    q: "How is AI rank tracking different from Google rank tracking?",
     a: "No, and it does not replace it. There is no position 1 to 10 in an AI answer — there is being named or not, being cited or not, and how early you turn up. FreeSERP tracks both worlds on one account and one balance: Google, Maps and YouTube positions beside AI visibility.",
   },
   {
-    q: "Do I need a credit card to start?",
-    a: "For the AI Rank Tracker, yes: it is on paid plans, from $9/month. The free plan needs no card and covers Google rank tracking with 100 credits a month for your first 3 months. Plans can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.",
+    q: "Is there a free AI rank tracker?",
+    a: "Not on the Free plan: AI tracking is on paid plans, from $9/month, which needs a card. The Free plan needs no card and covers Google rank tracking with 100 credits a month for your first 3 months. Plans can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.",
   },
 ];
+
+const SITE = "https://freeserp.com";
 
 /** The page column. 1139px, matching /audit-suite. */
 const WRAP = "mx-auto w-full max-w-[1139px] px-5 sm:px-8";
@@ -501,13 +570,43 @@ export default function AiRankTrackerPage() {
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
+  // Pattern: components/rank-tracker/copy.ts. Offers come from CREDIT_PLANS
+  // (paid only: the Free plan does not include AI tracking). No aggregateRating.
+  const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "FreeSERP AI Rank Tracker",
+    description: baseMetadata.description,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: `${SITE}/ai-rank-tracker`,
+    offers: CREDIT_PLANS.map((plan) => ({
+      "@type": "Offer",
+      name: plan.label,
+      price: String(plan.price),
+      priceCurrency: "USD",
+      description: `${plan.credits.toLocaleString("en-US")} credits a month, billed monthly`,
+    })),
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Tracking Suite", item: `${SITE}/tracking-suite` },
+      { "@type": "ListItem", position: 3, name: "AI Rank Tracker", item: `${SITE}/ai-rank-tracker` },
+    ],
+  };
 
   return (
     <div className={`airt-scope ${inter.className} w-full overflow-x-hidden`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      {[faqSchema, appSchema, breadcrumbSchema].map((s) => (
+        <script
+          key={s["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+        />
+      ))}
 
       <Nav />
 
@@ -535,15 +634,14 @@ export default function AiRankTrackerPage() {
             </a>
 
             <h1 className="airt-h1 mx-auto mt-7 max-w-[19ch] text-white">
-              Rank tracking for ChatGPT, Claude, Gemini and Perplexity
+              AI rank tracker for ChatGPT, Claude, Gemini and Perplexity
             </h1>
 
             <p className="airt-lead mx-auto mt-6 max-w-[62ch]">
-              A growing share of buying decisions never touches a blue link — it ends at an
-              assistant&rsquo;s answer. FreeSERP tracks your AI visibility: it asks the questions
-              your buyers ask, on every platform, and scores how often you are named, how often
-              you are cited, how early in the answer you appear, and which competitors are named
-              instead.
+              An AI rank tracker asks ChatGPT, Claude, Gemini and Perplexity the questions your
+              buyers ask and measures how often your brand is named, cited, and how early it
+              appears. FreeSERP does it on a schedule, stores every answer, and shows which
+              competitors are named instead.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -610,7 +708,7 @@ export default function AiRankTrackerPage() {
           </p>
         </div>
 
-        <DemoSection title="Read the answers, see who gets named">
+        <DemoSection title="AI rank tracking demo: who ChatGPT names instead of you">
           <AiAnswerDemo />
         </DemoSection>
 
@@ -733,7 +831,7 @@ export default function AiRankTrackerPage() {
             <SectionHead
               label="Metrics"
               name="What you get back"
-              title="What every run tells you"
+              title="AI visibility metrics: mentions, citations, prominence, share of voice"
               sub="Brand mentions, citations, prominence and share of voice — the same metrics on every platform, so a number from ChatGPT and a number from Claude can sit in the same column."
             />
 
@@ -757,7 +855,7 @@ export default function AiRankTrackerPage() {
             <SectionHead
               label="Prompts"
               name="What to track"
-              title="The questions worth asking"
+              title="Which prompts to track"
               sub="Not keywords — questions. These are the shapes that decide a shortlist before anyone opens a search engine."
             />
             <div className="mx-auto mt-11 flex max-w-[900px] flex-wrap justify-center gap-2.5">
@@ -776,7 +874,7 @@ export default function AiRankTrackerPage() {
             <SectionHead
               label="Setup"
               name="How it works"
-              title="A few steps, then it runs itself"
+              title="How to track your brand in AI search"
             />
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -785,6 +883,35 @@ export default function AiRankTrackerPage() {
                   <span className="text-[13px] font-semibold text-[var(--accent)]">{s.n}</span>
                   <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.5px]">{s.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">{s.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── the fix loop ─────────────────────────────────────────────── */}
+        <section id="fix" className="scroll-mt-24 pb-20 sm:pb-28">
+          <div className={WRAP}>
+            <SectionHead
+              label="Next"
+              name="After a low score"
+              title="What to do when assistants don't name you"
+              sub="A low mention rate is a to-do list, not a verdict. Four steps, each one a FreeSERP tool on the same credit balance."
+            />
+
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {FIX_STEPS.map((s) => (
+                <div key={s.n} className="airt-card flex flex-col p-7">
+                  <span className="text-[13px] font-semibold text-[var(--accent)]">{s.n}</span>
+                  <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.5px]">{s.title}</h3>
+                  <p className="mt-2 mb-6 text-[14.5px] leading-[1.6] text-[var(--body)]">{s.text}</p>
+                  <a
+                    href={s.href}
+                    className="mt-auto inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--accent)]"
+                  >
+                    {s.cta}
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+                  </a>
                 </div>
               ))}
             </div>
@@ -815,7 +942,7 @@ export default function AiRankTrackerPage() {
             <SectionHead
               label="Why"
               name="One platform"
-              title="Built to be read, not just collected"
+              title="AI visibility tracking features"
               sub="An AI visibility number is only worth having if you can see the answer behind it, turn the gap into a fix, and get it out of the tool when the report is due."
             />
 
@@ -827,6 +954,22 @@ export default function AiRankTrackerPage() {
                   </span>
                   <h3 className="mt-5 text-[17px] font-semibold tracking-[-0.5px]">{b.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">{b.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── who it's for ─────────────────────────────────────────────── */}
+        <section className="pb-20 sm:pb-28">
+          <div className={WRAP}>
+            <SectionHead label="Who" name="Who it's for" title="Who the AI rank tracker is for" />
+
+            <div className="mt-12 grid gap-4 lg:grid-cols-3">
+              {AUDIENCES.map((a) => (
+                <div key={a.title} className="airt-card p-7">
+                  <h3 className="text-[17px] font-semibold tracking-[-0.5px]">{a.title}</h3>
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">{a.text}</p>
                 </div>
               ))}
             </div>

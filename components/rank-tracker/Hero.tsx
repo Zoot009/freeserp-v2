@@ -13,6 +13,7 @@ export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
       className="fs-serp-hero"
       style={{
         minHeight: "100vh",
+        paddingTop: 60,
         display: "flex",
         alignItems: "center",
         textAlign: "center",
