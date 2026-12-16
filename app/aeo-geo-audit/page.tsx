@@ -517,7 +517,7 @@ const CREDITS_PER_AUDIT = 105;
 const FAQS = [
   {
     q: "What is a GEO audit?",
-    a: "A generative engine optimization audit checks how easily AI search services can access and understand your pages. FreeSERP also tests questions and shows which answers link to your site or cite another source.",
+    a: "A generative engine optimization audit checks how easily AI search services can access and understand your pages. Our audit also tests questions and shows which answers link to your site or cite another source.",
   },
   {
     q: "What is an AEO audit?",
@@ -533,7 +533,7 @@ const FAQS = [
   },
   {
     q: "How much does an SEO audit typically cost?",
-    a: "Cost depends on the number of pages, technical depth and whether an expert reviews the results. Compare quotes for the same scope. FreeSERP’s AEO and GEO audit starts at 105 credits. See Audit Suite for conventional SEO checks.",
+    a: "Cost depends on the number of pages, technical depth and whether an expert reviews the results. Compare quotes for the same scope. Our AEO and GEO audit starts at 105 credits. See Audit Suite for conventional SEO checks.",
   },
   {
     q: "What does AEO stand for?",
@@ -783,7 +783,7 @@ export default function AeoGeoAuditPage() {
               label="Basics"
               name="Definition"
               title="What is a GEO audit (and an AEO audit)?"
-              sub="A GEO (generative engine optimization) audit checks how accessible your pages are to AI search and samples which sites get cited. An AEO (answer engine optimization) audit checks how clearly your pages answer real questions. FreeSERP reports both scores separately — readiness scores from the site checks, and the links actually observed in sampled answers."
+              sub="A GEO (generative engine optimization) audit checks how accessible your pages are to AI search and samples which sites get cited. An AEO (answer engine optimization) audit checks how clearly your pages answer real questions. We report both scores separately — readiness scores from the site checks, and the links actually observed in sampled answers."
             />
             <div className="cmpa-table-scroll mt-12">
               <table className="cmpa-table">
@@ -880,7 +880,7 @@ export default function AeoGeoAuditPage() {
                 <span>
                   PerplexityBot is blocked for every page by the rule on line 6. If you want Perplexity
                   to be able to read these pages, narrow or remove that rule, then re-run the check.
-                  FreeSERP never edits your file.
+                  We never edit your file.
                 </span>
               </div>
             </div>

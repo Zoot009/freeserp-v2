@@ -1,3 +1,4 @@
+import { DARK_CTA_CARD, DarkPill } from "./DarkCta";
 import { BadgeCheck, CalendarCheck, Check, Clock3, FileText, Globe, Languages, MessageCircleQuestion, Rocket, ShieldCheck, Sparkles, Upload, UserRound, Wallet } from "lucide-react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -322,11 +323,11 @@ export function AiChatLanding({ categories, open, campaign }: { categories: Cate
       {/* Final call. */}
       <section style={{ width: "100%", maxWidth: 1280, margin: "0 auto", padding: "0 40px 100px" }}>
         <Reveal>
-          <div className="fs-cta-inner" style={{ background: `linear-gradient(135deg, ${COLORS.blue}, #2f6bff 55%, ${COLORS.purple})`, borderRadius: 28, padding: "80px 40px", textAlign: "center", color: "#fff" }}>
-            <Tag text="Free Demo" light />
+          <div className="fs-cta-inner" style={DARK_CTA_CARD}>
+            <DarkPill text="Free Demo" />
             <h2 style={{ ...h2Style, fontSize: "clamp(28px, 4vw, 56px)", margin: "20px auto 14px", maxWidth: 760 }}>See your website talk</h2>
             <p style={{ fontSize: 18, opacity: 0.9, margin: "0 auto 32px", maxWidth: 560 }}>It takes a minute to start, and your assistant is ready while you make a coffee.</p>
-            <a href="#start" className="fs-cta-btn fs-ai-link" style={{ background: "#fff", color: COLORS.blue }}>Build my chatbot →</a>
+            <a href="#start" className="fs-cta-btn fs-ai-link" style={{ background: COLORS.blue, color: "#fff" }}>Build my chatbot →</a>
           </div>
         </Reveal>
       </section>

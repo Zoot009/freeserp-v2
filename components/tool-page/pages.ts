@@ -38,7 +38,7 @@ const COMMON_FAQS = [
   },
   {
     q: "Do I need a separate subscription for this tool?",
-    a: "No. Every FreeSERP tool draws from the same credit balance. The free plan's credits cover Google rank tracking, and the SERP checker on freeserp.com is free without an account. Everything else — site audits, competitor analysis, keyword research, the keyword score checker, internal link analysis, AEO & GEO audits, Google Maps audits and Quick SERP lookups in the app — needs a paid plan.",
+    a: "No. Every tool on our website draws from the same credit balance. The free plan's credits cover Google rank tracking, and the SERP checker on freeserp.com is free without an account. Everything else — site audits, competitor analysis, keyword research, the keyword score checker, internal link analysis, AEO & GEO audits, Google Maps audits and Quick SERP lookups in the app — needs a paid plan.",
   },
 ];
 
@@ -81,7 +81,7 @@ export const TOOL_PAGES = {
     faqs: [
       {
         q: "What does a Google Maps rank tracker do?",
-        a: "It checks where your business appears in Google Maps and the Local Pack for a search term. Because local results depend on where the searcher is standing, FreeSERP runs the same search from every point on a grid around you, so you see your rank across the whole service area instead of at one address.",
+        a: "It checks where your business appears in Google Maps and the Local Pack for a search term. Because local results depend on where the searcher is standing, we run the same search from every point on a grid around you, so you see your rank across the whole service area instead of at one address.",
       },
       {
         q: "What do ARP, ATRP and SoLV mean?",
@@ -97,7 +97,7 @@ export const TOOL_PAGES = {
       },
       {
         q: "Can I track my local rankings over time?",
-        a: "Yes. Re-scan the same location with the same grid size and radius, and FreeSERP lines the new scan up against the earlier ones so you can see which points improved and which slipped.",
+        a: "Yes. Re-scan the same location with the same grid size and radius, and we line the new scan up against the earlier ones so you can see which points improved and which slipped.",
       },
       {
         q: "How do I improve my Google Maps ranking?",
@@ -139,7 +139,7 @@ export const TOOL_PAGES = {
     faqs: [
       {
         q: "How do I check where my video ranks on YouTube?",
-        a: "Add the video (or its channel) and the keywords you care about. FreeSERP runs each search on YouTube for the country and language you set, finds your video in the results and records its position, so you are not scrolling through results by hand or seeing them skewed by your own watch history.",
+        a: "Add the video (or its channel) and the keywords you care about. We run each search on YouTube for the country and language you set, find your video in the results and record its position, so you are not scrolling through results by hand or seeing them skewed by your own watch history.",
       },
       {
         q: "What is the difference between position and absolute rank?",
@@ -323,7 +323,7 @@ export const TOOL_PAGES = {
       },
       {
         q: "What is an orphan page?",
-        a: "A page that no other page on your site links to. Search engines and visitors struggle to reach it, so FreeSERP names every one it finds — including pages listed in your sitemap that no link points to.",
+        a: "A page that no other page on your site links to. Search engines and visitors struggle to reach it, so we name every one we find — including pages listed in your sitemap that no link points to.",
       },
       {
         q: "Why does click depth matter?",
@@ -498,7 +498,7 @@ export const TOOL_PAGES = {
     faqs: [
       {
         q: "What is Google Search Console?",
-        a: "A free service from Google that reports how your site performs in Google Search: the queries that show your pages, the clicks and impressions they earn, and whether your pages are indexed and healthy. FreeSERP reads its performance data and puts it beside your tracked rankings.",
+        a: "A free service from Google that reports how your site performs in Google Search: the queries that show your pages, the clicks and impressions they earn, and whether your pages are indexed and healthy. We read its performance data and put it beside your tracked rankings.",
       },
       {
         q: "What do clicks, impressions, CTR and average position mean?",
@@ -513,8 +513,8 @@ export const TOOL_PAGES = {
         a: "Sort the Queries table by position and look for queries just outside the top results — roughly positions 4 to 15 — with plenty of impressions. A small improvement there earns the most extra clicks. Send the best ones to the rank tracker and watch them move.",
       },
       {
-        q: "Does FreeSERP show indexing, sitemap or Core Web Vitals reports?",
-        a: "It shows Search Console's performance data — clicks, impressions, CTR and position. Index coverage, sitemap status and Core Web Vitals stay in Search Console itself; FreeSERP's Site Audit checks robots.txt, sitemaps and page speed from its own crawl.",
+        q: "Do you show indexing, sitemap or Core Web Vitals reports?",
+        a: "It shows Search Console's performance data — clicks, impressions, CTR and position. Index coverage, sitemap status and Core Web Vitals stay in Search Console itself; our Site Audit checks robots.txt, sitemaps and page speed from its own crawl.",
       },
       {
         q: "What do I need to connect it?",
@@ -575,7 +575,7 @@ export const TOOL_PAGES = {
       },
       {
         q: "Do keywords still matter for AI search?",
-        a: "Yes, but as topics more than exact phrases. AI answers break one question into several related searches, so pages that cover a topic thoroughly get cited more often. FreeSERP's AI Visibility Tracker shows whether ChatGPT, Gemini, Perplexity and Claude mention you.",
+        a: "Yes, but as topics more than exact phrases. AI answers break one question into several related searches, so pages that cover a topic thoroughly get cited more often. Our AI Visibility Tracker shows whether ChatGPT, Gemini, Perplexity and Claude mention you.",
       },
       {
         q: "Does adding keywords cost credits?",

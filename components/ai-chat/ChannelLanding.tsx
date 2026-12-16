@@ -1,3 +1,4 @@
+import { DARK_CTA_CARD, DARK_CTA_SECONDARY, DarkPill } from "./DarkCta";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "next/link";
@@ -135,7 +136,7 @@ export async function ChannelPage({ c }: { c: Channel }) {
       operatingSystem: c.redlined ? "Web browser" : "Web",
       url,
       // Only the demo has a public price; going live is quoted by our team, so it isn't an Offer here.
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free demo: build and test it from your website, with no sign-up and no card." },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free demo: build and test it from your website, with a free account and no card." },
     },
     {
       "@context": "https://schema.org",
@@ -619,7 +620,7 @@ export async function ChannelPage({ c }: { c: Channel }) {
       {/* Related pages. */}
       <section className="fs-section" style={section}>
         <Reveal>
-          <h2 style={{ ...h2Style, fontSize: "clamp(26px, 3vw, 38px)", textAlign: "center" }}>More from FreeSERP for growing businesses</h2>
+          <h2 style={{ ...h2Style, fontSize: "clamp(26px, 3vw, 38px)", textAlign: "center" }}>More tools for growing businesses</h2>
         </Reveal>
         <div style={{ ...grid(280), marginTop: 32 }}>
           {MORE.filter((m) => m.href !== c.path).map((m) => (
@@ -634,17 +635,17 @@ export async function ChannelPage({ c }: { c: Channel }) {
       {/* Final call. */}
       <section style={{ width: "100%", maxWidth: 1280, margin: "0 auto", padding: "100px 40px" }}>
         <Reveal>
-          <div className="fs-cta-inner" style={{ background: `linear-gradient(135deg, ${COLORS.blue}, #2f6bff 55%, ${COLORS.purple})`, borderRadius: 28, padding: "80px 40px", textAlign: "center", color: "#fff" }}>
-            <Tag text="Free Demo" light />
+          <div className="fs-cta-inner" style={DARK_CTA_CARD}>
+            <DarkPill text="Free Demo" />
             <h2 style={{ ...h2Style, fontSize: "clamp(28px, 4vw, 56px)", margin: "20px auto 14px", maxWidth: 760 }}>{c.final.h2}</h2>
             <p style={{ fontSize: 18, opacity: 0.9, margin: "0 auto 32px", maxWidth: 560 }}>{c.final.sub}</p>
             {c.redlined ? (
               <div style={btnRow}>
-                <FocusDemoButton inputId={`${DEMO_INPUT}-website`} label={c.form?.button ?? "Build my free demo"} target="start" light />
-                <Link href={second.href} className="fs-cta-btn fs-ai-link" style={{ background: "rgba(255,255,255,.18)", color: "#fff" }}>{second.text}</Link>
+                <FocusDemoButton inputId={`${DEMO_INPUT}-website`} label={c.form?.button ?? "Build my free demo"} target="start" />
+                <Link href={second.href} className="fs-cta-btn fs-ai-link" style={DARK_CTA_SECONDARY}>{second.text}</Link>
               </div>
             ) : (
-              <a href="#start" className="fs-cta-btn fs-ai-link" style={{ background: "#fff", color: COLORS.blue }}>Build my chatbot →</a>
+              <a href="#start" className="fs-cta-btn fs-ai-link" style={{ background: COLORS.blue, color: "#fff" }}>Build my chatbot →</a>
             )}
           </div>
         </Reveal>

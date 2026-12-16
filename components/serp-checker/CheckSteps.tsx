@@ -8,7 +8,7 @@ export function CheckSteps() {
   return (
     <section id="how-it-works" style={{ padding: "24px 0 100px", scrollMarginTop: 80 }}>
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
-        <SectionHead title="How to check your Google SERP ranking" titleColor="#fff" />
+        <SectionHead title="How to check your Google SERP ranking" titleColor={COLORS.black} />
         <ol className="fs-grid-3" style={{ listStyle: "none", padding: 0, margin: "40px 0 0" }}>
           {CHECK_STEPS.map((s, i) => (
             <li key={s.id} id={s.id} style={{ scrollMarginTop: 90 }}>

@@ -196,7 +196,7 @@ const TOOLS: Tool[] = [
     title: "Find What's Holding Your Website Back.",
     body: [
       "Crawl your website and turn hundreds of technical checks into a prioritised list of issues worth fixing.",
-      "FreeSERP can crawl up to 1,000 pages in one audit, with findings organised by priority so you can focus on what matters first.",
+      "We can crawl up to 1,000 pages in one audit, with findings organised by priority so you can focus on what matters first.",
     ],
     listLead: "See:",
     points: [
@@ -282,7 +282,7 @@ const TOOLS: Tool[] = [
     title: "Turn Your Internal Links Into a Stronger SEO Structure.",
     body: [
       "Your important pages shouldn't be buried.",
-      "FreeSERP maps your internal linking structure so you can see how authority and accessibility flow through your website.",
+      "We map your internal linking structure so you can see how authority and accessibility flow through your website.",
     ],
     listLead: "Discover:",
     points: [
@@ -543,7 +543,7 @@ const FAQS = [
     a: "Google rank tracking: projects, Google keywords, manual rank checks and rank history, with 100 credits a month for your first 3 months and no credit card. Website audits, page audits, competitor analysis, internal link analysis, keyword research and the keyword score checker are on paid plans.",
   },
   {
-    q: "How big a website can FreeSERP audit?",
+    q: "How big a website can you audit?",
     a: "A single Full Website Audit crawls up to 1,000 pages. The crawler starts at the URL you give it and follows your internal links outward, auditing every page it reaches, then organises the findings into one prioritised report.",
   },
   {
@@ -620,7 +620,7 @@ export default function AuditSuiteUkPage() {
 
             <p className="audit-lead mx-auto mt-6 max-w-[68ch]">
               From full website audits and SEO tracking to competitor analysis and keyword
-              research, FreeSERP puts the essential SEO tools in one place. Uncover technical
+              research, our website puts the essential SEO tools in one place. Uncover technical
               issues, spot new opportunities, understand your competitors and track your progress —
               so you can spend less time digging through data and more time improving your search
               performance.
@@ -701,7 +701,7 @@ export default function AuditSuiteUkPage() {
                   </span>
                 </p>
                 <p className="audit-lead mt-7">
-                  FreeSERP brings your audits, keyword research, competitor analysis, internal
+                  We bring your audits, keyword research, competitor analysis, internal
                   linking and rank tracking together so you can move from finding problems to
                   taking action.
                 </p>
@@ -1007,7 +1007,7 @@ export default function AuditSuiteUkPage() {
         <section id="workflow" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
             <SectionHead
-              tag="The FreeSERP workflow"
+              tag="Our workflow"
               title="Stop Collecting SEO Data. Start Acting on It."
               sub="One continuous SEO workflow — without the usual tool-hopping."
             />
@@ -1034,9 +1034,9 @@ export default function AuditSuiteUkPage() {
         <section id="why" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
             <SectionHead
-              tag="Why FreeSERP"
+              tag="Why us"
               title="The SEO Details That Can Make a Difference."
-              sub="FreeSERP looks beyond basic page errors. Your audits can uncover issues and opportunities across areas including:"
+              sub="We look beyond basic page errors. Your audits can uncover issues and opportunities across areas including:"
             />
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -1084,7 +1084,7 @@ export default function AuditSuiteUkPage() {
               </ul>
 
               <p className="mx-auto mt-9 max-w-[54ch] text-center text-[16px] leading-[1.6] text-white/60">
-                FreeSERP connects those questions in one workflow.
+                We connect those questions in one workflow.
               </p>
 
               <p className="mx-auto mt-6 flex max-w-[820px] flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[15px] font-semibold">

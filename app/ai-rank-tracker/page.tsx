@@ -182,7 +182,7 @@ const PLATFORMS: Platform[] = [
     name: "ChatGPT",
     kicker: "The one they ask first",
     title: "Track brand mentions in ChatGPT answers",
-    body: "Open each saved response to see the first mention, linked domains and which competitors appeared. FreeSERP reads ChatGPT's product output with web search turned on, and records the run date, market and the model ChatGPT reports when it reports one. A signed-in person may still see a different answer, so a saved answer is a sample, not a replay.",
+    body: "Open each saved response to see the first mention, linked domains and which competitors appeared. We read ChatGPT's product output with web search turned on, and records the run date, market and the model ChatGPT reports when it reports one. A signed-in person may still see a different answer, so a saved answer is a sample, not a replay.",
     points: [
       "Product output with web search on, not an API re-creation",
       "Country targeting on any prompt",
@@ -203,7 +203,7 @@ const PLATFORMS: Platform[] = [
     name: "Claude",
     kicker: "The considered second opinion",
     title: "Saved answers, with the model version recorded",
-    body: "Claude answers through Anthropic's API with web search turned on. FreeSERP requests claude-haiku-4-5 and records the exact version that answered, so a model change shows up in your history instead of hiding in it. A steady model still can't make two answers identical — that's why each run takes several samples.",
+    body: "Claude answers through Anthropic's API with web search turned on. We request claude-haiku-4-5 and record the exact version that answered, so a model change shows up in your history instead of hiding in it. A steady model still can't make two answers identical — that's why each run takes several samples.",
     points: [
       "Requested model and answering version recorded separately",
       "Web search on, and country targeting supported",
@@ -224,10 +224,10 @@ const PLATFORMS: Platform[] = [
     name: "Gemini",
     kicker: "The one sitting next to Google",
     title: "Read from the product, with global results",
-    body: "FreeSERP reads Gemini's product output the same way it reads ChatGPT's, with the model recorded per run. One limit: Gemini results are global in FreeSERP — a country can't be set — so keep that in mind before comparing it with a market-specific result on another assistant. Gemini is not Google AI Overviews or AI Mode.",
+    body: "We read Gemini's product output the same way we read ChatGPT's, with the model recorded per run. One limit: Gemini results are global in our tracker — a country can't be set — so keep that in mind before comparing it with a market-specific result on another assistant. Gemini is not Google AI Overviews or AI Mode.",
     points: [
       "Product output, model recorded per run",
-      "Gemini results are global in FreeSERP",
+      "Gemini results are global in our tracker",
       "Scored on the same metrics as every other platform",
       "5 credits an answer — 15 for three samples",
     ],
@@ -245,7 +245,7 @@ const PLATFORMS: Platform[] = [
     name: "Perplexity",
     kicker: "The source-first one",
     title: "Sonar retrieves sources before it answers",
-    body: "FreeSERP asks Perplexity's Sonar model through its API, which searches the web before answering. The sources it returns are kept in order with their full URLs. When an answer comes back without a usable source, it's saved with that status — a missing link is not the same as a failed measurement.",
+    body: "We ask Perplexity's Sonar model through its API, which searches the web before answering. The sources it returns are kept in order with their full URLs. When an answer comes back without a usable source, it's saved with that status — a missing link is not the same as a failed measurement.",
     points: [
       "Sonar retrieval through the API",
       "Full source URLs kept in order; each domain counted once per answer",
@@ -579,11 +579,11 @@ const FAQS = [
   },
   {
     q: "Is there a ChatGPT tracker?",
-    a: "Yes. FreeSERP records ChatGPT answers to the questions you choose. You can see how often an answer names your brand, links to your domain or mentions a competitor.",
+    a: "Yes. Our tracker records ChatGPT answers to the questions you choose. You can see how often an answer names your brand, links to your domain or mentions a competitor.",
   },
   {
     q: "How do I check my ChatGPT stats?",
-    a: "For brand visibility, open your tracked brand, select ChatGPT and choose a prompt and date range. Review mentions and citations, then open the answers. FreeSERP does not show personal ChatGPT account usage.",
+    a: "For brand visibility, open your tracked brand, select ChatGPT and choose a prompt and date range. Review mentions and citations, then open the answers. We do not show personal ChatGPT account usage.",
   },
   {
     q: "How much does AI visibility tracking cost?",
@@ -599,7 +599,7 @@ const FAQS = [
   },
   {
     q: "Can I track a particular country?",
-    a: "FreeSERP supports market selection for ChatGPT, Claude and Perplexity. Gemini tracking is global. Keep that difference in mind when comparing platforms.",
+    a: "Our tracker supports market selection for ChatGPT, Claude and Perplexity. Gemini tracking is global. Keep that difference in mind when comparing platforms.",
   },
   {
     q: "How do I track brand mentions in AI?",
@@ -918,7 +918,7 @@ export default function AiRankTrackerPage() {
               label="Compare"
               name="Side by side"
               title="AI assistant coverage and cost per answer"
-              sub="Collection method, model record, country targeting and price for each assistant in FreeSERP."
+              sub="Collection method, model record, country targeting and price for each assistant we track."
             />
 
             <div className="airt-table-scroll mt-12">
@@ -1091,7 +1091,7 @@ export default function AiRankTrackerPage() {
               label="Next"
               name="After a low score"
               title="How to improve low AI visibility"
-              sub="First work out which problem you have, then follow the matching step. Each step is a FreeSERP tool on the same credit balance; any extra cost is shown before it runs."
+              sub="First work out which problem you have, then follow the matching step. Each step is one of our tools on the same credit balance; any extra cost is shown before it runs."
             />
 
             <dl className="mx-auto mt-10 grid max-w-[900px] gap-3 sm:grid-cols-2">

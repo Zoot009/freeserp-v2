@@ -42,7 +42,7 @@ export function Enterprise() {
             Team plans · custom quote
           </div>
           <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.025em", margin: 0 }}>
-            FreeSERP for teams
+            Plans for teams
           </h2>
           <p style={{ fontSize: 14.5, lineHeight: 1.65, color: "rgba(255,255,255,.62)", margin: "12px 0 22px" }}>
             The plans above are for one person: one login, one balance. A team plan puts several

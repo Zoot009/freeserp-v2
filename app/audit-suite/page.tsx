@@ -223,7 +223,7 @@ const FEATURES: Feature[] = [
     kicker: "Competitor Analysis",
     title: "Your page against the ones ranking above it",
     link: { text: "competitor SEO analysis", href: "/competitor-analysis" },
-    body: "The competitive audit, as a competitor SEO analysis one keyword at a time. Pick a keyword and FreeSERP puts your page beside up to ten competing results, every page scored on the same checks in the same columns. Not a list of what they rank for — a column-by-column read of what each page does differently.",
+    body: "The competitive audit, as a competitor SEO analysis one keyword at a time. Pick a keyword and we put your page beside up to ten competing results, every page scored on the same checks in the same columns. Not a list of what they rank for — a column-by-column read of what each page does differently.",
     points: [
       "Your domain and the pages above it, side by side",
       "Overall SEO score plus every check behind it",
@@ -517,7 +517,7 @@ const BENEFITS = [
   {
     icon: Gauge,
     title: "Our own crawler",
-    text: "The site crawl and the page audit run on FreeSERP's own browser, which is why a full crawl costs 5 credits per twenty pages.",
+    text: "The site crawl and the page audit run on our own browser, which is why a full crawl costs 5 credits per twenty pages.",
   },
   {
     icon: MessageSquareText,
@@ -567,7 +567,7 @@ const FAQS = [
   },
   {
     q: "Can ChatGPT do an SEO audit?",
-    a: "ChatGPT can help interpret a report and draft fixes. Use a crawler and performance measurements to collect evidence first. On a completed FreeSERP Page Audit, you can ask which issue to fix first for 5 credits per question.",
+    a: "ChatGPT can help interpret a report and draft fixes. Use a crawler and performance measurements to collect evidence first. On a completed Page Audit, you can ask which issue to fix first for 5 credits per question.",
   },
   {
     q: "What are the best SEO audit tools for agencies?",
@@ -1069,7 +1069,7 @@ export default function AuditSuitePage() {
               label="Checks"
               name="Under the hood"
               title="SEO audit checklist"
-              sub="Eight groups, from indexing to AI search, the FreeSERP tool that checks each one, and the next step. Combine the tool output with intent, traffic and conversion evidence before deciding what to change."
+              sub="Eight groups, from indexing to AI search, the tool that checks each one, and the next step. Combine the tool output with intent, traffic and conversion evidence before deciding what to change."
             />
             {[
               { id: "technical", title: "Technical SEO audit checklist", groups: CHECKLIST.slice(0, 5) },

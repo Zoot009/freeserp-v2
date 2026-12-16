@@ -1,3 +1,4 @@
+import { DARK_CTA_CARD, DARK_CTA_SECONDARY, DarkPill } from "./DarkCta";
 import { CalendarCheck, Check, Globe, Languages, LifeBuoy, MessageCircleQuestion, ShieldCheck, Upload, Wallet, Home, X } from "lucide-react";
 import Link from "next/link";
 import { Nav } from "@/components/site/Nav";
@@ -20,7 +21,7 @@ import { FocusDemoButton } from "./FocusDemoButton";
 export const DEMO_INPUT = "demo-url";
 
 const BENEFITS = [
-  { icon: Home, title: "Free homepage demo", text: "Enter your homepage URL. No sign-up or credit card." },
+  { icon: Home, title: "Free homepage demo", text: "Create a free account and enter your homepage URL. No credit card." },
   { icon: Wallet, title: "Checks published prices", text: "Quotes a price only when it finds it on your pages." },
   { icon: Languages, title: "Replies in your language", text: "Answers in the language each visitor writes in." },
   { icon: LifeBuoy, title: "Shows how to contact you", text: "When it can’t find an answer, it says so and points to your team." },
@@ -31,12 +32,12 @@ export const WEBSITE_FAQ = [
   { q: "Can I create a chatbot for free?", a: "Yes. Enter your website address to [build a free AI chatbot demo](#demo) from your homepage. You don’t need an account or a credit card." },
   { q: "How much of my website does it read?", a: "The demo reads your homepage. For a live chatbot, choose the public pages, documents and FAQs you want it to use." },
   { q: "How long does the demo take?", a: "Usually 5–15 minutes. Save your private link to return later, or [try the sample chat](#sample) while you wait." },
-  { q: "What if an answer is missing?", a: "FreeSERP uses the content you provide. If it can’t confirm an answer, it says so and directs the visitor to your team." },
+  { q: "What if an answer is missing?", a: "Our chatbot uses the content you provide. If it can’t confirm an answer, it says so and directs the visitor to your team." },
   { q: "How do I add a chatbot to my website?", a: "After live setup, add your widget code once and test it on a published page. See [the steps for WordPress, Wix, Shopify, Webflow and custom sites](#install)." },
-  { q: "What if my website can’t be read?", a: "Check that your homepage is public. FreeSERP skips private pages and respects crawling restrictions. [Contact support](/contact) if the demo can’t read enough content." },
+  { q: "What if my website can’t be read?", a: "Check that your homepage is public. We skip private pages and respect crawling restrictions. [Contact support](/contact) if the demo can’t read enough content." },
   { q: "What happens to my demo data?", a: "Your homepage provides the content for your demo. Keep your preview link private. See our [privacy policy](/privacy) for how we handle your data." },
   { q: "How much does it cost to go live?", a: "The homepage demo costs $0. [Contact our team](/contact) for pricing and usage limits before installing the chatbot on your website. See [what’s free](#pricing)." },
-  { q: "Can I integrate ChatGPT into my website?", a: "You can build a chat experience with [OpenAI’s API](https://platform.openai.com/docs/overview). With FreeSERP, you can instead test your website content and install a supplied widget without building your own integration." },
+  { q: "Can I integrate ChatGPT into my website?", a: "You can build a chat experience with [OpenAI’s API](https://platform.openai.com/docs/overview). With our chatbot, you can instead test your website content and install a supplied widget without building your own integration." },
   { q: "Can I use a chatbot on WordPress?", a: "Yes, if your site allows scripts. Paste the supplied widget into a site-wide footer using a compatible code manager. See [the WordPress steps](#install)." },
   { q: "Can it book appointments?", a: "With booking enabled, the chatbot offers available times and asks for the details needed to confirm a booking." },
   { q: "Can it reply in another language?", a: "Yes. For example, a visitor can ask in Spanish and get a reply in Spanish using the same business information." },
@@ -44,7 +45,7 @@ export const WEBSITE_FAQ = [
 
 const INSTALL_STEPS = [
   { n: "01", title: "Test the demo", text: "Enter your homepage URL. Check a known price, a booking question and a question your site cannot answer." },
-  { n: "02", title: "Get your embed code", text: "Contact FreeSERP to agree on the live setup and pricing. Get the widget snippet for your own chatbot." },
+  { n: "02", title: "Get your embed code", text: "Contact us to agree on the live setup and pricing. Get the widget snippet for your own chatbot." },
   { n: "03", title: "Publish and test", text: "Add the snippet once using the steps below. Open the published site in a private window and test on mobile too." },
 ];
 
@@ -91,12 +92,12 @@ export function WebsiteChatbotPage({ open }: { open: boolean }) {
                 <nav aria-label="Breadcrumb" style={{ fontSize: 14, color: "#fff", opacity: 0.9, marginBottom: 14 }}>
                   <Link href="/" style={{ color: "#fff" }}>Home</Link> <span aria-hidden>›</span> <span aria-current="page">Website AI Chatbot</span>
                 </nav>
-                <Tag text="Free demo • No sign-up" light />
+                <Tag text="Free demo • No credit card" light />
                 <h1 style={{ color: "#fff", fontSize: "clamp(34px, 4.6vw, 64px)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1.05, margin: "20px 0 0" }}>
                   An AI chatbot for your website that checks prices against your pages
                 </h1>
                 <p style={{ color: "#fff", maxWidth: 580, margin: "22px 0 28px", fontSize: 18, lineHeight: 1.55, opacity: 0.96, textShadow: "0 1px 14px rgba(0,30,120,.35)" }}>
-                  FreeSERP uses your website to answer questions about services, prices and bookings. When it can’t find an answer, it says so and points visitors to your team.
+                  Our chatbot uses your website to answer questions about services, prices and bookings. When it can’t find an answer, it says so and points visitors to your team.
                 </p>
               </Reveal>
               <Reveal delay={0.1}>
@@ -158,7 +159,7 @@ export function WebsiteChatbotPage({ open }: { open: boolean }) {
                 </div>
               </div>
               <div>
-                <StepPill n={2} title="FreeSERP reads your homepage" />
+                <StepPill n={2} title="We read your homepage" />
                 <div style={{ ...whiteCard, marginTop: 20, padding: 18, display: "flex", flexDirection: "column", gap: 10 }}>
                   {["Homepage text", "Services and prices on the homepage", "Opening hours and contact details"].map((label) => (
                     <div key={label} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 12px", borderRadius: 10, background: COLORS.softGray, fontSize: 15 }}>
@@ -356,7 +357,7 @@ export function WebsiteChatbotPage({ open }: { open: boolean }) {
             <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".08em", color: COLORS.blue }}>$0 DEMO</span>
             <h3 style={{ fontSize: 22, fontWeight: 600, margin: "6px 0 0" }}>Try your homepage for free</h3>
             <p style={{ fontSize: 15.5, lineHeight: 1.6, color: COLORS.gray, margin: "10px 0 18px" }}>
-              Enter your URL to test answers from your homepage. No account or credit card required. Your preview is usually ready in 5–15 minutes.
+              Enter your URL to test answers from your homepage. Create a free account — no credit card required. Your preview is usually ready in 5–15 minutes.
             </p>
             <FocusDemoButton inputId={`${DEMO_INPUT}-website`} label="Build my free demo" />
           </div>
@@ -406,13 +407,13 @@ export function WebsiteChatbotPage({ open }: { open: boolean }) {
       {/* Final call. */}
       <section style={{ width: "100%", maxWidth: 1280, margin: "0 auto", padding: "0 40px 100px" }}>
         <Reveal>
-          <div className="fs-cta-inner" style={{ background: `linear-gradient(135deg, ${COLORS.blue}, #2f6bff 55%, ${COLORS.purple})`, borderRadius: 28, padding: "80px 40px", textAlign: "center", color: "#fff" }}>
-            <Tag text="Free Demo" light />
+          <div className="fs-cta-inner" style={DARK_CTA_CARD}>
+            <DarkPill text="Free Demo" />
             <h2 style={{ ...h2Style, fontSize: "clamp(28px, 4vw, 56px)", margin: "20px auto 14px", maxWidth: 760 }}>Try an AI chatbot trained on your homepage</h2>
-            <p style={{ fontSize: 18, opacity: 0.9, margin: "0 auto 32px", maxWidth: 560 }}>See how it answers questions using your homepage. No sign-up or credit card.</p>
+            <p style={{ fontSize: 18, opacity: 0.9, margin: "0 auto 32px", maxWidth: 560 }}>See how it answers questions using your homepage. Free account, no credit card.</p>
             <div style={{ display: "inline-flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-              <FocusDemoButton inputId={`${DEMO_INPUT}-website`} label="Build my free demo" light />
-              <a href="#sample" className="fs-cta-btn fs-ai-link" style={{ background: "rgba(255,255,255,.18)", color: "#fff" }}>Try a sample chat</a>
+              <FocusDemoButton inputId={`${DEMO_INPUT}-website`} label="Build my free demo" />
+              <a href="#sample" className="fs-cta-btn fs-ai-link" style={DARK_CTA_SECONDARY}>Try a sample chat</a>
             </div>
           </div>
         </Reveal>

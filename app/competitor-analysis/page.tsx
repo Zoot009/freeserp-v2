@@ -283,11 +283,11 @@ const LAYERS: Layer[] = [
     name: "Off-page authority",
     kicker: "What the rest of the web says",
     title: "How backlinks and authority affect your FreeSERP score",
-    body: "Domain authority, page authority and backlink counts come from a third-party provider — they are provider metrics, not Google's — for every domain in the table, to the whole domain and to the exact ranking page. FreeSERP's score gives them 70%, which is our own estimate, and the plan leads with an authority gap when one exists rather than blaming a title tag.",
+    body: "Domain authority, page authority and backlink counts come from a third-party provider — they are provider metrics, not Google's — for every domain in the table, to the whole domain and to the exact ranking page. Our score gives them 70%, which is our own estimate, and the plan leads with an authority gap when one exists rather than blaming a title tag.",
     points: [
       "Domain authority and page authority, 0–100 (provider metrics)",
       "Backlinks to the domain and to the exact ranking page",
-      "70% of FreeSERP's score — our weighting, not Google's",
+      "70% of our score — our weighting, not Google's",
       "No data for a URL shows as unavailable, never a guess",
     ],
     spec: [
@@ -563,7 +563,7 @@ const FAQS = [
   },
   {
     q: "How much does competitor analysis cost?",
-    a: `A FreeSERP run costs ${CREDITS_PER_ANALYSIS} credits. Starter is $${STARTER.annual}/mo billed annually ($${STARTER.annual * 12}/year) or $${STARTER.price} billed monthly, enough for about ${STARTER_RUNS} runs if all ${STARTER.credits} monthly credits go here. SE Ranking Core covers broader research at $103.20/mo billed annually. See the dated comparison.`,
+    a: `A run costs ${CREDITS_PER_ANALYSIS} credits. Starter is $${STARTER.annual}/mo billed annually ($${STARTER.annual * 12}/year) or $${STARTER.price} billed monthly, enough for about ${STARTER_RUNS} runs if all ${STARTER.credits} monthly credits go here. SE Ranking Core covers broader research at $103.20/mo billed annually. See the dated comparison.`,
   },
   {
     q: "Is there a free SEO competitor analysis tool here?",
@@ -579,7 +579,7 @@ const FAQS = [
   },
   {
     q: "What does the score mean?",
-    a: "FreeSERP combines on-page checks (30%) and authority data (70%). If authority is unavailable, you’ll see an on-page-only score. It helps prioritize a review and cannot predict your Google position.",
+    a: "Our score combines on-page checks (30%) and authority data (70%). If authority is unavailable, you’ll see an on-page-only score. It helps prioritize a review and cannot predict your Google position.",
   },
   {
     q: "Can I compare competitors in AI answers?",
@@ -595,7 +595,7 @@ const FAQS = [
   },
   {
     q: "What types of competitor analysis are there?",
-    a: "The common ones are a traffic analysis (where competitors' visitors come from), a content analysis (which topics they cover and how well each page is optimised), a pricing analysis and an SEO analysis of on-page, technical and link signals. FreeSERP's competitor analysis covers the SEO side for one keyword at a time. Traffic, keyword-portfolio and paid-search research need a domain-level tool.",
+    a: "The common ones are a traffic analysis (where competitors' visitors come from), a content analysis (which topics they cover and how well each page is optimised), a pricing analysis and an SEO analysis of on-page, technical and link signals. Our competitor analysis covers the SEO side for one keyword at a time. Traffic, keyword-portfolio and paid-search research need a domain-level tool.",
   },
   {
     q: "What should I compare between my site and a competitor's?",
@@ -607,7 +607,7 @@ const FAQS = [
   },
   {
     q: "How do I choose who to compare against?",
-    a: "Start with the pages chasing the same keyword and the same audience as yours, then add ones that overlap only partly, such as a marketplace or a publisher. Type the keyword and FreeSERP pulls the live search results so you can tick the pages actually ranking for it, or paste URLs yourself — up to 10 in a single analysis. Your own domain is filtered out of the list, subdomains included.",
+    a: "Start with the pages chasing the same keyword and the same audience as yours, then add ones that overlap only partly, such as a marketplace or a publisher. Type the keyword and we pull the live search results so you can tick the pages actually ranking for it, or paste URLs yourself — up to 10 in a single analysis. Your own domain is filtered out of the list, subdomains included.",
   },
   {
     q: "Is the action plan just generic SEO advice?",
@@ -1019,7 +1019,7 @@ export default function CompetitorAnalysisPage() {
               label="Sources"
               name="Where it comes from"
               title="How the SEO competitor analysis score works"
-              sub="FreeSERP score = 0.30 × on-page + 0.70 × authority. Example from the sample report: 0.30 × 56 + 0.70 × 34 = 40.6 before display rounding. When no authority data exists for a URL, the score is the on-page score alone — 56 here. This is FreeSERP's estimate, not Google's formula."
+              sub="Our score = 0.30 × on-page + 0.70 × authority. Example from the sample report: 0.30 × 56 + 0.70 × 34 = 40.6 before display rounding. When no authority data exists for a URL, the score is the on-page score alone — 56 here. This is our estimate, not Google's formula."
             />
 
             <div className="cmpa-table-scroll mt-12">

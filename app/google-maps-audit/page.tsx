@@ -264,7 +264,7 @@ const PHASES: { days: string; title: string; tasks: { task: string; from: string
     tasks: [
       { task: "Confirm business status, hours (holiday hours too) and phone", from: "Profile basics come before any ranking work" },
       { task: "Add only the additional categories that match services you provide", from: "From: Additional categories · none set" },
-      { task: "Describe your actual services and area in plain language", from: "From: Description · 182 characters (a FreeSERP benchmark, not a Google rule)" },
+      { task: "Describe your actual services and area in plain language", from: "From: Description · 182 characters (our benchmark, not a Google rule)" },
     ],
   },
   {
@@ -343,7 +343,7 @@ const CHECKLIST = [
   {
     area: "Photos and posts",
     what: "Photo count, logo, cover and recent activity where available. Manual content checks are listed separately",
-    fix: "Add useful, current images and timely updates. Photo and post thresholds are FreeSERP benchmarks, not Google requirements.",
+    fix: "Add useful, current images and timely updates. Photo and post thresholds are our benchmarks, not Google requirements.",
   },
   {
     area: "Local visibility",
@@ -548,7 +548,7 @@ const FAQS = [
   },
   {
     q: "Do I need to sign in with Google?",
-    a: "No. We use the public Maps link. You’ll need a FreeSERP account for your own audit and saved history. The interactive demo and sample report are available without a FreeSERP account.",
+    a: "No. We use the public Maps link. You’ll need a free account for your own audit and saved history. The interactive demo and sample report are available without an account.",
   },
   {
     q: "Is a GBP audit the same as a local SEO audit?",
@@ -568,7 +568,7 @@ const FAQS = [
   },
   {
     q: "How complete does my Google Business Profile need to be?",
-    a: "As complete as you can honestly make it. Claim the profile, pick the primary category that best matches what you do, add only the additional categories that also apply, describe what you do and where in plain language, and fill in phone, hours and the attributes that apply. Show an address only if customers visit you there. The audit flags gaps against FreeSERP’s benchmarks (for example 250+ characters for the description), which are not Google requirements, and puts the fixes in the 30-day plan.",
+    a: "As complete as you can honestly make it. Claim the profile, pick the primary category that best matches what you do, add only the additional categories that also apply, describe what you do and where in plain language, and fill in phone, hours and the attributes that apply. Show an address only if customers visit you there. The audit flags gaps against our benchmarks (for example 250+ characters for the description), which are not Google requirements, and puts the fixes in the 30-day plan.",
   },
   {
     q: "Do reviews and replies affect local rankings?",
@@ -600,7 +600,7 @@ const FAQS = [
   },
   {
     q: "How is the score calculated?",
-    a: "Each check passes (1), warns (½) or fails (0) and carries a weight; unavailable and manual checks are left out. Each area's verified checks are averaged, then the areas are combined at Local citations 30%, Profile 14%, Reviews 14%, Local visibility 11%, Keywords 11%, Website 9%, Activity 6% and Photos 5% into a score out of 100. If an area has no verified checks, its weight is dropped and the rest are rescaled; with no verified checks there is no score. It is FreeSERP's score, not one Google publishes.",
+    a: "Each check passes (1), warns (½) or fails (0) and carries a weight; unavailable and manual checks are left out. Each area's verified checks are averaged, then the areas are combined at Local citations 30%, Profile 14%, Reviews 14%, Local visibility 11%, Keywords 11%, Website 9%, Activity 6% and Photos 5% into a score out of 100. If an area has no verified checks, its weight is dropped and the rest are rescaled; with no verified checks there is no score. It is our score, not one Google publishes.",
   },
   {
     q: "Can I give the report to a client?",
@@ -781,7 +781,7 @@ export default function GoogleMapsAuditPage() {
                 </a>
               </div>
               <p className="mt-4 text-[13px] text-white/60">
-                FreeSERP account and paid access required. A full audit uses 95 credits.
+                An account and paid access are required. A full audit uses 95 credits.
               </p>
             </div>
 
@@ -823,7 +823,7 @@ export default function GoogleMapsAuditPage() {
                 Google Business Profile (GBP). A GMB audit and a GBP audit cover the same listing.
               </p>
               <p>
-                FreeSERP&rsquo;s audit reads the public listing from a Google Maps link, so you never
+                Our audit reads the public listing from a Google Maps link, so you never
                 connect a Google account and it works on any public listing, yours or a
                 competitor&rsquo;s. It runs 50+ checks across the profile, reviews, keywords, photos,
                 posts, website and local citations, maps where you rank on a 3×3 grid and turns what
@@ -845,7 +845,7 @@ export default function GoogleMapsAuditPage() {
                     <tr>
                       <th scope="col">Check</th>
                       <th scope="col">What it covers</th>
-                      <th scope="col">In FreeSERP</th>
+                      <th scope="col">In our audit</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1165,7 +1165,7 @@ export default function GoogleMapsAuditPage() {
               label="Score"
               name="How it adds up"
               title="How we calculate your GBP audit score"
-              sub="Each check passes, warns or fails. Each of the eight areas is weighted. The total lands on a plain verdict. These are FreeSERP's thresholds and weights — Google does not publish any."
+              sub="Each check passes, warns or fails. Each of the eight areas is weighted. The total lands on a plain verdict. These are our thresholds and weights — Google does not publish any."
             />
 
             <div className="cmpa-soft mt-12 p-6 sm:p-10">
@@ -1253,7 +1253,7 @@ export default function GoogleMapsAuditPage() {
             </div>
             <p className="mt-4 text-[13px] leading-[1.55] text-[var(--muted)]">
               51 standard scored checks, plus one conditional closed-status check and six manual photo
-              checks. These are FreeSERP thresholds; Google does not publish these weights.
+              checks. These are our thresholds; Google does not publish these weights.
             </p>
             <p className="mt-3 text-[14px] leading-[1.6] text-[var(--body)]">
               <b className="font-semibold text-[var(--ink)]">The calculation:</b> pass = 1, warning = ½,
@@ -1267,7 +1267,7 @@ export default function GoogleMapsAuditPage() {
               <h3 className="text-[19px] font-semibold tracking-[-0.6px]">What the score cannot tell you</h3>
               <ul className="mt-5 space-y-3">
                 <Point>
-                  The score is a FreeSERP diagnostic. It cannot predict a local pack position, prove why
+                  The score is our diagnostic. It cannot predict a local pack position, prove why
                   Google ranked a competitor, measure every backlink or guarantee results.
                 </Point>
                 <Point>
@@ -1282,7 +1282,7 @@ export default function GoogleMapsAuditPage() {
                 </Point>
                 <Point>
                   A public audit reads available listing details. Owner-authorized tools may also access
-                  private performance information. FreeSERP cannot confirm calls, direction requests,
+                  private performance information. Our audit cannot confirm calls, direction requests,
                   verification, restrictions or every missing review from a public scan.
                 </Point>
                 <Point>
@@ -1450,7 +1450,7 @@ export default function GoogleMapsAuditPage() {
                 <h3 className="text-[17px] font-semibold tracking-[-0.5px]">Public versus owner data</h3>
                 <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">
                   A public audit reads available listing details. Owner-authorized tools may also access
-                  private performance information. FreeSERP cannot confirm calls, direction requests,
+                  private performance information. Our audit cannot confirm calls, direction requests,
                   verification, restrictions or every missing review from a public scan.
                 </p>
               </div>
@@ -1593,8 +1593,8 @@ export default function GoogleMapsAuditPage() {
               See your listing <span className="cmpa-grad-text">the way Google sees it</span>
             </h2>
             <p className="mx-auto mt-5 max-w-[54ch] text-[16px] leading-[1.6] text-white/60">
-              One Google Maps link, 50+ checks, a 3×3 rank grid and a 30-day plan. FreeSERP account
-              and paid access required; a full audit uses 95 credits.
+              One Google Maps link, 50+ checks, a 3×3 rank grid and a 30-day plan. An account
+              and paid access are required; a full audit uses 95 credits.
             </p>
             <div className="mt-8 flex justify-center">
               <Cta placement="final_cta" label="Audit my listing" />

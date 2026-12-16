@@ -49,7 +49,7 @@ export const SAMPLE_REPORTS = {
   rank: entry("rank-tracking-report", "Rank Tracking Report", {
     title: "See the rank report you'll get",
     description:
-      "Open the full rank tracking report FreeSERP generates for a project — the same sections and columns as yours, filled with example data.",
+      "Open the full rank tracking report we generate for a project — the same sections and columns as yours, filled with example data.",
     // report.html.ts: five stat cards, top movers (7d), keyword table with
     // 1d / 7d / 30d change and SERP features.
     points: [
@@ -215,7 +215,7 @@ export const SAMPLE_REPORTS = {
   keywordResearch: entry("keyword-research-report", "Keyword Research Report", {
     title: "See the keyword report you'll get",
     description:
-      "Open the keyword report FreeSERP exports — the seed, totals and every keyword with volume, difficulty, CPC, intent and SERP features.",
+      "Open the keyword report we export — the seed, totals and every keyword with volume, difficulty, CPC, intent and SERP features.",
     points: [
       "Keywords, total volume and average difficulty",
       "Volume, KD, CPC and intent per keyword",

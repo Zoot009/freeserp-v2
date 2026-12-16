@@ -99,7 +99,7 @@ export default function ContactPage() {
                   Get in touch
                 </h2>
                 <p style={{ color: COLORS.gray, fontSize: 15, lineHeight: 1.65, margin: 0 }}>
-                  Our support team is ready to answer your questions about FreeSERP plans, features, or anything else.
+                  Our support team is ready to answer your questions about our plans, features, or anything else.
                 </p>
               </div>
 

@@ -6,9 +6,13 @@ import { useRouter } from "next/navigation";
 import { COLORS } from "@/components/site/constants";
 import { pushDataLayer } from "@/lib/gtm";
 import { track } from "@/lib/analytics";
+import { useAppUrl } from "@/lib/useAppUrl";
 import { CHATBOT_API } from "./config";
 
-// One field: the website. Submitting starts the build straight away and opens the visitor's private build page.
+// One field: the website. On /ai-chat and the channel pages (the ones that pass
+// `copy`, whose button is "Build my free demo") submitting sends the visitor to
+// app signup, campaign UTMs carried. The /ai-chat/[code] campaign pages still
+// start the build straight away and open the visitor's private build page.
 
 const inputStyle: React.CSSProperties = {
   width: "100%", padding: "16px 16px", border: `1px solid ${COLORS.border}`, borderRadius: 12, fontSize: 17, outline: "none",
@@ -24,6 +28,7 @@ export type DemoFormCopy = { label: string; button: string; note: React.ReactNod
 
 export function DemoForm({ open, campaign, copy }: { open: boolean; campaign?: string; copy?: DemoFormCopy }) {
   const router = useRouter();
+  const appUrl = useAppUrl();
   const reactId = useId();
   const id = copy?.inputId ?? reactId;
   const [website, setWebsite] = useState("");
@@ -33,6 +38,13 @@ export function DemoForm({ open, campaign, copy }: { open: boolean; campaign?: s
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (copy) {
+      setBusy(true);
+      pushDataLayer({ event: "ai_chat_demo_signup_click", campaign: campaign ?? "organic" });
+      track("ai_chat_demo_signup_click", { page: window.location.pathname });
+      window.location.href = appUrl("/signup");
+      return;
+    }
     if (!/\.[a-z]{2,}/i.test(website.trim())) return setError("Enter your website address, like yourbusiness.com");
     setBusy(true);
     setError(null);
@@ -82,7 +94,7 @@ export function DemoForm({ open, campaign, copy }: { open: boolean; campaign?: s
             aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} />
           <button type="submit" disabled={busy} className="fs-btn fs-ai-btn"
             style={{ ...buttonStyle, opacity: busy ? 0.7 : 1, cursor: busy ? "default" : "pointer" }}>
-            {busy ? "Starting…" : (copy?.button ?? "Build my chatbot →")}
+            {busy ? (copy ? "Opening sign-up…" : "Starting…") : (copy?.button ?? "Build my chatbot →")}
           </button>
         </div>
         <div aria-hidden="true" style={{ position: "absolute", left: -9999, height: 0, overflow: "hidden" }}>

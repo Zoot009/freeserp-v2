@@ -63,7 +63,7 @@ export const content = {
     proof: "Proof",
   },
   demo: {
-    heading: "See how FreeSERP works",
+    heading: "See how it works",
     body: "Enter a keyword, choose your search preferences, and get your ranking in seconds.",
     liveDemo: "Live demo",
   },
@@ -109,7 +109,7 @@ export const content = {
   },
   journey: {
     heading: "From quick checks to long-term rank tracking",
-    body: "Start with a quick SERP check, then keep your important keywords organized and monitored from your FreeSERP dashboard.",
+    body: "Start with a quick SERP check, then keep your important keywords organized and monitored from your dashboard.",
     steps: ["Check", "Track", "Monitor", "Improve"],
     // Illustrative, not a measurement — the same footing as every other mockup
     // on this page. `bar` is the fill width as a percentage, derived from the

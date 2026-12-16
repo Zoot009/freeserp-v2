@@ -221,7 +221,7 @@ const EN: RankTrackerCopy = {
   },
   serpTracking: {
     title: "What does a daily rank tracker record?",
-    intro: "On eligible paid plans, FreeSERP repeats each scheduled check and saves the position, ranking URL and detected search features.",
+    intro: "On eligible paid plans, our tracker repeats each scheduled check and saves the position, ranking URL and detected search features.",
     items: [
       { title: "Scheduled daily checks", text: `Each scheduled keyword is checked automatically every day. Scheduling needs a paid plan, from $${STARTER.price}/month (Starter), plus enough credits for your keywords.` },
       { title: "Position history", text: "Each day’s position is stored, so you can read the trend over weeks instead of a single snapshot." },
@@ -441,7 +441,7 @@ const ES: RankTrackerCopy = {
   },
   serpTracking: {
     title: "¿Qué registra un rank tracker diario?",
-    intro: "En los planes de pago que lo incluyen, FreeSERP repite cada comprobación programada y guarda la posición, la URL que posiciona y las funciones de búsqueda detectadas.",
+    intro: "En los planes de pago que lo incluyen, nuestro rastreador repite cada comprobación programada y guarda la posición, la URL que posiciona y las funciones de búsqueda detectadas.",
     items: [
       { title: "Comprobaciones diarias programadas", text: `Cada palabra clave programada se comprueba automáticamente cada día. Requiere un plan de pago, desde ${STARTER.price} $/mes (Starter), y créditos suficientes.` },
       { title: "Historial de posiciones", text: "Se guarda la posición de cada día, para que leas la tendencia de semanas y no una sola foto." },
@@ -660,7 +660,7 @@ const PT: RankTrackerCopy = {
   },
   serpTracking: {
     title: "O que um rank tracker diário registra?",
-    intro: "Nos planos pagos que incluem, o FreeSERP repete cada verificação agendada e salva a posição, a URL que posiciona e os recursos de busca detectados.",
+    intro: "Nos planos pagos que incluem, nosso rastreador repete cada verificação agendada e salva a posição, a URL que posiciona e os recursos de busca detectados.",
     items: [
       { title: "Verificações diárias agendadas", text: `Cada palavra-chave agendada é verificada automaticamente todo dia. Exige um plano pago, a partir de US$ ${STARTER.price}/mês (Starter), e créditos suficientes.` },
       { title: "Histórico de posições", text: "A posição de cada dia fica guardada, para você ler a tendência de semanas e não uma foto só." },

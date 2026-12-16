@@ -219,7 +219,7 @@ const TRACKERS: Tracker[] = [
     key: "google",
     kicker: "Google Rank Tracker",
     title: "Know Your Google Position and Stay Ahead of Your Competitors",
-    body: "Position is the number every other SEO metric hangs on. FreeSERP checks it on desktop and mobile, so you can compare a change in clicks with the ranking beside it.",
+    body: "Position is the number every other SEO metric hangs on. We check it on desktop and mobile, so you can compare a change in clicks with the ranking beside it.",
     points: [
       "Automated daily checks on paid plans; manual checks on the free trial",
       "69 countries, city-level targeting, desktop and mobile",
@@ -233,7 +233,7 @@ const TRACKERS: Tracker[] = [
     key: "maps",
     kicker: "Google Map Tracker",
     title: "See your Google Map Pack rank street by street",
-    body: "Ranking #1 near your business doesn't mean you're ranking #1 everywhere. FreeSERP scans a geo-grid around your location to show exactly where you rank.",
+    body: "Ranking #1 near your business doesn't mean you're ranking #1 everywhere. Our Maps tracker scans a geo-grid around your location to show exactly where you rank.",
     points: [
       "Geo-grid scans from 3×3 up to 21×21 around your business",
       "ARP, ATRP and SoLV — the three metrics local SEOs report on",
@@ -247,7 +247,7 @@ const TRACKERS: Tracker[] = [
     key: "youtube",
     kicker: "YouTube Rank Tracker",
     title: "Track video rankings the way you track pages",
-    body: "Point FreeSERP at a video or a channel, give it your keywords, and it reports the YouTube position the same way it reports Google — a separate search surface, tracked on its own.",
+    body: "Point our tracker at a video or a channel, give it your keywords, and it reports the YouTube position the same way it reports Google — a separate search surface, tracked on its own.",
     points: [
       "Track any video or whole channel against your keyword set",
       "Daily positions with the same day-over-day deltas",
@@ -261,7 +261,7 @@ const TRACKERS: Tracker[] = [
     key: "ai",
     kicker: "AI Visibility Tracker",
     title: "Find Out How Visible Your Brand Is Across AI Search",
-    body: "FreeSERP runs your prompts against ChatGPT, Gemini, Perplexity and Claude on a schedule, then scores how often you are named, how often you are linked, and how early in the answer you appear. This is separate from AI Overviews on Google's results page.",
+    body: "We run your prompts against ChatGPT, Gemini, Perplexity and Claude on a schedule, then scores how often you are named, how often you are linked, and how early in the answer you appear. This is separate from AI Overviews on Google's results page.",
     points: [
       "ChatGPT, Gemini, Perplexity and Claude, run on a schedule",
       "Mention rate, citation rate and prominence in the answer",
@@ -529,7 +529,7 @@ const TOOL_ROWS: { name: string; href: string; fit: string; get: string; price: 
     name: "AgencyAnalytics",
     href: "https://agencyanalytics.com/pricing",
     fit: "Agencies prioritizing client dashboards and branded reporting.",
-    get: "Look at white-label workflows, data integrations and report delivery. Compare with FreeSERP's custom team plan.",
+    get: "Look at white-label workflows, data integrations and report delivery. Compare with our custom team plan.",
     price: "Check current pricing for a matching client count.",
   },
 ];
@@ -576,8 +576,8 @@ const FAQS = [
     a: "Yes. Search results, Maps, videos and AI answers can all help people find a business. Check which channels send qualified visits, leads or sales. A better rank alone does not establish business value.",
   },
   {
-    q: "Does FreeSERP replace Search Console and GA4?",
-    a: "They work together. Google’s dashboards provide clicks, site engagement and key events. FreeSERP adds repeatable position checks and competitor views. Use Search Console directly for indexing and coverage.",
+    q: "Does this replace Search Console and GA4?",
+    a: "They work together. Google’s dashboards provide clicks, site engagement and key events. We add repeatable position checks and competitor views. Use Search Console directly for indexing and coverage.",
   },
   {
     q: "Can I get alerts when my rankings change?",
@@ -592,7 +592,7 @@ const FAQS = [
     a: "Choose a business, radius and grid size from 3×3 to 21×21. View rank at each point. Share of local voice shows the percentage of grid points where your business appears in the top three.",
   },
   {
-    q: "Which AI assistants does FreeSERP track?",
+    q: "Which AI assistants do you track?",
     a: "Compare responses from ChatGPT, Gemini, Perplexity and Claude. Mention rate shows how often a brand appears. Citation rate shows how often a source links to it. Review the saved answers for context.",
   },
   {
@@ -968,7 +968,7 @@ export default function TrackingSuitePage() {
         <section id="why" className="scroll-mt-24 pb-14 sm:pb-20">
           <div className={WRAP}>
             <SectionHead
-              tag="Why FreeSERP"
+              tag="Why us"
               title="Tracking SEO performance across your website"
               sub="Rankings, visibility, clicks, impressions, engagement and site health together in one place. On paid plans, recurring checks run for you, so you spot what is changing and know where to focus next."
             />
@@ -1080,7 +1080,7 @@ export default function TrackingSuitePage() {
             <SectionHead
               tag="Free tools"
               title="Free SEO tracking with Search Console and GA4"
-              sub="Start with Google's dashboards. Add FreeSERP when you need consistent location checks, competitor comparisons or scheduled reporting."
+              sub="Start with Google's dashboards. Add our tracker when you need consistent location checks, competitor comparisons or scheduled reporting."
             />
 
             <div className="mt-12 grid gap-4 lg:grid-cols-3">
@@ -1113,7 +1113,7 @@ export default function TrackingSuitePage() {
             </div>
 
             <p className="mx-auto mt-8 max-w-[62ch] text-center text-[15px] leading-[1.6] text-[var(--body)]">
-              FreeSERP reads from both rather than replacing them. See how the{" "}
+              We read from both rather than replacing them. See how the{" "}
               <Link href="/search-console" className="underline underline-offset-2">
                 Search Console integration
               </Link>{" "}
@@ -1175,7 +1175,7 @@ export default function TrackingSuitePage() {
             ...SAMPLE_REPORTS.rank.copy,
             title: "See a sample rank report",
             description:
-              "Open an example of the rank report FreeSERP builds for a project, filled with example data. It covers rankings; the SEO progress view above is a preview with example figures.",
+              "Open an example of the rank report we build for a project, filled with example data. It covers rankings; the SEO progress view above is a preview with example figures.",
             download: "Open report to download PDF",
           }}
           spacing="pb-14 sm:pb-20"

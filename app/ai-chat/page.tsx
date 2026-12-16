@@ -10,7 +10,7 @@ import { withSeoMeta } from "@/lib/seoMeta";
 const PAGE_URL = "https://freeserp.com/ai-chat";
 const TITLE = "Free Demo: AI Chatbot for Website FAQs & Prices | FreeSERP";
 const DESCRIPTION =
-  "Add an AI chatbot to your website that checks prices against your pages and flags missing answers. Try a free homepage demo with no sign-up or credit card.";
+  "Add an AI chatbot to your website that checks prices against your pages and flags missing answers. Try a free homepage demo with a free account and no credit card.";
 
 export const revalidate = 300;
 

@@ -79,9 +79,9 @@ const whatsapp: Channel = {
   path: "/whatsapp-ai-chatbot",
   brand: "whatsapp",
   linkText: "WhatsApp AI chatbot",
-  title: "WhatsApp AI Chatbot – Free Demo, No Sign-Up | FreeSERP",
+  title: "WhatsApp AI Chatbot – Free Demo, No Card | FreeSERP",
   description:
-    "Build a free WhatsApp AI chatbot demo from your homepage. Test price questions and handover without signing up. See setup steps and costs for going live.",
+    "Build a free WhatsApp AI chatbot demo from your homepage. Test price questions and handover with a free account. See setup steps and costs for going live.",
   keywords: [
     "whatsapp ai chatbot", "whatsapp chatbot", "whatsapp bot", "chatbot for whatsapp", "whatsapp business bot",
     "whatsapp bot examples", "whatsapp ai agent", "whatsapp bot free", "whatsapp chatbot pricing", "meta ai chatbot for whatsapp",
@@ -89,12 +89,12 @@ const whatsapp: Channel = {
   tag: "WhatsApp AI chatbot",
   h1: "WhatsApp AI chatbot for your business",
   intro:
-    "Answer questions using your own business information. FreeSERP checks prices against your published rates and asks your team for help when details are missing. Try a free homepage demo before connecting your number.",
+    "Answer questions using your own business information. Our chatbot checks prices against your published rates and asks your team for help when details are missing. Try a free homepage demo before connecting your number.",
   redlined: true,
   schemaName: "FreeSERP WhatsApp AI Chatbot",
   form: {
     button: "Build my free demo",
-    note: "Free homepage demo • No sign-up or card • Usually ready in 5–15 minutes",
+    note: "Free homepage demo • Free account, no card • Usually ready in 5–15 minutes",
     links: [
       { href: "#pricing", text: "See WhatsApp pricing" },
       SETUP_CALL,
@@ -117,13 +117,13 @@ const whatsapp: Channel = {
     { title: "Answers common questions", text: "Opening hours, delivery areas and policies, answered from your own information." },
     { title: "Replies in supported languages", text: "It answers in the customer’s language, such as English or Spanish." },
     { title: "Connects customers with your team", text: "When it can’t confirm an answer, it offers a person." },
-    { title: "Free to test without an account", text: "Build a homepage demo with no sign-up and no card." },
+    { title: "Free to test", text: "Create a free account and build a homepage demo. No card." },
   ],
   benefitLinks: { 3: { href: "#free", text: "What’s free?" } },
   whatIs: {
     h2: "What is a WhatsApp AI chatbot?",
     body: [
-      "A WhatsApp AI chatbot is software that answers messages sent to a business on WhatsApp. FreeSERP uses your approved website content, FAQs and documents to answer routine questions and direct exceptions to your team.",
+      "A WhatsApp AI chatbot is software that answers messages sent to a business on WhatsApp. Our chatbot uses your approved website content, FAQs and documents to answer routine questions and direct exceptions to your team.",
       "Customers keep messaging your business number. The assistant answers from the sources you approve, and when a question needs judgment or the answer isn’t there, it hands the chat to the person you name. That’s different from personal Meta AI, which answers people’s general questions and doesn’t speak for your business.",
     ],
     compareH3: "WhatsApp Business app, rule-based bot or AI chatbot?",
@@ -137,7 +137,7 @@ const whatsapp: Channel = {
     ],
   },
   siblingsText:
-    "FreeSERP also offers a [website AI chatbot](/ai-chat), an [Instagram AI chatbot](/instagram-ai-chatbot) and a [Facebook AI chatbot](/facebook-ai-chatbot). Each channel is connected and quoted separately.",
+    "We also offer a [website AI chatbot](/ai-chat), an [Instagram AI chatbot](/instagram-ai-chatbot) and a [Facebook AI chatbot](/facebook-ai-chatbot). Each channel is connected and quoted separately.",
   useCases: {
     h2: "What can a WhatsApp business bot do?",
     sub: "Answer routine questions, check prices and help customers reach the right person.",
@@ -171,7 +171,7 @@ const whatsapp: Channel = {
       id: "free",
       h2: "Can you create a WhatsApp AI chatbot for free?",
       body: [
-        "Yes. Enter your website address to build a free demo from your homepage. No sign-up or credit card is required. It usually takes 5–15 minutes. Test it with questions about your business and save your private link.",
+        "Yes. Enter your website address to build a free demo from your homepage. You'll create a free account; no credit card is required. It usually takes 5–15 minutes. Test it with questions about your business and save your private link.",
         "Connecting the bot to a WhatsApp number is a separate step with its own quote. See [how much a WhatsApp chatbot costs](#pricing).",
       ],
       cta: true,
@@ -181,7 +181,7 @@ const whatsapp: Channel = {
       body: [
         "No. People can ask Meta AI general questions in WhatsApp. That is different from sending your business a message about an order or a service.",
         "Meta also offers Business AI inside the WhatsApp Business app in some markets. Availability and features depend on the account. See [Meta’s Business AI announcement for India](https://about.fb.com/news/2026/05/introducing-business-ai-on-whatsapp-for-small-businesses-in-india/).",
-        "FreeSERP uses your approved business information to answer questions sent to your connected number. You can test answers against your homepage before deciding whether to connect WhatsApp.",
+        "Our chatbot uses your approved business information to answer questions sent to your connected number. You can test answers against your homepage before deciding whether to connect WhatsApp.",
       ],
     },
   ],
@@ -214,7 +214,7 @@ const whatsapp: Channel = {
     h2: "WhatsApp Business rules and prerequisites",
     sub: "What you need before an AI chatbot can answer on WhatsApp, and the rules Meta sets for it.",
     items: [
-      { title: "The WhatsApp Business Platform (API)", text: "FreeSERP connects your business number through the WhatsApp Business Platform (API), Meta’s service for businesses, which is separate from the free app. You need a Meta business account and an eligible number.", link: { href: "https://business.whatsapp.com/policy", text: "WhatsApp Business Messaging Policy" } },
+      { title: "The WhatsApp Business Platform (API)", text: "We connect your business number through the WhatsApp Business Platform (API), Meta’s service for businesses, which is separate from the free app. You need a Meta business account and an eligible number.", link: { href: "https://business.whatsapp.com/policy", text: "WhatsApp Business Messaging Policy" } },
       { title: "The 24-hour customer service window", text: "Each customer message opens or refreshes a 24-hour service window. Outside it, use only approved templates for permitted outreach. A customer can ask for a person during automated replies." },
       { title: "Opt-in for messages you start", text: "Business-initiated outreach needs the customer’s permission. Record it and honor opt-outs. Outside the service window, those messages need an approved template." },
       { title: "Meta’s messaging fees", text: "Meta may charge for delivered messages depending on the customer’s market and the message category. Some replies in an open service window are free; check the current rate card before launch.", link: { href: META_PRICING, text: "Meta’s current rate card" } },
@@ -250,27 +250,27 @@ const whatsapp: Channel = {
   },
   cost: {
     h2: "How much does a WhatsApp chatbot cost?",
-    sub: "Three parts: the demo, the FreeSERP service and Meta’s messaging fees.",
+    sub: "Three parts: the demo, our service and Meta’s messaging fees.",
     items: [],
   },
   pricing: {
     id: "pricing",
     answer:
-      "The homepage demo costs $0. Connecting a business number requires a FreeSERP quote. Meta may charge separately for delivered messages, depending on the customer’s market and message category.",
+      "The homepage demo costs $0. Connecting a business number requires a quote from us. Meta may charge separately for delivered messages, depending on the customer’s market and message category.",
     head: ["Cost component", "What it covers"],
     rows: [
       ["Demo", "$0. Test answers from your homepage before you connect WhatsApp. [Build my free demo](#start)."],
-      ["FreeSERP service", "Request a quote for your number, expected message volume and required connections. We’ll confirm setup and ongoing costs before activation. [Request a setup call](/contact)."],
+      ["Our service", "Request a quote for your number, expected message volume and required connections. We’ll confirm setup and ongoing costs before activation. [Request a setup call](/contact)."],
       ["Meta messaging", `Meta charges for eligible delivered messages based on the recipient’s market and message category. Some service replies in the open window are free from Meta; see the [current rate card](${META_PRICING}).`],
     ],
   },
   faq: [
     { q: "What is a WhatsApp AI bot?", a: "It is a business assistant that answers messages sent to your WhatsApp number. It uses approved information and can offer a person when a question needs judgment. See the [setup steps](#how-it-works) or [request a setup call](/contact)." },
-    { q: "Is the WhatsApp AI chatbot free?", a: "You can [test a homepage-based demo for free](#free) without an account or card. Ask for a quote before connecting it to WhatsApp: see [pricing](#pricing)." },
-    { q: "How much does a WhatsApp chatbot cost?", a: "The demo costs $0. Your live quote covers setup and ongoing FreeSERP service. Meta may also charge for eligible messages. See the [pricing breakdown](#pricing) above." },
+    { q: "Is the WhatsApp AI chatbot free?", a: "You can [test a homepage-based demo for free](#free) with a free account and no card. Ask for a quote before connecting it to WhatsApp: see [pricing](#pricing)." },
+    { q: "How much does a WhatsApp chatbot cost?", a: "The demo costs $0. Your live quote covers setup and our ongoing service. Meta may also charge for eligible messages. See the [pricing breakdown](#pricing) above." },
     { q: "How do I create a WhatsApp chatbot without code?", a: "Enter your public website address, test the demo and request a setup call. We’ll review your number and help configure the business connection. See the [numbered steps](#how-it-works)." },
-    { q: "Which AI supports WhatsApp?", a: "Meta AI can answer personal questions. Some businesses can use Meta’s Business AI in the app. FreeSERP connects a business assistant through the WhatsApp Business Platform." },
-    { q: "Do I need the WhatsApp Business API?", a: "The free web preview needs no WhatsApp connection. FreeSERP uses the WhatsApp Business Platform, also called the API, to reply through your business number." },
+    { q: "Which AI supports WhatsApp?", a: "Meta AI can answer personal questions. Some businesses can use Meta’s Business AI in the app. Our chatbot connects a business assistant through the WhatsApp Business Platform." },
+    { q: "Do I need the WhatsApp Business API?", a: "The free web preview needs no WhatsApp connection. We use the WhatsApp Business Platform, also called the API, to reply through your business number." },
     { q: "Can I keep my existing WhatsApp number?", a: "It depends on the current app, provider and account eligibility. Before making a change, confirm what will happen to app access, existing chats and linked devices. See the [pre-launch checklist](#checklist)." },
     { q: "Do I need a Business Solution Provider (BSP)?", a: "The onboarding route depends on your business setup. Tell us whether another provider already manages your number. We’ll explain the options and any provider charges before connection." },
     { q: "What do I need before going live?", a: "Prepare access to your business account and phone number, current product information, customer contact permissions and the name of the teammate who will take over chats." },
@@ -284,7 +284,7 @@ const whatsapp: Channel = {
     { q: "Can it understand voice notes and images?", a: "Support depends on the configured workflow. Confirm which attachment types are enabled before launch. When a file cannot be interpreted, customers can type the question or ask for help." },
     { q: "How do I know I’m chatting with a bot?", a: "Look for an automated greeting or ask whether the reply is automated. A business can identify its assistant at the start of the chat and explain how to reach a person." },
     { q: "What are five WhatsApp chatbot tools to compare?", a: "Consider FreeSERP, Chatbase, SendPulse, Landbot and Wati. Compare live connection costs, languages, handover, integrations and setup. The right choice depends on your use case." },
-    { q: "How is Meta AI different from this chatbot?", a: "Personal Meta AI helps with general questions. A FreeSERP assistant answers customers who message your business number, using the information you approve for your service." },
+    { q: "How is Meta AI different from this chatbot?", a: "Personal Meta AI helps with general questions. Our assistant answers customers who message your business number, using the information you approve for your service." },
   ],
   final: {
     h2: "Try a WhatsApp AI chatbot with your website content",
@@ -298,7 +298,7 @@ const instagram: Channel = {
   linkText: "Instagram AI chatbot",
   title: "Instagram AI Chatbot & DM Automation | Free Demo",
   description:
-    "Build a free Instagram AI chatbot demo from your website. Test replies about prices and shipping in multiple languages. No sign-up or credit card required.",
+    "Build a free Instagram AI chatbot demo from your website. Test replies about prices and shipping in multiple languages. Free account, no credit card required.",
   keywords: [
     "instagram ai chatbot", "chatbot for instagram", "instagram chatbot", "instagram dm automation", "instagram dm automation tool",
     "ai chatbot instagram", "instagram dm automation free", "instagram chatbot free", "instagram dm chatbot",
@@ -312,7 +312,7 @@ const instagram: Channel = {
   secondary: { href: "/contact", text: "Request pricing" },
   form: {
     button: "Build my free demo",
-    note: "Free homepage demo • No sign-up or credit card • Usually ready in 5–15 minutes",
+    note: "Free homepage demo • Free account, no credit card • Usually ready in 5–15 minutes",
     links: [
       { href: "#free", text: "What’s free?" },
       { href: "#pricing", text: "See pricing" },
@@ -334,13 +334,13 @@ const instagram: Channel = {
     { title: "Answers common DMs", text: "Prices, shipping and returns, answered from your own website." },
     { title: "Replies in supported languages", text: "The same verified price in English or Spanish, in the language the customer writes in." },
     { title: "Get your team involved", text: "A complaint, a missing price or a wholesale request goes to your team instead of a guess." },
-    { title: "Free to try", text: "Build it from your homepage. No sign-up, no card." },
+    { title: "Free to try", text: "Build it from your homepage. Free account, no card." },
   ],
   benefitLinks: { 3: { href: "#free", text: "What’s free?" } },
   whatIs: {
     h2: "What is an Instagram AI chatbot?",
     body: [
-      "An Instagram AI chatbot answers direct messages sent to a professional account. FreeSERP uses your approved business information to answer common questions. If it can’t confirm a detail, it can direct the customer to your team.",
+      "An Instagram AI chatbot answers direct messages sent to a professional account. Our chatbot uses your approved business information to answer common questions. If it can’t confirm a detail, it can direct the customer to your team.",
       "The messages arrive in your business inbox. The assistant answers from the sources you approve, such as your website, documents and FAQs, and you and your team can still read and reply in Instagram.",
     ],
     compareH3: "Instagram chatbot or keyword auto-reply?",
@@ -357,7 +357,7 @@ const instagram: Channel = {
     ],
   },
   siblingsText:
-    "FreeSERP also offers a [website AI chatbot](/ai-chat), a [WhatsApp AI chatbot](/whatsapp-ai-chatbot) and a [Facebook AI chatbot](/facebook-ai-chatbot). Each channel is connected and quoted separately.",
+    "We also offer a [website AI chatbot](/ai-chat), a [WhatsApp AI chatbot](/whatsapp-ai-chatbot) and a [Facebook AI chatbot](/facebook-ai-chatbot). Each channel is connected and quoted separately.",
   vendorCompare: {
     h2: "Which chatbot for Instagram fits your inbox?",
     intro:
@@ -368,7 +368,7 @@ const instagram: Channel = {
       ["Price question", "Checks the approved rate. Asks for help if the source conflicts.", "AI Replies can use saved knowledge.", "The AI can use supplied prices.", "A general answer does not establish a store’s approved price."],
       ["Language support", "Try one item in English and Spanish and confirm the same price.", "Languages depend on the configuration.", "Languages depend on the configuration.", "Availability varies by market and language."],
       ["Comments and Reels", "Only enabled triggers are listed at setup.", "Supports Instagram comment workflows.", "Supports post and Reel comment rules and DMs.", "Personal assistant rather than an inbox workflow."],
-      ["Free access", "No-sign-up web demo. Request pricing for connection.", "AI Replies requires a paid plan with AI access.", "Check the current trial and included credits.", "No equivalent business setup in the personal assistant."],
+      ["Free access", "Free web demo with a free account. Request pricing for connection.", "AI Replies requires a paid plan with AI access.", "Check the current trial and included credits.", "No equivalent business setup in the personal assistant."],
     ],
     sources: [
       { text: "Manychat", href: "https://manychat.com/" },
@@ -404,7 +404,7 @@ const instagram: Channel = {
       id: "free",
       h2: "Can I try Instagram DM automation for free?",
       body: [
-        "Yes. Enter your website address to test a chatbot built from your homepage. Your free demo usually takes 5–15 minutes. You can ask questions and save the private link without signing up or entering a card. Connecting your Instagram inbox is a separate step: see [pricing](#pricing).",
+        "Yes. Enter your website address to test a chatbot built from your homepage. Your free demo usually takes 5–15 minutes. You can ask questions and save the private link. You'll need a free account, but no card. Connecting your Instagram inbox is a separate step: see [pricing](#pricing).",
       ],
       cta: true,
     },
@@ -412,7 +412,7 @@ const instagram: Channel = {
       h2: "Does Instagram have its own AI chatbot?",
       body: [
         "Yes. Meta AI can answer general questions in Instagram where available. A business chatbot answers customers who message your professional account. Meta also offers business automation, so check which tools your account supports.",
-        "FreeSERP answers the customers who message your account, using the business information you approve.",
+        "Our chatbot answers the customers who message your account, using the business information you approve.",
       ],
     },
   ],
@@ -439,7 +439,7 @@ const instagram: Channel = {
       { title: "“Allow access to messages”", text: "The messaging permission and connected-tools access must be on for the login method you use. If access is missing, the setup shows what to turn on." },
       { title: "Timing rules", text: "Automatic conversation replies normally run within 24 hours of the person’s latest message. An eligible post or Reel comment can receive one private reply under separate rules. A team member may need to take over." },
       { title: "No cold DMs", text: "The bot responds to eligible incoming activity only: never to a follower list or a Reel view. It honors requests to stop. Accounts can still be restricted, so follow Meta’s rules." },
-      { title: "You stay in control", text: "You approve access through Meta and never share your password with FreeSERP. You can pause or disconnect, and review connected tools in Instagram.", link: { href: "/privacy", text: "Privacy policy" } },
+      { title: "You stay in control", text: "You approve access through Meta and never share your password with us. You can pause or disconnect, and review connected tools in Instagram.", link: { href: "/privacy", text: "Privacy policy" } },
       { title: "Your inbox still works", text: "You and your team can still read and reply to DMs in Instagram. The chatbot works alongside you." },
     ],
   },
@@ -465,7 +465,7 @@ const instagram: Channel = {
   pricing: {
     id: "pricing",
     answer:
-      "Testing your homepage costs $0. To use FreeSERP in your Instagram inbox, request a quote. We’ll confirm what’s included and any setup or ongoing fees before you connect.",
+      "Testing your homepage costs $0. To use our chatbot in your Instagram inbox, request a quote. We’ll confirm what’s included and any setup or ongoing fees before you connect.",
     head: ["Option", "What it covers"],
     rows: [
       ["Free demo / $0", "Test your homepage with questions about prices, shipping and returns. The preview never sends real DMs. [Build my free demo](#start)."],
@@ -474,10 +474,10 @@ const instagram: Channel = {
     cta: { href: "/contact", text: "Request pricing" },
   },
   faq: [
-    { q: "What is an Instagram AI chatbot?", a: "It’s an assistant that answers messages sent to a connected professional Instagram account. FreeSERP uses approved business content to answer questions or direct the customer to your team." },
-    { q: "Is there a free Instagram chatbot available?", a: "You can [test FreeSERP with your homepage for free](#free). No sign-up or credit card is required. This preview does not send real Instagram DMs." },
+    { q: "What is an Instagram AI chatbot?", a: "It’s an assistant that answers messages sent to a connected professional Instagram account. Our chatbot uses approved business content to answer questions or direct the customer to your team." },
+    { q: "Is there a free Instagram chatbot available?", a: "You can [test our chatbot with your homepage for free](#free). You'll need a free account; no credit card is required. This preview does not send real Instagram DMs." },
     { q: "How much does Instagram DM automation cost?", a: "The homepage demo costs $0. [Contact us](/contact) for the price of connecting your Instagram account. Ask about setup, included usage and any ongoing fees before going live. See [pricing](#pricing)." },
-    { q: "Are Instagram bots illegal?", a: "Instagram provides tools for permitted messaging automation. Whether a particular use is lawful depends on what it does and the rules where you operate. Check your obligations and avoid unsolicited bulk messages. FreeSERP doesn’t support unsolicited bulk messaging." },
+    { q: "Are Instagram bots illegal?", a: "Instagram provides tools for permitted messaging automation. Whether a particular use is lawful depends on what it does and the rules where you operate. Check your obligations and avoid unsolicited bulk messages. We don’t support unsolicited bulk messaging." },
     { q: "Can automation get my account restricted?", a: "Restrictions are possible. Use approved access, respond only to eligible activity, honor requests to stop and stay within messaging limits. No service can guarantee an account will never be restricted. See [the rules](#rules)." },
     { q: "How do I create a chatbot for Instagram?", a: "Enter your website address and test the preview. Review the setup terms with our team, then authorize your professional Instagram account through Meta and test a message before activation. See [the setup steps](#setup)." },
     { q: "What is the best free chatbot for Instagram?", a: "Choose based on what you can test and what remains free after setup. Compare account limits, messages, languages and handover. A free preview and ongoing live inbox automation have different costs." },
@@ -490,7 +490,7 @@ const instagram: Channel = {
     { q: "What happens when it can’t answer?", a: "If a price, exception or request is unclear, the assistant can ask for a detail or offer a teammate. Ask for a person whenever you need individual help." },
     { q: "Can it book appointments from Instagram DMs?", a: "When booking is enabled, it can offer available times. Treat a slot as confirmed only after the booking system accepts it. Otherwise your team needs to confirm the request." },
     { q: "Can I also use WhatsApp, Messenger and my site?", a: "Yes. You can reuse approved content on [WhatsApp](/whatsapp-ai-chatbot), [Messenger](/facebook-ai-chatbot) and [your website](/ai-chat), but each channel needs its own setup. Confirm which connections and features your plan includes." },
-    { q: "Can an Instagram comment trigger a DM?", a: "Instagram permits a private reply to an eligible comment under specific conditions. Check whether your FreeSERP setup supports that trigger. A public reply is separate from a private message." },
+    { q: "Can an Instagram comment trigger a DM?", a: "Instagram permits a private reply to an eligible comment under specific conditions. Check whether your chatbot setup supports that trigger. A public reply is separate from a private message." },
     { q: "Can a chatbot reply to comments on Reels?", a: "Eligible Reel comments can receive a private reply. The viewer needs to reply to that message before ordinary automated follow-ups can continue. Watching the Reel alone is not a trigger." },
     { q: "How long can an automated conversation continue?", a: "Standard automated replies generally stay within 24 hours of the customer’s latest message. Eligible manual support has separate limits. A private reply to a comment has its own rules." },
     { q: "How do I pause replies or disconnect?", a: "Ask the team to pause automation before taking over a conversation. You can also review connected tools in Instagram and withdraw access. [Contact support](/contact) if messages continue unexpectedly." },
@@ -507,7 +507,7 @@ const messenger: Channel = {
   linkText: "Facebook AI chatbot",
   title: "Facebook AI Chatbot for Messenger | Free Demo",
   description:
-    "Try a chatbot for Facebook Messenger that learns from your website. Check answers about prices and hours in a free demo before connecting your Page. No sign-up.",
+    "Try a chatbot for Facebook Messenger that learns from your website. Check answers about prices and hours in a free demo before connecting your Page. No credit card.",
   keywords: [
     "facebook ai chatbot", "ai chatbot for facebook", "facebook chatbot", "chatbot for facebook", "chatbot on facebook",
     "facebook messenger chatbot", "chatbot for facebook messenger", "messenger ai chatbot", "messenger chatbot examples",
@@ -522,7 +522,7 @@ const messenger: Channel = {
   secondary: { href: "#pricing", text: "See pricing" },
   form: {
     button: "Build my free demo",
-    note: "Homepage only. No sign-up or credit card. Usually ready in 5–15 minutes.",
+    note: "Homepage only. Free account, no credit card. Usually ready in 5–15 minutes.",
     links: [
       { href: "#pricing", text: "See pricing" },
       { href: "#setup", text: "Setup steps" },
@@ -544,13 +544,13 @@ const messenger: Channel = {
     { title: "Answers common Page questions", text: "Hours, prices and directions, answered from your website." },
     { title: "Replies in supported languages", text: "The same price in English or Spanish: “$39 for four” / “$39 para cuatro”." },
     { title: "Your team can take over", text: "When a question needs a person, such as a refund or a missing price, your team can take over." },
-    { title: "Free to try", text: "Build it from your homepage. No sign-up, no card." },
+    { title: "Free to try", text: "Build it from your homepage. Free account, no card." },
   ],
   benefitLinks: { 3: { href: "#start", text: "Enter your website" } },
   whatIs: {
     h2: "What is a Facebook AI chatbot for Messenger?",
     body: [
-      "A Facebook Messenger chatbot answers messages people send to your business Page. FreeSERP uses information you provide, such as your website and approved FAQs, and can bring in your team when a customer needs help.",
+      "A Facebook Messenger chatbot answers messages people send to your business Page. Our chatbot uses information you provide, such as your website and approved FAQs, and can bring in your team when a customer needs help.",
       "The free preview reads your homepage only. A live chatbot can use the approved documents and FAQs agreed at setup. It isn’t Meta AI, the personal assistant people may see in Facebook: [compare the options](#compare).",
     ],
     compareH3: "Which chatbot fits your Facebook Page?",
@@ -559,7 +559,7 @@ const messenger: Channel = {
     cols: ["Meta Business Agent", "Flow builders (e.g. Manychat, Chatfuel)", "FreeSERP"],
     rows: [
       ["Best fit", "Explore Meta’s own business assistant for customer conversations on eligible accounts.", "Design a repeatable sequence, such as a menu, a comment trigger or a series of lead questions.", "Test how your website answers real customer questions before connecting a Page."],
-      ["First step", "Check availability in Meta’s business tools and supply the requested business information.", "Choose a trigger or template and define what happens next. Some tools also support AI.", "Enter a homepage URL. Try the preview without an account."],
+      ["First step", "Check availability in Meta’s business tools and supply the requested business information.", "Choose a trigger or template and define what happens next. Some tools also support AI.", "Create a free account and enter a homepage URL to build the preview."],
       ["Prices and data", "Review the catalog or business information the agent uses. Test a changed price.", "Use configured messages, a linked data source or an AI step. Check how each is updated.", "Compare the answer with your product page. Ask your team to confirm when prices conflict."],
       ["Languages and staff", "Check local language support and configure when staff step in.", "Check the product’s translation, assignment and inbox settings.", "Test a supported language and ask to speak with a person."],
       ["Access and cost", "Check the terms available to your business and region.", "Compare free limits, paid automation, AI usage and seats for each provider.", "The web demo is free. [Live Page service](#pricing) is quoted separately."],
@@ -568,7 +568,7 @@ const messenger: Channel = {
       "Try the same question everywhere: “How much is the family meal, and can I pick it up on Sunday?” Reviewed December 15, 2026: [Meta AI](https://www.meta.ai/), [Manychat](https://manychat.com/), [Chatfuel](https://chatfuel.com/).",
   },
   siblingsText:
-    "FreeSERP also offers a [website AI chatbot](/ai-chat), a [WhatsApp AI chatbot](/whatsapp-ai-chatbot) and an [Instagram AI chatbot](/instagram-ai-chatbot). Each channel is connected and quoted separately.",
+    "We also offer a [website AI chatbot](/ai-chat), a [WhatsApp AI chatbot](/whatsapp-ai-chatbot) and an [Instagram AI chatbot](/instagram-ai-chatbot). Each channel is connected and quoted separately.",
   useCases: {
     h2: "What can a Facebook Messenger chatbot do?",
     sub: "Incoming Page messages, chats started from ads, booking requests and handover: tasks you can test with your own website.",
@@ -656,20 +656,20 @@ const messenger: Channel = {
       "The website demo is $0. Connecting your Facebook Page is a separate service, quoted before you connect. The quote depends on the Page, expected message volume, setup and the features you enable.",
     head: ["Option", "What it covers"],
     rows: [
-      ["Free website demo • $0", "Test answers from your homepage in a private web demo: no sign-up, no card, homepage only, usually 5–15 minutes. The preview doesn’t connect to Messenger or send messages to your customers. [Build my free demo](#start)."],
+      ["Free website demo • $0", "Test answers from your homepage in a private web demo: free account, no card, homepage only, usually 5–15 minutes. The preview doesn’t connect to Messenger or send messages to your customers. [Build my free demo](#start)."],
       ["Live Facebook Page", "Connecting your Page is a separate service. Request a quote for setup and ongoing messaging before you connect. [Request pricing](/contact)."],
     ],
     cta: { href: "/contact", text: "Request pricing" },
   },
   faq: [
-    { q: "What is a Facebook AI chatbot?", a: "It’s an assistant that answers questions people send to your Facebook Page in Messenger. FreeSERP uses information from your website and other approved sources to answer customers." },
+    { q: "What is a Facebook AI chatbot?", a: "It’s an assistant that answers questions people send to your Facebook Page in Messenger. Our chatbot uses information from your website and other approved sources to answer customers." },
     { q: "Are there AI chatbots on Facebook?", a: "Yes. You may see Meta AI in Facebook, and businesses can connect assistants to their Pages. When you message a business, you may be speaking with its own chatbot or a team member." },
     { q: "What is the new AI thing on Facebook?", a: "If you see the Meta AI icon, that’s Meta’s personal assistant. You can ask it general questions. A business Page may use a separate tool to answer questions about its products, hours or services." },
-    { q: "Is the Meta AI chatbot free?", a: "Meta offers its personal assistant free for everyday use where available. Business messaging tools have their own eligibility and pricing. The FreeSERP homepage preview is free to try." },
-    { q: "Is a Messenger chatbot the same as Meta AI?", a: "They serve different purposes. Meta AI helps individuals. Meta Business Agent and services such as FreeSERP help businesses respond to customers. [Compare the options](#compare) above." },
-    { q: "Can I add a bot to a personal Facebook profile?", a: "FreeSERP connects to a Facebook Page you’re authorized to manage. You can try the website demo before connecting a Page." },
-    { q: "Is the FreeSERP Messenger chatbot free?", a: "The web demo costs $0. You can test answers from your homepage without signing up or entering a card. The preview doesn’t connect your Page. Live Messenger service is [priced separately](#pricing)." },
-    { q: "How much do Facebook bots cost?", a: "The cost depends on the provider, setup and usage. FreeSERP’s preview is free. Request a live quote for your Page to see the setup fee, included messages and ongoing cost before you connect. See [pricing](#pricing)." },
+    { q: "Is the Meta AI chatbot free?", a: "Meta offers its personal assistant free for everyday use where available. Business messaging tools have their own eligibility and pricing. Our homepage preview is free to try." },
+    { q: "Is a Messenger chatbot the same as Meta AI?", a: "They serve different purposes. Meta AI helps individuals. Meta Business Agent and services like ours help businesses respond to customers. [Compare the options](#compare) above." },
+    { q: "Can I add a bot to a personal Facebook profile?", a: "Our chatbot connects to a Facebook Page you’re authorized to manage. You can try the website demo before connecting a Page." },
+    { q: "Is this Messenger chatbot free?", a: "The web demo costs $0. You can test answers from your homepage with a free account and no card. The preview doesn’t connect your Page. Live Messenger service is [priced separately](#pricing)." },
+    { q: "How much do Facebook bots cost?", a: "The cost depends on the provider, setup and usage. Our preview is free. Request a live quote for your Page to see the setup fee, included messages and ongoing cost before you connect. See [pricing](#pricing)." },
     { q: "How do I add a chatbot to my Facebook Page?", a: "Enter your homepage, test a few customer questions, then request setup help. You’ll need permission to connect the Page. Test a message in Messenger before enabling live replies. See [the setup steps](#setup)." },
     { q: "Do I need to code?", a: "No coding is needed to build the homepage preview. For live Page setup, our team can guide you through authorization and testing. Never share your Facebook password." },
     { q: "Can using a chatbot get my Page restricted?", a: "Yes, a Page can face restrictions for violating Meta’s rules. Connect through approved tools, identify automated replies, respect opt-outs and check when your Page may send messages. See [the rules](#rules)." },
@@ -680,7 +680,7 @@ const messenger: Channel = {
     { q: "What happens if the chatbot cannot answer?", a: "When a price or detail can’t be confirmed, the assistant should say so and offer a way to reach your team. A customer can also ask for a person." },
     { q: "Can I still answer messages myself?", a: "Yes. Your team can step in for complaints, special requests and other conversations that need a person. Agree on who handles a chat before turning automation back on." },
     { q: "Which languages does it support?", a: "Try a question in the languages your customers use. For example, ask the same price question in English and Spanish. Check the translated reply and amount before connecting your Page." },
-    { q: "Can I use it on my website, Instagram and WhatsApp?", a: "FreeSERP also offers [website](/ai-chat), [Instagram](/instagram-ai-chatbot) and [WhatsApp](/whatsapp-ai-chatbot) chatbots. Each channel needs its own setup. Check which channels your plan includes." },
+    { q: "Can I use it on my website, Instagram and WhatsApp?", a: "We also offer [website](/ai-chat), [Instagram](/instagram-ai-chatbot) and [WhatsApp](/whatsapp-ai-chatbot) chatbots. Each channel needs its own setup. Check which channels your plan includes." },
     { q: "Can I still add the old Messenger plugin to my site?", a: "Facebook retired its website chat plugin in 2024. Use a [website chatbot](/ai-chat) for on-site questions and a Messenger chatbot for messages sent to your Facebook Page." },
   ],
   final: {

@@ -97,7 +97,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What makes a good rank tracking tool?",
-    a: "Filters for engine, country, city and device; daily checks with a history you can scroll back through; a view of the competitors ranking around you; alerts when a keyword moves; and reports and CSV or PDF exports you can share. FreeSERP covers all of these, plus Maps, YouTube and AI answers on the same balance.",
+    a: "Filters for engine, country, city and device; daily checks with a history you can scroll back through; a view of the competitors ranking around you; alerts when a keyword moves; and reports and CSV or PDF exports you can share. We cover all of these, plus Maps, YouTube and AI answers on the same balance.",
   },
   {
     q: "How do I improve my mobile rankings?",

@@ -155,7 +155,7 @@ const TOOLS: Tool[] = [
     title: "Know what's happening across your entire website.",
     body: [
       "Crawl your website and uncover the technical, SEO, performance, UX, link, technology and social issues that may be affecting your search performance.",
-      "FreeSERP crawls up to 1,000 pages in a single audit and turns the results into a prioritized report instead of leaving you with an overwhelming list of problems.",
+      "We crawl up to 1,000 pages in a single audit and turns the results into a prioritized report instead of leaving you with an overwhelming list of problems.",
     ],
     listLead: "See:",
     points: [
@@ -185,7 +185,7 @@ const TOOLS: Tool[] = [
     title: "One page. 63 checks. A clearer path to improvement.",
     body: [
       "Want to understand why a specific page isn't performing? Grade a page across 63 checks covering SEO, performance, UI/UX, links, technology and social signals.",
-      "Instead of simply telling you that something is wrong, FreeSERP explains what it found, why it matters and where to look.",
+      "Instead of simply telling you that something is wrong, we explain what it found, why it matters and where to look.",
     ],
     listLead: "Get:",
     points: [
@@ -244,7 +244,7 @@ const TOOLS: Tool[] = [
     kicker: "Internal Link Analysis",
     title: "Find the pages your website isn't connecting.",
     body: [
-      "Your internal links help search engines understand your website. FreeSERP maps your internal link structure so you can see how pages connect — and where valuable pages may be getting overlooked.",
+      "Your internal links help search engines understand your website. We map your internal link structure so you can see how pages connect — and where valuable pages may be getting overlooked.",
     ],
     listLead: "Discover:",
     points: [
@@ -354,7 +354,7 @@ const KEYWORD_TOOLS: KeywordTool[] = [
     title: "Before you publish, check how well your page is built to rank.",
     body: [
       "Have a target keyword in mind? Check your page against it and see how well your content and SEO signals support that target.",
-      "FreeSERP combines on-page, off-page, authority and performance signals to give you a clearer picture of your page's ranking readiness.",
+      "We combine on-page, off-page, authority and performance signals to give you a clearer picture of your page's ranking readiness.",
     ],
     listLead: "Check:",
     points: [
@@ -524,7 +524,7 @@ const FAQS = [
     a: "Google rank tracking: projects, Google keywords, manual rank checks and rank history, with 100 credits a month for your first 3 months and no credit card. Website audits, page audits, competitor analysis, internal link analysis, keyword research and the keyword score checker are on paid plans from $9/month.",
   },
   {
-    q: "How big a website can FreeSERP audit?",
+    q: "How big a website can you audit?",
     a: "A single Full Website Audit crawls up to 1,000 pages. The crawler starts at the URL you give it and follows your internal links outward, auditing every page it reaches, then rolls the findings up into one prioritized report.",
   },
   {
@@ -602,7 +602,7 @@ export default function AuditSuiteUsPage() {
 
             <p className="audit-lead mx-auto mt-6 max-w-[68ch]">
               From full website audits and SEO tracking to competitor analysis and keyword
-              research, FreeSERP puts the essential SEO tools in one place. Uncover technical
+              research, our website puts the essential SEO tools in one place. Uncover technical
               issues, spot new opportunities, understand your competitors, and track your
               progress — so you can spend less time digging through data and more time improving
               your search performance.
@@ -672,7 +672,7 @@ export default function AuditSuiteUsPage() {
                   issues go unnoticed. And finding the right keywords can take hours.
                 </p>
                 <p className="audit-lead mt-4">
-                  FreeSERP brings the essential data together so you can see what&rsquo;s
+                  We bring the essential data together so you can see what&rsquo;s
                   happening, understand why it matters, and decide what to do next.
                 </p>
               </div>
@@ -740,7 +740,7 @@ export default function AuditSuiteUsPage() {
             />
 
             <p className="audit-lead mx-auto mt-5 max-w-[64ch] text-center">
-              FreeSERP gives you multiple connected SEO tools with one shared credit balance — so you
+              We give you multiple connected SEO tools with one shared credit balance — so you
               can move from finding a problem to investigating it, fixing it, and tracking what
               happens next.
             </p>
@@ -956,9 +956,9 @@ export default function AuditSuiteUsPage() {
         <section id="why" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
             <SectionHead
-              tag="Why FreeSERP"
+              tag="Why us"
               title="Go beyond the basics."
-              sub="FreeSERP looks at the details behind your SEO performance — and turns them into something you can decide from, rather than a wall of data."
+              sub="We look at the details behind your SEO performance — and turns them into something you can decide from, rather than a wall of data."
             />
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2">

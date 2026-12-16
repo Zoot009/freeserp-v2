@@ -32,7 +32,7 @@ export default function Problem() {
             your best page has no internal links pointing at it.
           </p>
           <p className="l2-copy">
-            FreeSERP watches all of that on a schedule and tells you when it
+            We watch all of that on a schedule and tell you when it
             changes.
           </p>
         </div>
