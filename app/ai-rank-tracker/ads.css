@@ -555,3 +555,8 @@ html:has(.airt-scope) body {
     animation: none;
   }
 }
+
+/* The signup prompt never prints over the page. */
+@media print {
+  .airt-popup { display: none; }
+}

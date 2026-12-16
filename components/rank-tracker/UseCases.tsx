@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/site/Reveal";
+import { RichText } from "@/components/site/RichText";
 import { SectionHead } from "@/components/site/SectionHead";
 import { SparkleIcon } from "@/components/site/icons";
 import { COLORS } from "@/components/site/constants";
@@ -60,7 +61,7 @@ export function UseCases({ c }: { c: RankTrackerCopy }) {
                 {u.title}
               </h3>
               <p style={{ color: COLORS.gray, fontSize: 15, lineHeight: 1.55, margin: "10px 0 0" }}>
-                {u.desc}
+                <RichText text={u.desc} />
               </p>
             </div>
           </Reveal>

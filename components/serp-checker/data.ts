@@ -1,4 +1,16 @@
-import { FREE_PLAN_FACTS } from "@/components/site/freePlan";
+import { ALL_LOCATIONS } from "@/components/site/locations";
+
+/**
+ * The anonymous allowance, in one place for the hero, form, FAQ and comparison.
+ * Mirrors anonymousCheckDailyLimiter (limit 2 per IP per 24 h) and the public
+ * /api/check depth (10) in freeserp-backend-v2: change them together. The live
+ * counter under the form reads the real numbers from the RateLimit header.
+ */
+export const GUEST_CHECKS_PER_DAY = 2;
+export const GUEST_RESULTS = 10;
+/** Countries in the location menu, each validated against the backend's SUPPORTED_LOCATIONS. */
+export const COUNTRY_COUNT = ALL_LOCATIONS.length;
+
 export const COUNTRIES = [
   "United States",
   "United Kingdom",
@@ -45,12 +57,35 @@ export type WhyCallout = {
   desc: string;
   img?: string;
   alt?: string;
+  /** Concrete next actions shown under the card text. */
+  links?: { text: string; href: string }[];
 };
 
 export const WHY_CALLOUTS: WhyCallout[] = [
-  { title: "Personalization Distorts Rank", desc: "Your browser history and Google account push your own pages higher than they actually rank.", img: "/serp-image/eye.png", alt: "serp-checker — personalization distorts your Google rank" },
-  { title: "Geo-Bias Is Invisible",         desc: "Searching from Mumbai shows different results than searching from London — even for the same keyword.", img: "/serp-image/globes.png", alt: "serp-checker — geo-bias makes rankings differ by country" },
-  { title: "Top 100, Not Top 10",           desc: "Manual checking stops at page 1. A checker shows you exactly where in the top 100 you sit.", img: "/serp-image/bars-sort.png", alt: "serp-checker — full top 100 ranking results, not just the top 10" },
+  {
+    title: "Mobile vs desktop",
+    desc: "Keep the country and keyword fixed and switch devices. Check whether the ranking page or the features above it change.",
+    img: "/serp-image/eye.png",
+    alt: "serp-checker — mobile and desktop Google results can differ",
+    links: [{ text: "Run a mobile check", href: "#checker" }],
+  },
+  {
+    title: "Country vs city",
+    desc: `This checker reads results for a whole country (${COUNTRY_COUNT} supported). For local intent, check a city separately.`,
+    img: "/serp-image/globes.png",
+    alt: "serp-checker — country-level results differ from city results",
+    links: [
+      { text: "Track rankings by city", href: "/rank-tracker" },
+      { text: "See Maps grid rankings", href: "/google-maps-rank-tracker" },
+    ],
+  },
+  {
+    title: "Top 100 vs page one",
+    desc: `Page one is only the first ten listings, and the free check shows that page. To see which of your URLs sit between 11 and 100, track the keyword.`,
+    img: "/serp-image/bars-sort.png",
+    alt: "serp-checker — page one results versus the top 100",
+    links: [{ text: "Track this keyword", href: "/rank-tracker" }],
+  },
 ];
 
 export type CompareRow = { feature: string; ours: string; mid: string; light: string };
@@ -73,6 +108,8 @@ export type Step = {
   alt: string;
   w: number;
   h: number;
+  /** Visible step text under the carousel (rank-tracker). */
+  text?: string;
 };
 
 export const STEPS: Step[] = [
@@ -138,43 +175,89 @@ export type UseCase = {
 };
 
 export const USE_CASES: UseCase[] = [
-  { title: "Solo SEOs & Freelancers",  desc: "Track 5–20 client keywords without an Ahrefs or Semrush subscription. Export rankings as a PDF or CSV to send with monthly reports.", img: "/serp-image/user.png", alt: "serp-checker — for solo SEOs and freelancers" },
-  { title: "Small Business Owners",    desc: "See where you actually rank for the searches that matter to your business and check them daily without learning a complicated SEO tool.", img: "/serp-image/home.png", alt: "serp-checker — for small business owners" },
-  { title: "Agencies Running Audits",  desc: "Pull a SERP snapshot in 10 seconds during a sales call. Show prospects their current rank live, then upsell the implementation work.", img: "/serp-image/briefcase.png", alt: "serp-checker — for agencies running SEO audits" },
+  { title: "Find the page that ranks",   desc: "Add your domain to see which URL appears first. Check whether it’s the page you wanted Google to show.", img: "/serp-image/bullseye-arrow.png", alt: "serp-checker — find the page that ranks for your keyword" },
+  { title: "See who ranks above you",    desc: "Open the results above yours. Are they product pages, guides or comparison articles? That tells you which formats compete for the query.", img: "/serp-image/trophy.png", alt: "serp-checker — see who ranks above you on Google" },
+  { title: "Compare mobile and desktop", desc: "Run the same keyword in the same country on each device. Check whether the ranking page or the features above it change.", img: "/serp-image/layers.png", alt: "serp-checker — compare mobile and desktop Google results" },
 ];
 
-export const FAQ_ITEMS = [
+/** "How to check your Google SERP ranking" — the visible steps and the HowTo schema share this. */
+export const CHECK_STEPS = [
+  { id: "enter-keywords", n: "01", name: "Enter your keyword",         text: "Type the keyword you want to check. Add your domain if you want to highlight your pages." },
+  { id: "choose-device",  n: "02", name: "Choose country and device",  text: "Select a country, then choose mobile or desktop. Click “Check Google SERP”." },
+  { id: "read-results",   n: "03", name: "Read the results",           text: `Review the top ${GUEST_RESULTS} organic results for your keyword. See which pages rank above yours and which features appear.` },
+];
+
+/** "Free SERP checkers compared" — public facts from each tool's own page, reviewed on REVIEW_DATE. Recheck quarterly. */
+export const COMPARISON_REVIEW_DATE = "15 Dec 2026";
+export const CHECKER_COMPARISON = [
+  { tool: "FreeSERP", href: "https://freeserp.com/serp-checker", result: `Top ${GUEST_RESULTS} organic results. Choose from ${COUNTRY_COUNT} countries and desktop or mobile.`, useful: "Finding your URL and the pages that outrank it.", limit: `${GUEST_CHECKS_PER_DAY} free checks a day without sign-up, one keyword per check.` },
+  { tool: "Ahrefs SERP Checker", href: "https://ahrefs.com/serp-checker", result: "Top 10 results with SEO metrics.", useful: "Reviewing links, traffic estimates and difficulty.", limit: "Free top 10 check. Site Explorer reports are a separate paid product." },
+  { tool: "Semrush SERP Checker", href: "https://www.semrush.com/free-tools/serp-checker/", result: "Top 10 organic Google results for the selected search.", useful: "Inspecting ranking pages and opening Google results.", limit: "The free SERP checker is separate from paid tracking." },
+  { tool: "WhatsMySerp", href: "https://whatsmyserp.com/serp-check", result: "Top 100 Google results and multiple keywords.", useful: "Checking multiple terms and comparing locations.", limit: "Advertises 10 free checks per day." },
+  { tool: "SerpRobot", href: "https://www.serprobot.com/", result: "Up to 10 keywords plus a domain and competitor inputs.", useful: "Comparing domains for the same search terms.", limit: "Ten keywords per submission, which is a per-check limit, not a daily one." },
+  { tool: "SE Ranking", href: "https://seranking.com/serp-checker.html", result: "The public form offers top 3 or top 5 analysis.", useful: "Previewing a short list of competing pages.", limit: "Advanced analyzer metrics are part of the paid tool, not the public form." },
+  { tool: "SerpWatch", href: "https://serpwatch.io/serp-checker/", result: "Multiple keyword fields and location and device controls.", useful: "Running several searches with a visible daily counter.", limit: "The public form displays five searches for the day." },
+];
+
+/** "SERP checker vs rank tracker" decision table. */
+export const DECISION_ROWS = [
+  { choose: "SERP checker", want: "A current list of results for a search.",          action: "Check Google SERP",  href: "#checker" },
+  { choose: "Rank tracker", want: "Saved positions, history or city-level tracking.", action: "Track this keyword", href: "/rank-tracker" },
+  { choose: "Maps grid",    want: "Local visibility across a neighborhood.",          action: "View Maps grid",     href: "/google-maps-rank-tracker" },
+];
+
+/** An answer: plain text with inline links. The FAQ section and FAQPage schema both render from it. */
+export type RichText = (string | { text: string; href: string })[];
+export const plainText = (parts: RichText) => parts.map((p) => (typeof p === "string" ? p : p.text)).join("");
+
+export const FAQ_ITEMS: { q: string; a: RichText }[] = [
   {
-    q: "Is the Free SERP checker really free?",
-    a: `Yes — the checker needs no account (2 free checks a day). ${FREE_PLAN_FACTS} Paid plans start at $9/month, spendable on rank checks, audits, local grid scans and keyword research alike, and add more projects and scheduled daily checks.`,
+    q: "How do I check my Google SERP position?",
+    a: ["Enter a keyword, add your domain and select a country and device. Click “Check Google SERP”. The highlighted result shows your highest organic position and the page that ranks."],
   },
   {
-    q: "How accurate is the rank data?",
-    a: "We pull live, depersonalized Google results from a clean IP in the country you select. Accuracy matches paid tools like Ahrefs and Semrush for the top 100 positions. We do not estimate or extrapolate — every position is a real query we ran when you clicked the button.",
+    q: "Can I check SERP rankings for free?",
+    a: [`Yes. You can run ${GUEST_CHECKS_PER_DAY} free checks per day without an account or a credit card. Each check covers one keyword, one country and one device. See `, { text: "pricing", href: "/pricing" }, " for separate account limits."],
   },
   {
-    q: "Can I check rankings for any country?",
-    a: "Pick from the supported countries in the location dropdown. Rankings are pulled at the country level, so every check returns the live Google results for the country you select. The checker doesn't target cities; for city-level rankings, create a rank tracking project and set its location to the city you serve.",
+    q: "Can I check multiple keywords at once?",
+    a: ["Not in one free check. Each check covers one keyword, so run a new check for each term. To follow several keywords together, add them to a project in ", { text: "Rank Tracker", href: "/rank-tracker" }, "."],
   },
   {
-    q: "Does it check mobile and desktop separately?",
-    a: "Yes — toggle the Device button before running the check. Mobile and desktop rankings often differ by 2–5 positions, so checking both matters for any keyword with significant mobile search volume.",
+    q: "What metrics does the SERP checker show?",
+    a: ["Each listing includes its organic position, page title, URL and snippet when available. You can also see the time, device, country, any detected search features, such as AI Overviews or local packs, and a keyword difficulty score when one is available."],
+  },
+  {
+    q: "Why are my Google results different?",
+    a: ["Results can vary with your location, device, search history and the time of the search. This check shows a snapshot for your chosen settings. It can differ from a search in your own browser."],
+  },
+  {
+    q: "How can I reduce personalization?",
+    a: ["Choose the same country and device for each check. Compare results taken close together. A private browser window alone won’t remove differences caused by location or timing."],
+  },
+  {
+    q: "How do I use the mobile SERP checker?",
+    a: ["Select Mobile before running your check. To compare desktop rankings, keep the keyword and country the same, then run a second check with Desktop selected. Each run uses one of your free checks."],
+  },
+  {
+    q: "Can I check a specific city?",
+    a: [`The checker works at country level. Choose one of the ${COUNTRY_COUNT} supported countries from the menu. Use `, { text: "Rank Tracker", href: "/rank-tracker" }, " for a city or the ", { text: "Google Maps Rank Tracker", href: "/google-maps-rank-tracker" }, " to compare nearby locations."],
+  },
+  {
+    q: "Can I compare my site with competitors?",
+    a: ["Yes. Look at the pages above your domain for each keyword, or add a competitor’s domain to highlight it in the same results. For a broader comparison of the websites, open ", { text: "Competitor Analysis", href: "/competitor-analysis" }, "."],
+  },
+  {
+    q: "Why is my position lower than expected or missing?",
+    a: [`Check which URL ranks and whether its format matches the leading pages. “No match” means we didn’t find the domain within the results checked (up to the top ${GUEST_RESULTS} on a free check). The page may rank beyond that range. One check can’t explain a ranking drop: compare several checks taken with the same settings.`],
   },
   {
     q: "How often should I check my rankings?",
-    a: "For active SEO work, daily for 5–10 priority keywords and weekly for the rest. Google rankings shift daily because of algorithm updates, competitor activity, and personalization — checking once a month hides what's actually happening.",
+    a: ["Use the checker when you want a fresh snapshot. To see daily changes and keep a history for the same keywords, set up a project in ", { text: "Rank Tracker", href: "/rank-tracker" }, "."],
   },
   {
-    q: "Can I track competitors with this tool?",
-    a: "Yes — enter their domain instead of yours, or use the Competitor Analysis feature to crawl their entire site and compare it against your ranking page.",
-  },
-  {
-    q: "Why am I ranking lower than I expected?",
-    a: "The most common reasons are weak internal linking to the page, thin content compared to top-ranking pages, slow page speed, or mismatched search intent. Run the AI Recommendation Plan after a check — it diagnoses which of these is hurting you most.",
-  },
-  {
-    q: "Do you store my data?",
-    a: "We store the keywords and domains you save to projects. We do not sell data, run ads against your usage, or share with third parties. Anonymous one-off checks aren't logged to your account.",
+    q: "Do I need to save my search?",
+    a: ["You can view the results without creating a project. If you decide to track a keyword, you can save it during setup. See our ", { text: "privacy policy", href: "/privacy" }, " for details about data handling."],
   },
 ];
 
@@ -192,11 +275,11 @@ export const BREADCRUMB_SCHEMA = {
 export const SOFTWARE_APP_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "FreeSERP — Free SERP Checker",
+  name: "Free SERP Checker",
   description:
-    "Free SERP checker that tracks Google rankings in real time for any keyword, domain, country, and device.",
-  applicationCategory: "BrowserApplication",
-  operatingSystem: "Any",
+    "Check a keyword's Google ranking for your website. Choose a country and mobile or desktop results.",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web browser",
   url: PAGE_URL,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
@@ -204,14 +287,14 @@ export const SOFTWARE_APP_SCHEMA = {
 export const HOWTO_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to check your Google ranking with FreeSERP",
-  description: "Check the live Google rank of any domain for any keyword in under 10 seconds.",
-  step: [
-    { "@type": "HowToStep", position: 1, name: "Enter your domain",       text: "Type the domain you want to check ranking for in the Domain field." },
-    { "@type": "HowToStep", position: 2, name: "Enter the keyword",       text: "Type the search term you want to check your position for." },
-    { "@type": "HowToStep", position: 3, name: "Pick country and device", text: "Choose the country and whether you want desktop or mobile rankings." },
-    { "@type": "HowToStep", position: 4, name: "Click Check Rankings",    text: "FreeSERP pulls live Google results and shows your exact position in the top 100." },
-  ],
+  name: "How to check your Google SERP ranking",
+  step: CHECK_STEPS.map((s, i) => ({
+    "@type": "HowToStep",
+    position: i + 1,
+    name: s.name,
+    text: s.text,
+    url: `${PAGE_URL}#${s.id}`,
+  })),
 };
 
 export const FAQ_SCHEMA = {
@@ -221,6 +304,6 @@ export const FAQ_SCHEMA = {
   mainEntity: FAQ_ITEMS.map((f) => ({
     "@type": "Question",
     name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
+    acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
   })),
 };

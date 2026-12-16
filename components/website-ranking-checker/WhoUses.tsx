@@ -12,9 +12,9 @@ export function WhoUses() {
       style={{ maxWidth: 1280, margin: "0 auto", padding: "100px 40px 0", scrollMarginTop: 80 }}
     >
       <SectionHead
-        tag="Built For"
-        title="Who checks their ranking with this tool"
-        sub="For anyone who needs a straight answer to “where does my website rank?” without paying for an enterprise suite."
+        tag="Use Cases"
+        title="When to use a website rank checker"
+        sub="Check one page, compare a competitor or confirm which URL Google shows for a search."
       />
       <div className="fs-grid-3" style={{ marginTop: 56 }}>
         {WHO_USES.map((u, i) => (

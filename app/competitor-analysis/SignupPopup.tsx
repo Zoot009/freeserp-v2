@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FileText, Gauge, Link2, Search, X } from "lucide-react";
 import { Cta } from "./Cta";
 import { trackLanding } from "@/components/landing/track";
@@ -19,17 +19,11 @@ import { trackLanding } from "@/components/landing/track";
  * Thirty per cent of this page is around the first comparison-layer block, so
  * the ask arrives once the page has shown what it is selling.
  *
- * Dismissal lasts for the page load, not the session — deliberately unlike the
- * sibling campaigns, which persist a "seen" flag to sessionStorage. Once shown
- * and closed it will not come back while the visitor stays on this page,
- * because the scroll listener is detached the moment it opens; a reload or a
- * fresh navigation starts it over. Nothing is written to storage at all, which
- * also means no Safari private-mode access to guard.
- *
- * It is not a focus trap. A trap belongs on a dialog a visitor must answer;
- * this one has an Escape key, a close button and a backdrop that all do the
- * same thing, and locking the page behind it would cost more clicks than it
- * wins.
+ * It shows at most once a session: it is marked seen in sessionStorage the
+ * moment it opens, so scrolling on, coming back from the sample report or
+ * opening an FAQ never brings it back. While open, Tab stays inside the card;
+ * closing it (Escape, the close button or the backdrop) returns focus to where
+ * it was. ads.css hides it in print.
  */
 
 /** How far down the page the visitor gets before the offer is worth showing. */
@@ -37,12 +31,15 @@ const SCROLL_TRIGGER = 0.3;
 // Same value Cta.tsx stamps on signup_cta_click, so every event from this page
 // groups together in the admin funnel.
 const PAGE = "competitor_analysis";
+const SEEN_KEY = "fs_competitor_analysis_popup";
 
 /** The layers of the comparison, in the order the page introduces them. */
 const MARKS = [Search, FileText, Gauge, Link2];
 
 export function SignupPopup() {
   const [open, setOpen] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const returnTo = useRef<HTMLElement | null>(null);
 
   // `reason` separates "closed it deliberately" from "pressed escape" from
   // "clicked the backdrop" in the admin funnel — the popup's own dismiss
@@ -50,9 +47,15 @@ export function SignupPopup() {
   const dismiss = useCallback((reason: string) => {
     setOpen(false);
     trackLanding("signup_popup_dismiss", { reason, page: PAGE });
+    returnTo.current?.focus();
   }, []);
 
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem(SEEN_KEY) === "1") return;
+    } catch {
+      /* private mode — show it */
+    }
     let frame = 0;
     let fired = false;
 
@@ -67,6 +70,12 @@ export function SignupPopup() {
 
       fired = true;
       window.removeEventListener("scroll", onScroll);
+      try {
+        sessionStorage.setItem(SEEN_KEY, "1");
+      } catch {
+        /* private mode — it may show again next load */
+      }
+      returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
       // Without this the admin sees popup CTA clicks with no impressions behind
       // them, so the popup's conversion rate is unmeasurable.
@@ -95,8 +104,20 @@ export function SignupPopup() {
 
   useEffect(() => {
     if (!open) return;
+    cardRef.current?.querySelector<HTMLElement>("button")?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") dismiss("escape");
+      if (e.key === "Escape") return dismiss("escape");
+      if (e.key !== "Tab" || !cardRef.current) return;
+      const items = [...cardRef.current.querySelectorAll<HTMLElement>("a[href], button")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -113,7 +134,7 @@ export function SignupPopup() {
     >
       <button type="button" className="cmpa-popup-backdrop" aria-label="Close" onClick={() => dismiss("backdrop")} />
 
-      <div className="cmpa-popup-card">
+      <div className="cmpa-popup-card" ref={cardRef}>
         <button type="button" className="cmpa-popup-x" onClick={() => dismiss("close_button")} aria-label="Close">
           <X className="h-4 w-4" strokeWidth={2.2} />
         </button>
@@ -132,10 +153,11 @@ export function SignupPopup() {
 
         <p className="cmpa-popup-body">
           Put your page beside the ones beating you and get every gap back as a prioritised
-          plan. On any paid plan <b>from $9/month</b>.
+          plan. Competitor analysis is on paid plans — <b>Starter is $9/month</b>, and a run uses 25
+          credits.
         </p>
 
-        <Cta placement="timed_popup" label="Get Started" className="mt-7 w-full" />
+        <Cta placement="timed_popup" label="Compare my page" className="mt-7 w-full" />
       </div>
     </div>
   );

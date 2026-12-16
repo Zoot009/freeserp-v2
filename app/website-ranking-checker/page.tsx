@@ -14,15 +14,18 @@ import {
   FAQ_SCHEMA,
 } from "@/components/website-ranking-checker/data";
 import { DemoSection } from "@/components/demos/DemoSection";
-import { RankCheckResultDemo } from "@/components/demos/RankCheckResultDemo";
+import { ExampleRankResult } from "@/components/website-ranking-checker/RankResult";
+import { Specs, Troubleshoot, RankMeanings, FinalCta } from "@/components/website-ranking-checker/Sections";
 import { withSeoMeta } from "@/lib/seoMeta";
 
 const PAGE_URL = "https://freeserp.com/website-ranking-checker";
+// The redlined snippet says "Google Top 100"; a free check reads the top 10, so that number stays out until guest depth changes.
+const TITLE = "Free Website Ranking Checker – Google Position | FreeSERP";
 const DESCRIPTION =
-  "Check your website rankings on Google with FreeSERP's free website ranking checker. Find keyword positions and monitor your search visibility.";
+  "Check your live Google ranking in one of 69 countries on desktop or mobile. See your position, ranking URL and the sites above you. No sign-up.";
 
 const baseMetadata: Metadata = {
-  title: "Website Ranking Checker — Where Does My Site Rank? | FreeSERP",
+  title: TITLE,
   description: DESCRIPTION,
   keywords:
     "website ranking checker, check website ranking, website rank checker, check my website ranking on Google, website rank finder, Google ranking checker, improve website ranking, why did my ranking drop",
@@ -32,7 +35,7 @@ const baseMetadata: Metadata = {
   publisher: "FreeSERP",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Website Ranking Checker — Where Does My Site Rank? | FreeSERP",
+    title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
     siteName: "FreeSERP",
@@ -40,7 +43,7 @@ const baseMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Ranking Checker — Where Does My Site Rank? | FreeSERP",
+    title: TITLE,
     description: DESCRIPTION,
   },
 };
@@ -59,18 +62,26 @@ export default function WebsiteRankingCheckerPage() {
 
       <Nav currentNav="Free SERP Checker" />
       <Hero />
-      <DemoSection
-        title="What Your Ranking Check Returns"
-        sub="One check, one keyword: your position in the top 100, the page that ranks and every site above you."
-        badge="EXAMPLE RESULT"
-      >
-        <RankCheckResultDemo />
-      </DemoSection>
+      <div id="example" style={{ scrollMarginTop: 60 }}>
+        <DemoSection
+          title="What’s in your website ranking result?"
+          sub="See your position, the URL Google ranked and the pages ahead of you."
+          badge="EXAMPLE RESULT"
+        >
+          <div style={{ maxWidth: 880, margin: "0 auto" }}>
+            <ExampleRankResult />
+          </div>
+        </DemoSection>
+      </div>
+      <Specs />
       <HowItWorks />
+      <Troubleshoot />
+      <RankMeanings />
       <WhyChecker />
       <WhoUses />
       <TrackerCallout />
       <Faq />
+      <FinalCta />
       <Footer />
     </>
   );

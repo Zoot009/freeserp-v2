@@ -10,6 +10,10 @@
  * Keyword in Content "first 100 words", PSI Performance Score, LCP, Total Internal
  * Links — and its best/worst cell shading. Picking a row to see where you trail and
  * the "only gaps" filter are demo conveniences over those same rows. Example data.
+ *
+ * `detailed` (only /competitor-analysis) adds the rival average, which way is
+ * better and how many pages had data to the picked-row line, and words the
+ * header as "3 competing pages". The audit-suite pages keep the original card.
  */
 
 import { Fragment, useState } from "react";
@@ -93,7 +97,12 @@ function Donut({ score, reduced }: { score: number; reduced: boolean }) {
   );
 }
 
-export function CompetitorDemo() {
+/** Rival average over the pages with a value — gaps.ts avg(), rounded the same way. */
+const rivalAvg = (m: Metric) => Math.round(m.values.slice(1).reduce((s, v) => s + v, 0) / (m.values.length - 1));
+const direction = (m: Metric) =>
+  m.better === "higher" ? "higher is better" : m.better === "lower" ? "lower is better" : `${m.better[0]}–${m.better[1]} is the ideal range`;
+
+export function CompetitorDemo({ detailed = false }: { detailed?: boolean } = {}) {
   const reduced = useReducedMotion() ?? false;
   const [picked, setPicked] = useState<string | null>("words");
   const [gapsOnly, setGapsOnly] = useState(false);
@@ -115,7 +124,9 @@ export function CompetitorDemo() {
             &ldquo;{KEYWORD}&rdquo;
           </div>
           <div className="text-[12px]" style={{ color: C.muted }}>
-            {COLS[0].domain} vs the {COLS.length - 1} pages above it · United States · Desktop
+            {detailed
+              ? `${COLS[0].domain} (#${COLS[0].position}) vs ${COLS.length - 1} competing pages · United States · Desktop`
+              : `${COLS[0].domain} vs the ${COLS.length - 1} pages above it · United States · Desktop`}
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -157,6 +168,13 @@ export function CompetitorDemo() {
                 </Fragment>
               ))}{" "}
               — you have {fmt(pickedMetric, pickedMetric.values[0])}.
+              {detailed && (
+                <span className="mt-1 block" style={{ color: C.muted }}>
+                  Rival average {fmt(pickedMetric, rivalAvg(pickedMetric))} across {COLS.length - 1} pages with data ·{" "}
+                  {direction(pickedMetric)}. A gap is a place to look, not a target — check which buyer questions the
+                  page leaves unanswered before adding more.
+                </span>
+              )}
             </span>
           )
         ) : (

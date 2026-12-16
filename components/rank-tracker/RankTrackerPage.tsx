@@ -4,16 +4,15 @@ import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Steps } from "@/components/serp-checker/Steps";
-import { STEPS } from "@/components/serp-checker/data";
 import { DemoSection } from "@/components/demos/DemoSection";
 import { RankTrackerDemo } from "@/components/demos/RankTrackerDemo";
 import { Hero } from "./Hero";
 import { WhyTracker } from "./WhyTracker";
 import { UseCases } from "./UseCases";
-import { SerpTracking } from "./SerpTracking";
+import { SerpTracking, Platforms, Plans, Compare, Guides } from "./SerpTracking";
 import { Faq } from "./Faq";
 import { Cta } from "./Cta";
-import { HREFLANG, PATHS, RANK_TRACKER_COPY, pageUrl, rankTrackerSchemas, type Lang } from "./copy";
+import { HREFLANG, LANGS, LANG_NAMES, PATHS, RANK_TRACKER_COPY, STEP_SHOTS, pageUrl, rankTrackerSchemas, type Lang } from "./copy";
 
 const OG_LOCALE: Record<Lang, string> = { en: "en_US", es: "es_ES", pt: "pt_BR" };
 
@@ -56,8 +55,16 @@ export function rankTrackerMetadata(lang: Lang): Metadata {
 
 export function RankTrackerPage({ lang }: { lang: Lang }) {
   const c = RANK_TRACKER_COPY[lang];
-  // Same screenshots as English, translated captions.
-  const steps = STEPS.map((s, i) => ({ ...s, ...c.steps.items[i] }));
+  // Same screenshots in every language, matched to the five steps; translated text.
+  const steps = c.steps.items.map((it, i) => ({
+    ...STEP_SHOTS[i]!,
+    n: String(i + 1).padStart(2, "0"),
+    route: "",
+    label: it.label,
+    title: it.title,
+    text: it.text,
+    alt: it.alt,
+  }));
 
   return (
     <>
@@ -69,22 +76,37 @@ export function RankTrackerPage({ lang }: { lang: Lang }) {
         />
       ))}
 
+      {/* The root layout is shared and says lang="en"; this page's language goes on
+          <html> here (the body wrapper below also carries it in the server HTML).
+          ponytail: client-side only; move /es and /pt under their own root layout if more pages get translated. */}
+      {lang !== "en" && (
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=${JSON.stringify(HREFLANG[lang])}` }} />
+      )}
       {/* Site chrome (nav, footer) stays English; the page body is translated. */}
       <Nav currentNav="Free SERP Checker" />
       <div lang={HREFLANG[lang]}>
         <Hero c={c} lang={lang} />
         <DemoSection title={c.demo.title} sub={c.demo.sub}>
-          <RankTrackerDemo />
+          <RankTrackerDemo tracker />
         </DemoSection>
         <Steps title={c.steps.title} sub={c.steps.sub} steps={steps} />
         <WhyTracker c={c} />
         <UseCases c={c} />
-        {c.serpTracking && <SerpTracking s={c.serpTracking} />}
-        <SampleReport {...SAMPLE_REPORTS.rank} copy={c.sampleReport} />
+        <SerpTracking s={c.serpTracking} />
+        <Platforms p={c.platforms} />
+        <SampleReport {...SAMPLE_REPORTS.rank} copy={c.sampleReport} downloadOpensReport />
+        <Plans p={c.plans} />
+        <Compare c={c.compare} />
+        <Guides g={c.guides} />
         <Faq c={c} />
         <Cta c={c} />
       </div>
-      <Footer />
+      <Footer
+        languages={{
+          label: `${c.schema.breadcrumb}:`,
+          links: LANGS.map((l) => ({ name: LANG_NAMES[l], href: PATHS[l], lang: HREFLANG[l] })),
+        }}
+      />
     </>
   );
 }

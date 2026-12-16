@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/serp-checker/Hero";
-import { Steps } from "@/components/serp-checker/Steps";
+import { CheckSteps } from "@/components/serp-checker/CheckSteps";
+import { CheckerComparison, CheckerVsTracker } from "@/components/serp-checker/CheckerTables";
 import { WhatIsChecker } from "@/components/serp-checker/WhatIsChecker";
 import { WhyChecker } from "@/components/serp-checker/WhyChecker";
 import { UseCases } from "@/components/serp-checker/UseCases";
@@ -17,11 +18,13 @@ import {
 import { withSeoMeta } from "@/lib/seoMeta";
 
 const PAGE_URL = "https://freeserp.com/serp-checker";
+// Interim title and meta (redline page 9): the top-100 / 5-keyword versions wait on those product changes.
+const TITLE = "Free SERP Checker – Check Google Rankings | FreeSERP";
 const DESCRIPTION =
-  "Try our Free SERP checker tool. Check your website's keyword rankings instantly. No credit card required.";
+  "Check a keyword’s Google ranking for your website. Choose a country and mobile or desktop results. Try the free SERP checker without signing up.";
 
 const baseMetadata: Metadata = {
-  title: "Free SERP Checker - Check Keyword Rankings | FreeSERP",
+  title: TITLE,
   description: DESCRIPTION,
   keywords:
     "SERP checker, keyword rank tracker, SEO tool, search engine position, free SERP tool",
@@ -31,7 +34,7 @@ const baseMetadata: Metadata = {
   publisher: "FreeSERP",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Free SERP Checker - Track Your Keyword Rankings",
+    title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
     siteName: "FreeSERP",
@@ -39,7 +42,7 @@ const baseMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free SERP Checker - Track Your Keyword Rankings",
+    title: TITLE,
     description: DESCRIPTION,
   },
 };
@@ -65,11 +68,13 @@ export default function SerpCheckerPage() {
         backgroundPosition: "top center",
       }}>
         <Hero />
-        <Steps title="How The Free SERP Checker Works" />
+        <CheckSteps />
       </div>
       <WhatIsChecker />
       <WhyChecker />
       <UseCases />
+      <CheckerComparison />
+      <CheckerVsTracker />
       <Faq />
       <Cta />
       <Footer />

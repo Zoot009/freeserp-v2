@@ -9,6 +9,9 @@ import { pushDataLayer } from "@/lib/gtm";
 import { track } from "@/lib/analytics";
 import { trackLanding } from "@/components/landing/track";
 import { TrackKeyword } from "./TrackKeyword";
+import { CheckerReport, SampleReport, featureLabels, type ReportFeatures } from "./CheckerReport";
+import { COUNTRY_COUNT, GUEST_CHECKS_PER_DAY } from "./data";
+import { RankResult } from "@/components/website-ranking-checker/RankResult";
 import { isCity, localIntent } from "./localIntent";
 import { getTurnstileToken, turnstileHeaders } from "@/lib/turnstile";
 import { useVisitorCountry } from "@/lib/landing/useVisitorCountry";
@@ -44,6 +47,25 @@ export interface SerpFormLabels {
   checking: string;
   /** "{keyword}" is replaced with the keyword being checked. */
   sitTight: string;
+}
+
+/** /rank-tracker's result and state text (variant "tracker"), translated per page. "{n}" / "{when}" are filled in. */
+export interface TrackerResultText {
+  /** BCP 47 locale for times ("en", "es", "pt"). */
+  locale: string;
+  position: string;
+  rankingUrl: string;
+  noMatch: string;
+  checked: string;
+  save: string;
+  trialTerms: string;
+  another: string;
+  troubleshoot: string;
+  limit: string;
+  resets: string;
+  limitNext: string;
+  error: string;
+  retry: string;
 }
 
 export const FORM_LABELS_EN: SerpFormLabels = {
@@ -123,7 +145,29 @@ type CheckResult = {
   device: Device;
   checkedAt: string;
   relatedSearches: string[];
+  /** Detected SERP features (checker variant); null when the response carried none. */
+  features: ReportFeatures;
+  /** The URL that ranks for the domain, when it ranks. */
+  rankingUrl?: string | null;
 };
+
+/** The anonymous allowance as the server reports it (RateLimit header, draft-7). */
+type Quota = { limit: number; remaining: number; resetSecs: number };
+
+function readQuota(res: Response): Quota | null {
+  const h = res.headers.get("RateLimit");
+  if (!h) return null;
+  const num = (k: string) => Number(new RegExp(`${k}=(\\d+)`).exec(h)?.[1]);
+  const q = { limit: num("limit"), remaining: num("remaining"), resetSecs: num("reset") };
+  return Number.isFinite(q.limit) && Number.isFinite(q.remaining) ? q : null;
+}
+
+function resetIn(secs: number): string {
+  if (!Number.isFinite(secs) || secs <= 0) return "soon";
+  if (secs < 3600) return `in about ${Math.max(1, Math.round(secs / 60))} minutes`;
+  const h = Math.round(secs / 3600);
+  return `in about ${h} hour${h === 1 ? "" : "s"}`;
+}
 
 type Phase =
   | { kind: "idle" }
@@ -174,14 +218,37 @@ export function SerpForm({
   ctaPage,
   /** Translated form text (Spanish / Portuguese pages); anything left out stays English. */
   labels,
+  /**
+   * "checker" is /serp-checker's keyword-first layout (redlines): website and
+   * competitor optional, live allowance counter, sample report under the form,
+   * and the CheckerReport results. Other pages keep the default form.
+   */
+  variant = "default",
+  /** Result text for variant "tracker" (/rank-tracker in en / es / pt). */
+  trackerText,
 }: {
   submitLabel?: string;
   ctaPage?: string;
   labels?: Partial<SerpFormLabels>;
+  /** "tracker": /rank-tracker's inline position result, save offer and limit notice. */
+  variant?: "default" | "checker" | "tracker" | "website";
+  trackerText?: TrackerResultText;
 } = {}) {
   const L = { ...FORM_LABELS_EN, ...labels };
+  const checker = variant === "checker";
+  const tracker = variant === "tracker" && !!trackerText;
+  // /website-ranking-checker: domain-first, one website's position and the results above it.
+  const website = variant === "website";
+  // The redesigned variants read the live allowance and never show the blurred teaser.
+  const live = checker || tracker || website;
+  // First-party events for /website-ranking-checker, without the keyword or domain.
+  const siteEvent = (name: string, props: Record<string, unknown> = {}) => {
+    if (website) track(`website_rank_${name}`, { country, device, ...props });
+  };
   const appUrl = useAppUrl();
   const [domain, setDomain] = useState("");
+  const [competitor, setCompetitor] = useState("");
+  const [quota, setQuota] = useState<Quota | null>(null);
   const [keyword, setKeyword] = useState("");
   // Preselected to the visitor's own country once it is known (India until then,
   // or when they can't be placed); never overrides one they picked.
@@ -201,9 +268,10 @@ export function SerpForm({
     e.preventDefault();
     const kw = keyword.trim();
     const dom = domain.trim();
-    if (!kw || !dom || looksLikeUrl(kw)) {
+    // The checker variant reads the SERP without a domain; the domain only highlights.
+    if (!kw || (!dom && !checker) || looksLikeUrl(kw)) {
       setShowErrors(true);
-      (dom ? keywordRef : domainRef).current?.focus();
+      (dom || checker ? keywordRef : domainRef).current?.focus();
       return;
     }
 
@@ -221,6 +289,8 @@ export function SerpForm({
       });
     }
 
+    siteEvent("check_started");
+
     // Cancel any in-flight request
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -236,11 +306,14 @@ export function SerpForm({
       const res = await fetch(`${BACKEND_URL}/api/check`, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...turnstileHeaders(token) },
-        body: JSON.stringify({ keyword: kw, domain: dom, country, device }),
+        body: JSON.stringify({ keyword: kw, domain: dom || undefined, country, device }),
         signal: controller.signal,
       });
+      if (live) setQuota(readQuota(res) ?? quota);
 
       if (res.status === 429) {
+        siteEvent("quota_blocked");
+        if (checker || tracker) track(tracker ? "rank_tracker_quota_blocked" : "serp_quota_blocked", { country, device });
         setPhase({ kind: "ratelimit", message: "You've reached the free check limit." });
         return;
       }
@@ -250,13 +323,15 @@ export function SerpForm({
         return;
       }
 
+      const failText = tracker ? trackerText!.error : website ? "Results couldn't load. Retry this check." : "Couldn't load results. Try again.";
+      if (!res.ok || res.status === 504) siteEvent("check_error", { status: res.status });
       if (res.status === 504) {
-        setPhase({ kind: "timeout" });
+        setPhase(live ? { kind: "error", message: failText } : { kind: "timeout" });
         return;
       }
 
       if (!res.ok) {
-        setPhase({ kind: "error", message: `Server error: ${res.status} ${res.statusText}` });
+        setPhase({ kind: "error", message: live ? failText : `Server error: ${res.status} ${res.statusText}` });
         return;
       }
 
@@ -265,6 +340,7 @@ export function SerpForm({
       // the results panel surfaces (difficulty, top competitor, related searches…).
       const data = (await res.json()) as {
         position?: number | null;
+        url?: string | null;
         results?: SerpRow[];
         keywordDifficulty?: number | null;
         totalResults?: number;
@@ -272,7 +348,7 @@ export function SerpForm({
         country?: string;
         device?: Device;
         checkedAt?: string;
-        serpFeatures?: { relatedSearches?: string[] };
+        serpFeatures?: { relatedSearches?: string[] } & Record<string, unknown>;
       };
 
       const rows: Competitor[] = (data.results ?? []).map((r) => ({
@@ -308,10 +384,19 @@ export function SerpForm({
           device: data.device ?? device,
           checkedAt: data.checkedAt ?? new Date().toISOString(),
           relatedSearches: (data.serpFeatures?.relatedSearches ?? []).slice(0, 6),
+          features: featureLabels(data.serpFeatures),
+          rankingUrl: data.url ?? null,
         },
       });
+      // Guest completions, counted apart from saved projects: no keyword or domain.
+      if (tracker) track("rank_tracker_guest_check", { found: data.position != null, country, device });
+      siteEvent(data.position != null ? "check_completed" : "no_match");
     } catch (err) {
-      if ((err as Error).name === "AbortError") {
+      if (live) {
+        // Never shown as an unranked result: a failed request is only ever an error.
+        siteEvent("check_error", { status: 0 });
+        setPhase({ kind: "error", message: tracker ? trackerText!.error : website ? "Results couldn't load. Retry this check." : "Couldn't load results. Try again." });
+      } else if ((err as Error).name === "AbortError") {
         setPhase({ kind: "timeout" });
       } else {
         setPhase({ kind: "error", message: "Could not reach the server. Check your connection and try again." });
@@ -331,13 +416,17 @@ export function SerpForm({
   // refused with an explanation under the field instead.
   const keywordIsUrl = looksLikeUrl(keyword.trim());
   const submitDisabled = isChecking;
-  const domainError = showErrors && !domain.trim();
+  const domainError = showErrors && !domain.trim() && !checker;
   const keywordError = showErrors && !keyword.trim();
 
   // ─── Form (always visible) + results panel rendered below it once done ────
   return (
     <>
-      <div className="fs-serp-card-wrap" style={{ position: "relative", maxWidth: 920, margin: "0 auto" }}>
+      <div
+        className="fs-serp-card-wrap"
+        id={checker ? "checker" : undefined}
+        style={{ position: "relative", maxWidth: 920, margin: "0 auto", ...(checker ? { scrollMarginTop: 90 } : {}) }}
+      >
       <div className="fs-serp-halo" aria-hidden="true" />
       <div
         className="fs-serp-card"
@@ -350,16 +439,14 @@ export function SerpForm({
           textAlign: "left",
         }}
       >
-        <form onSubmit={submit} noValidate>
-          <div
-            className="fs-form-grid"
-            style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}
-          >
+        <form onSubmit={submit} noValidate id={live ? "fs-checker-form" : undefined}>
+          {(() => {
+            const websiteField = (
             <label style={{ display: "block" }}>
               <span style={labelStyle}>{L.website}</span>
               <input
                 type="text"
-                required
+                required={!checker}
                 ref={domainRef}
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
@@ -376,11 +463,14 @@ export function SerpForm({
                 </span>
               )}
             </label>
+            );
+            const keywordField = (
             <label style={{ display: "block" }}>
               <span style={labelStyle}>{L.keyword}</span>
               <input
                 type="text"
                 required
+                id={live ? "checker-keyword" : undefined}
                 ref={keywordRef}
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
@@ -412,7 +502,44 @@ export function SerpForm({
                 <span id="fs-keyword-note" style={hintStyle}>{L.keywordHint}</span>
               )}
             </label>
-          </div>
+            );
+            if (!checker) {
+              return (
+                <div
+                  className="fs-form-grid"
+                  style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}
+                >
+                  {websiteField}
+                  {keywordField}
+                </div>
+              );
+            }
+            // Checker: keyword first; website and competitor only highlight matches.
+            return (
+              <>
+                <div style={{ marginBottom: 16 }}>{keywordField}</div>
+                <div
+                  className="fs-form-grid"
+                  style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}
+                >
+                  {websiteField}
+                  <label style={{ display: "block" }}>
+                    <span style={labelStyle}>Competitor (optional)</span>
+                    <input
+                      type="text"
+                      value={competitor}
+                      onChange={(e) => setCompetitor(e.target.value)}
+                      placeholder="e.g. competitor.com"
+                      disabled={isChecking}
+                      className="fs-serp-input"
+                      style={inputStyle}
+                    />
+                    <span style={hintStyle}>Highlighted in the same results. Costs nothing extra.</span>
+                  </label>
+                </div>
+              </>
+            );
+          })()}
 
           <div
             className="fs-form-grid"
@@ -448,6 +575,7 @@ export function SerpForm({
                   ))}
                 </optgroup>
               </select>
+              {checker && <span style={hintStyle}>{COUNTRY_COUNT} countries supported, at country level.</span>}
             </label>
             <div>
               <span style={labelStyle}>{L.device}</span>
@@ -522,11 +650,38 @@ export function SerpForm({
           >
             {isChecking ? L.checking : submitLabel}
           </button>
+          {website && (
+            <p role="status" aria-live="polite" style={{ margin: "12px 0 0", fontSize: 13, lineHeight: 1.5, color: COLORS.gray, textAlign: "center" }}>
+              {quota
+                ? `${quota.remaining} of ${quota.limit} free checks left today. Resets ${resetIn(quota.resetSecs)}.`
+                : `${GUEST_CHECKS_PER_DAY} free checks a day • No sign-up or card.`}{" "}
+              <a href="#example" style={{ color: COLORS.blue, fontWeight: 600 }}>View sample result</a>
+              {phase.kind === "done" && (
+                <span style={{ display: "block", marginTop: 4 }}>
+                  Rerunning with another country or device uses another free check.
+                </span>
+              )}
+            </p>
+          )}
+          {checker && (
+            <p role="status" aria-live="polite" style={{ margin: "12px 0 0", fontSize: 13, lineHeight: 1.5, color: COLORS.gray, textAlign: "center" }}>
+              {quota
+                ? `${quota.remaining} of ${quota.limit} free checks left. Resets ${resetIn(quota.resetSecs)}.`
+                : `1 keyword per check • ${GUEST_CHECKS_PER_DAY} free checks a day • No sign-up or credit card.`}{" "}
+              <a href="#sample" style={{ color: COLORS.blue, fontWeight: 600 }}>View sample results</a>
+              {phase.kind === "done" && (
+                <span style={{ display: "block", marginTop: 4 }}>
+                  Checking it again on {device === "mobile" ? "desktop" : "mobile"} or in another country uses another free check.
+                </span>
+              )}
+            </p>
+          )}
         </form>
 
         {/* Loading / polling status */}
         {isChecking && (
           <p
+            role={live ? "status" : undefined}
             style={{
               margin: "16px 0 0",
               fontSize: 13,
@@ -542,6 +697,7 @@ export function SerpForm({
         {/* Error — something actually went wrong */}
         {phase.kind === "error" && (
           <div
+            role={live ? "alert" : undefined}
             style={{
               marginTop: 16,
               padding: "12px 16px",
@@ -554,6 +710,14 @@ export function SerpForm({
             }}
           >
             {phase.message}
+            {live && (
+              <>
+                {" "}
+                <button type="submit" form="fs-checker-form" style={{ background: "none", border: "none", padding: 0, color: COLORS.red, fontWeight: 700, textDecoration: "underline", cursor: "pointer", fontFamily: "inherit", fontSize: 13 }}>
+                  {tracker ? trackerText!.retry : "Try again"}
+                </button>
+              </>
+            )}
           </div>
         )}
 
@@ -585,7 +749,83 @@ export function SerpForm({
       </div>
       </div>
 
-      {phase.kind === "done" && (
+      {checker && (
+        <>
+          {phase.kind === "done" ? (
+            <div style={{ maxWidth: 920, margin: "24px auto 0" }}>
+              <CheckerReport
+                keywords={[{ keyword: phase.keyword, rows: phase.result.competitors, features: phase.result.features, difficulty: phase.result.difficulty }]}
+                country={phase.result.country}
+                device={phase.result.device}
+                checkedAt={phase.result.checkedAt}
+                domain={phase.domain}
+                competitor={competitor}
+                footer={<CheckerFooter phase={phase} onReset={reset} />}
+              />
+            </div>
+          ) : (
+            <>
+              {phase.kind === "ratelimit" && (
+                <div role="alert" style={{ maxWidth: 920, margin: "24px auto 0", padding: "16px 20px", borderRadius: 14, background: "#fff", color: COLORS.black, fontSize: 14.5, lineHeight: 1.55, textAlign: "left" }}>
+                  <strong>You&apos;ve used today&apos;s free checks.</strong>{" "}
+                  {quota ? `They reset ${resetIn(quota.resetSecs)}.` : "They reset within 24 hours."} Explore the sample report below
+                  meanwhile, or{" "}
+                  <a href="/rank-tracker" onClick={() => track("serp_tracker_click", { placement: "limit" })} style={{ color: COLORS.blue, fontWeight: 600 }}>
+                    track rankings over time
+                  </a>
+                  .
+                </div>
+              )}
+              <SampleReport />
+            </>
+          )}
+        </>
+      )}
+
+      {tracker && phase.kind === "done" && (
+        <TrackerResult phase={phase} t={trackerText!} deviceLabel={phase.result.device === "mobile" ? L.mobile : L.desktop} onReset={reset} />
+      )}
+
+      {tracker && phase.kind === "ratelimit" && (
+        <div role="alert" style={{ maxWidth: 920, margin: "24px auto 0", padding: "16px 20px", borderRadius: 14, background: "#fff", color: COLORS.black, fontSize: 14.5, lineHeight: 1.55, textAlign: "left" }}>
+          <strong>{trackerText!.limit}</strong>{" "}
+          {quota ? trackerText!.resets.replace("{when}", relTime(quota.resetSecs, trackerText!.locale)) : ""} {trackerText!.limitNext}
+        </div>
+      )}
+
+      {website && phase.kind === "done" && (
+        <div style={{ maxWidth: 920, margin: "24px auto 0" }}>
+          <RankResult
+            live
+            keyword={phase.keyword}
+            domain={phase.domain}
+            country={phase.result.country}
+            device={phase.result.device}
+            checkedAt={phase.result.checkedAt}
+            rows={phase.result.competitors}
+            checked={phase.result.resultsScanned}
+            footer={
+              <>
+                <TrackKeyword domain={phase.domain} keyword={phase.keyword} country={phase.result.country} device={phase.result.device} label="Track this keyword →" note="Saving starts a free trial. Automatic daily checks need a paid plan." />
+                <button type="button" onClick={reset} style={{ background: "none", border: "none", color: COLORS.blue, cursor: "pointer", fontSize: 13.5, fontWeight: 600, textDecoration: "underline", fontFamily: "inherit", padding: 0 }}>
+                  Check another keyword
+                </button>
+              </>
+            }
+          />
+        </div>
+      )}
+
+      {website && phase.kind === "ratelimit" && (
+        <div role="alert" style={{ maxWidth: 920, margin: "24px auto 0", padding: "16px 20px", borderRadius: 14, background: "#fff", color: COLORS.black, fontSize: 14.5, lineHeight: 1.55, textAlign: "left" }}>
+          <strong>You&apos;ve used today&apos;s free checks.</strong>{" "}
+          {quota ? `They reset ${resetIn(quota.resetSecs)}.` : "They reset within 24 hours."}{" "}
+          <a href="#example" style={{ color: COLORS.blue, fontWeight: 600 }}>View the sample result</a> or{" "}
+          <a href="/rank-tracker" style={{ color: COLORS.blue, fontWeight: 600 }}>save keywords in Rank Tracker</a>.
+        </div>
+      )}
+
+      {!live && phase.kind === "done" && (
         <div style={{ marginTop: 24 }}>
           <ResultsPanel phase={phase} onReset={reset} />
         </div>
@@ -597,7 +837,7 @@ export function SerpForm({
           blurred underneath, same "locked preview" treatment as the real
           results panel) so the visitor sees there's something worth
           unlocking, rather than staring at an empty error state. */}
-      {phase.kind === "ratelimit" && (
+      {!live && phase.kind === "ratelimit" && (
         <div style={{ marginTop: 24, position: "relative", maxWidth: 920, margin: "24px auto 0" }}>
           <FakeResultsPreview domain={domain.trim() || "yoursite.com"} keyword={keyword.trim() || "your keyword"} country={country} device={device} />
           <SignupTeaserModal keyword={keyword.trim()} domain={domain.trim()} country={country} device={device} onClose={reset} />
@@ -619,6 +859,7 @@ function buildTeaserResult(domain: string, keyword: string, country: string, dev
     device,
     checkedAt: new Date().toISOString(),
     relatedSearches: [],
+    features: null,
     competitors: [
       {
         position: 1,
@@ -1083,6 +1324,95 @@ function ResultsPanel({ phase, onReset }: { phase: DonePhase; onReset: () => voi
         </p>
       </div>
     </div>
+  );
+}
+
+/** "in 21 hours" in the page's language. */
+function relTime(secs: number, locale: string): string {
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  return secs < 3600 ? rtf.format(Math.max(1, Math.round(secs / 60)), "minute") : rtf.format(Math.round(secs / 3600), "hour");
+}
+
+/**
+ * /rank-tracker's guest result (redline notes 02–04): only the recorded position,
+ * ranking URL, country, device and time, then the save offer with its trial terms.
+ * It stays on screen whether or not the visitor saves.
+ */
+function TrackerResult({ phase, t, deviceLabel, onReset }: { phase: DonePhase; t: TrackerResultText; deviceLabel: string; onReset: () => void }) {
+  const { keyword, domain, result } = phase;
+  const when = new Date(result.checkedAt);
+  const time = Number.isFinite(when.getTime())
+    ? when.toLocaleString(t.locale, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" })
+    : "";
+  return (
+    <div className="fs-serp-card" role="status" style={{ position: "relative", maxWidth: 920, margin: "24px auto 0", background: "#fff", borderRadius: 20, padding: 22, boxShadow: "0 20px 60px rgba(0,0,0,.18)", textAlign: "left" }}>
+      <p style={{ margin: "0 0 4px", fontSize: 13, color: COLORS.subtle }}>
+        &ldquo;{keyword}&rdquo; · {domain} · {countryName(result.country)} · {deviceLabel} · {t.checked} {time}
+      </p>
+      {result.position != null ? (
+        <>
+          <p style={{ margin: "6px 0 0", fontSize: 13, fontWeight: 600, color: COLORS.subtle, textTransform: "uppercase", letterSpacing: ".06em" }}>{t.position}</p>
+          <p style={{ margin: "2px 0 0", fontSize: 40, fontWeight: 700, color: COLORS.blue, lineHeight: 1.1 }}>#{result.position}</p>
+          {result.rankingUrl && (
+            <p style={{ margin: "8px 0 0", fontSize: 14, color: COLORS.black, overflowWrap: "anywhere" }}>
+              <strong>{t.rankingUrl}:</strong>{" "}
+              <a href={result.rankingUrl} target="_blank" rel="noopener noreferrer" style={{ color: COLORS.green }}>
+                {result.rankingUrl.replace(/^https?:\/\//, "")}
+              </a>
+            </p>
+          )}
+        </>
+      ) : (
+        <p style={{ margin: "8px 0 0", fontSize: 16, fontWeight: 600, color: COLORS.black }}>
+          {t.noMatch.replace("{n}", String(result.resultsScanned))}
+        </p>
+      )}
+      <div style={{ marginTop: 16 }}>
+        <TrackKeyword domain={domain} keyword={keyword} country={result.country} device={result.device} label={`${t.save} →`} note={t.trialTerms} />
+      </div>
+      <p style={{ margin: "4px 0 0", fontSize: 13.5, display: "flex", gap: 16, flexWrap: "wrap" }}>
+        <button type="button" onClick={onReset} style={{ background: "none", border: "none", color: COLORS.blue, cursor: "pointer", fontSize: 13.5, fontWeight: 600, textDecoration: "underline", fontFamily: "inherit", padding: 0 }}>
+          {t.another}
+        </button>
+        <a href="#faq" style={{ color: COLORS.blue, fontWeight: 600 }}>{t.troubleshoot}</a>
+      </p>
+    </div>
+  );
+}
+
+/** Under a live /serp-checker result: tracking is offered only here, after the result. */
+function CheckerFooter({ phase, onReset }: { phase: DonePhase; onReset: () => void }) {
+  const { keyword, domain, result } = phase;
+  return (
+    <>
+      <MapsSuggestion keyword={keyword} domain={domain || "your site"} country={result.country} />
+      {domain ? (
+        // Keyword, website, country and device go to sign-up only when the visitor clicks.
+        <TrackKeyword domain={domain} keyword={keyword} country={result.country} device={result.device} />
+      ) : (
+        <p style={{ margin: "0 0 12px" }}>
+          <a
+            href="/rank-tracker"
+            onClick={() => track("serp_tracker_click", { placement: "result" })}
+            style={{ color: COLORS.blue, fontWeight: 600, fontSize: 15 }}
+          >
+            Track this keyword →
+          </a>
+        </p>
+      )}
+      <p style={{ margin: 0, fontSize: 13.5, color: COLORS.gray }}>
+        <a href="/website-ranking-checker" style={{ color: COLORS.blue, fontWeight: 600 }}>Find the position of one website</a>.{" "}
+        Want a broader look at the sites above you? Open{" "}
+        <a href="/competitor-analysis" style={{ color: COLORS.blue, fontWeight: 600 }}>Competitor Analysis</a>.{" "}
+        <button
+          type="button"
+          onClick={onReset}
+          style={{ background: "none", border: "none", color: COLORS.blue, cursor: "pointer", fontSize: 13.5, fontWeight: 600, textDecoration: "underline", fontFamily: "inherit", padding: 0 }}
+        >
+          Check another keyword
+        </button>
+      </p>
+    </>
   );
 }
 

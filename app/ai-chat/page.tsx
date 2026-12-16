@@ -1,31 +1,56 @@
 import type { Metadata } from "next";
-import { AiChatLanding, faq } from "@/components/ai-chat/AiChatLanding";
+import { WebsiteChatbotPage, WEBSITE_FAQ } from "@/components/ai-chat/WebsiteChatbotPage";
 import { demoSettings } from "@/components/ai-chat/config";
+import { plainText } from "@/components/site/RichText";
 import { withSeoMeta } from "@/lib/seoMeta";
 
 // freeserp.com/ai-chat: the organic page (indexed). Its demos read the visitor's homepage.
+// The ad lander /ai-chat/<code> still renders AiChatLanding.
 
 const PAGE_URL = "https://freeserp.com/ai-chat";
-const TITLE = "AI Chatbot for Your Website: Try It Free | FreeSERP";
-const DESCRIPTION = "Turn your website into an AI chatbot that answers customers day and night. Enter your website address and try a free demo in minutes, no sign-up.";
+const TITLE = "Free Demo: AI Chatbot for Website FAQs & Prices | FreeSERP";
+const DESCRIPTION =
+  "Add an AI chatbot to your website that checks prices against your pages and flags missing answers. Try a free homepage demo with no sign-up or credit card.";
 
 export const revalidate = 300;
 
-// The visible FAQ on this page (the organic one reads only the homepage, so fullSite is false).
+// The $0 offer covers only the homepage demo; the visible breadcrumb is Home › Website AI Chatbot.
+const GRAPH_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${PAGE_URL}#demo`,
+      name: "FreeSERP Website AI Chatbot Demo",
+      url: `${PAGE_URL}#demo`,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web browser",
+      offers: { "@type": "Offer", name: "Homepage demo only", price: 0, priceCurrency: "USD", url: `${PAGE_URL}#pricing` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://freeserp.com/" },
+        { "@type": "ListItem", position: 2, name: "Website AI Chatbot", item: PAGE_URL },
+      ],
+    },
+  ],
+};
+
 const FAQ_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faq(false).map((f) => ({
+  mainEntity: WEBSITE_FAQ.map((f) => ({
     "@type": "Question",
     name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
+    acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
   })),
 };
 
 const baseMetadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: "ai chatbot for website, free website chatbot, ai customer support chatbot, chatbot builder, whatsapp chatbot",
+  keywords: "ai chatbot for website, chatbot for website, website chatbot, free chatbot for website, add ai chatbot to website, chatbot for wordpress website",
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
   openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE_URL, siteName: "FreeSERP", type: "website" },
@@ -37,11 +62,12 @@ export async function generateMetadata() {
 }
 
 export default async function AiChatPage() {
-  const { open, categories } = await demoSettings();
+  const { open } = await demoSettings();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(GRAPH_SCHEMA) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
-      <AiChatLanding open={open} categories={categories} />
+      <WebsiteChatbotPage open={open} />
     </>
   );
 }

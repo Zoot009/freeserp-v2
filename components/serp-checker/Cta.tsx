@@ -3,11 +3,10 @@
 import { Reveal } from "@/components/site/Reveal";
 import { SparkleIcon } from "@/components/site/icons";
 import { COLORS } from "@/components/site/constants";
-import { useAppUrl } from "@/lib/useAppUrl";
 import { pushDataLayer } from "@/lib/gtm";
+import { track } from "@/lib/analytics";
 
 export function Cta() {
-  const appUrl = useAppUrl();
   return (
     <section style={{ padding: "100px 0 80px" }}>
       <div
@@ -52,7 +51,7 @@ export function Cta() {
               margin: "0 0 20px",
             }}
           >
-            Start checking your rankings
+            Check your Google SERP now
           </h2>
           <p
             style={{
@@ -64,16 +63,18 @@ export function Cta() {
               opacity: 0.92,
             }}
           >
-            Enter your domain, your keyword, your country, and your device. Click Check
-            Rankings — you&apos;ll see your real Google position in under 10 seconds.
+            Enter a keyword, choose your country and device, and see which pages rank. Add your
+            domain to find your position.
           </p>
           <div style={{ display: "inline-flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
             <a
-              href="#"
+              href="#checker"
               onClick={(e) => {
+                // Back to the form with the keyword field focused; no search runs.
                 e.preventDefault();
                 pushDataLayer({ event: "cta_click" });
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                document.getElementById("checker")?.scrollIntoView({ behavior: "smooth" });
+                document.getElementById("checker-keyword")?.focus({ preventScroll: true });
               }}
               className="fs-btn"
               style={{
@@ -86,11 +87,14 @@ export function Cta() {
                 fontWeight: 600,
               }}
             >
-              Check My Rankings →
+              Check Google SERP
             </a>
             <a
-              href={appUrl("/signup")}
-              onClick={() => pushDataLayer({ event: "cta_click" })}
+              href="/rank-tracker"
+              onClick={() => {
+                pushDataLayer({ event: "cta_click" });
+                track("serp_tracker_click", { placement: "cta" });
+              }}
               className="fs-btn"
               style={{
                 display: "inline-block",
@@ -103,7 +107,7 @@ export function Cta() {
                 backdropFilter: "blur(8px)",
               }}
             >
-              Sign Up Free
+              Track rankings over time
             </a>
           </div>
         </Reveal>

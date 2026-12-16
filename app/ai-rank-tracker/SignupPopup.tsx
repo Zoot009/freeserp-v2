@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { Cta } from "./Cta";
 import { PlatformMark, type PlatformId } from "./PlatformMarks";
@@ -26,10 +26,11 @@ import { trackLanding } from "@/components/landing/track";
  * chance, and every access is wrapped because Safari's private mode throws on
  * it rather than returning null.
  *
- * It is not a focus trap. A trap belongs on a dialog a visitor must answer;
- * this one has an Escape key, a close button and a backdrop that all do the
- * same thing, and locking the page behind it would cost more clicks than it
- * wins.
+ * It shows at most once a session: it is marked seen the moment it opens, so
+ * scrolling on, coming back from the sample report or opening an FAQ never
+ * brings it back. While open, Tab stays inside the card; closing it (Escape,
+ * the close button or the backdrop) returns focus to where it was. ads.css
+ * hides it in print.
  */
 
 /** How far down the page the visitor gets before the offer is worth showing. */
@@ -45,6 +46,8 @@ const MARKS: PlatformId[] = ["chat_gpt", "claude", "gemini", "perplexity"];
 
 export function SignupPopup() {
   const [open, setOpen] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const returnTo = useRef<HTMLElement | null>(null);
 
   // `reason` separates "closed it deliberately" from "pressed escape" from
   // "clicked the backdrop" in the admin funnel — the popup's own dismiss
@@ -52,11 +55,7 @@ export function SignupPopup() {
   const dismiss = useCallback((reason: string) => {
     setOpen(false);
     trackLanding("signup_popup_dismiss", { reason, page: PAGE });
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      /* private mode — the popup simply shows again next load */
-    }
+    returnTo.current?.focus();
   }, []);
 
   useEffect(() => {
@@ -80,6 +79,12 @@ export function SignupPopup() {
 
       fired = true;
       window.removeEventListener("scroll", onScroll);
+      try {
+        sessionStorage.setItem(SEEN_KEY, "1");
+      } catch {
+        /* private mode — the popup simply shows again next load */
+      }
+      returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
       // Without this the admin sees popup CTA clicks with no impressions behind
       // them, so the popup's conversion rate is unmeasurable.
@@ -108,8 +113,20 @@ export function SignupPopup() {
 
   useEffect(() => {
     if (!open) return;
+    cardRef.current?.querySelector<HTMLElement>("button")?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") dismiss("escape");
+      if (e.key === "Escape") return dismiss("escape");
+      if (e.key !== "Tab" || !cardRef.current) return;
+      const items = [...cardRef.current.querySelectorAll<HTMLElement>("a[href], button")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -126,7 +143,7 @@ export function SignupPopup() {
     >
       <button type="button" className="airt-popup-backdrop" aria-label="Close" onClick={() => dismiss("backdrop")} />
 
-      <div className="airt-popup-card">
+      <div className="airt-popup-card" ref={cardRef}>
         <button type="button" className="airt-popup-x" onClick={() => dismiss("close_button")} aria-label="Close">
           <X className="h-4 w-4" strokeWidth={2.2} />
         </button>
@@ -145,10 +162,10 @@ export function SignupPopup() {
 
         <p className="airt-popup-body">
           Ask ChatGPT, Claude, Gemini and Perplexity what your buyers ask — and see who they
-          answer with. On any paid plan <b>from $9/month</b>.
+          answer with. AI tracking is on paid plans — <b>Starter is $9/month</b>.
         </p>
 
-        <Cta placement="timed_popup" label="Get Started" className="mt-7 w-full" />
+        <Cta placement="timed_popup" label="Set up paid tracking" className="mt-7 w-full" />
       </div>
     </div>
   );

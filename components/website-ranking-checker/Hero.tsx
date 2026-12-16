@@ -1,11 +1,11 @@
 import { Reveal } from "@/components/site/Reveal";
 import { SerpForm } from "@/components/serp-checker/SerpForm";
-import { HeroReportButton } from "@/components/site/HeroReportButton";
-import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
+import { SPEC_STRIP } from "./data";
 
 export function Hero() {
   return (
     <header
+      id="check"
       className="fs-serp-hero"
       style={{
         minHeight: "100vh",
@@ -18,6 +18,7 @@ export function Hero() {
         backgroundSize: "cover",
         backgroundPosition: "center",
         position: "relative",
+        scrollMarginTop: 60,
       }}
     >
       <div
@@ -35,7 +36,7 @@ export function Hero() {
               margin: 0,
             }}
           >
-            Website Ranking Checker: Where Does Your Site Rank on Google?
+            Free Website Ranking Checker
           </h1>
           <p
             style={{
@@ -49,15 +50,40 @@ export function Hero() {
               opacity: 0.92,
             }}
           >
-            See where your website really ranks on Google for any keyword — in any country, on desktop or mobile. Get your exact position, the page that ranks, and who sits above you. Free, no signup.
+            Find your Google position, the page that ranks and the sites above you. Choose a country and check mobile or desktop results. No sign-up required.
           </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <SerpForm />
-          <div style={{ marginTop: 24 }}>
-            <HeroReportButton href={SAMPLE_REPORTS.rank.href} />
-          </div>
+          <SerpForm
+            variant="website"
+            submitLabel="Check my website ranking"
+            labels={{
+              keywordPlaceholder: "e.g. waterproof rain jacket",
+              keywordHint: "One keyword per check. Results are for one country and one device.",
+              keywordIsUrl: "That's a website. Put it under Your website, and here type what people search for, e.g. “waterproof rain jacket”.",
+              keywordRequired: "Enter a keyword to check, e.g. “waterproof rain jacket”.",
+            }}
+          />
+          {/* Specification strip directly below the form. */}
+          <ul
+            style={{
+              listStyle: "none",
+              padding: 0,
+              margin: "24px auto 0",
+              maxWidth: 920,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              gap: 10,
+            }}
+          >
+            {SPEC_STRIP.map((f) => (
+              <li key={f.value} style={{ background: "rgba(255,255,255,.94)", borderRadius: 12, padding: "12px 14px", textAlign: "left" }}>
+                <div style={{ fontSize: 17, fontWeight: 700, color: "#0454ff" }}>{f.value}</div>
+                <div style={{ fontSize: 13, color: "#3d3d3d" }}>{f.label}</div>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </header>

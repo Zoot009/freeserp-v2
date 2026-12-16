@@ -18,14 +18,12 @@ import {
   Landmark,
   Layers,
   MapPin,
-  Star,
   Store,
   Target,
   Users,
   Wallet,
 } from "lucide-react";
 import { LogoMark } from "@/components/landing/ui/Logo";
-import { TESTIMONIALS } from "@/components/home/data";
 import { CREDIT_PLANS } from "@/app/pricing/PricingPlans";
 import { Cta } from "./Cta";
 import { PLATFORMS } from "./PlatformMarks";
@@ -76,11 +74,12 @@ const inter = Inter({
   display: "swap",
 });
 
+const TITLE = "SEO Tracking Software – Free Google Rank Checks | FreeSERP";
 const META_DESCRIPTION =
-  "SEO tracking in one dashboard: daily Google rankings in 69 countries, Map Pack grids, YouTube and ChatGPT visibility, beside Search Console clicks. Start free, no card.";
+  "Track Google rankings in 69 countries. Connect Search Console and GA4 on paid plans. Try manual Google checks free for three months. No card required.";
 
 const baseMetadata: Metadata = {
-  title: "SEO Tracking Software for Google, Maps & AI – Free | FreeSERP",
+  title: TITLE,
   description: META_DESCRIPTION,
   keywords: [
     "SEO tracking",
@@ -103,7 +102,7 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical: "/tracking-suite" },
   openGraph: {
-    title: "SEO tracking software for Google, Maps, YouTube and AI",
+    title: TITLE,
     description: META_DESCRIPTION,
     url: "/tracking-suite",
     siteName: "FreeSERP",
@@ -111,7 +110,7 @@ const baseMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SEO tracking software for Google, Maps, YouTube and AI",
+    title: TITLE,
     description: META_DESCRIPTION,
   },
 };
@@ -183,7 +182,7 @@ const HERO_SHOT: Shot = {
   src: "/shots/hero-keywords.png",
   width: 2880,
   height: 1440,
-  alt: "The FreeSERP dashboard: 128 keywords tracked with average position, top-3 and top-10 counts, rankings improved, competitors, and the keyword table",
+  alt: "Example FreeSERP keywords dashboard from a demo workspace with invented data: keywords tracked with average position, top-3 and top-10 counts, and the keyword table",
 };
 
 const SUPPORTING_SHOTS: (Shot & { caption: string })[] = [
@@ -220,9 +219,9 @@ const TRACKERS: Tracker[] = [
     key: "google",
     kicker: "Google Rank Tracker",
     title: "Know Your Google Position and Stay Ahead of Your Competitors",
-    body: "Position is the number every other SEO metric hangs on. FreeSERP checks it every day on desktop and mobile, so a change in clicks can be traced to the ranking that caused it.",
+    body: "Position is the number every other SEO metric hangs on. FreeSERP checks it on desktop and mobile, so you can compare a change in clicks with the ranking beside it.",
     points: [
-      "Automated daily checks across your whole keyword set",
+      "Automated daily checks on paid plans; manual checks on the free trial",
       "69 countries, city-level targeting, desktop and mobile",
       "Day-over-day movement, plus Top 3, 4–10, 11–20 and 21–100 bands",
       "Search Console clicks and impressions beside every position",
@@ -248,7 +247,7 @@ const TRACKERS: Tracker[] = [
     key: "youtube",
     kicker: "YouTube Rank Tracker",
     title: "Track video rankings the way you track pages",
-    body: "YouTube is the second-largest search engine and almost nobody tracks it. Point FreeSERP at a video or a channel, give it your keywords, and it reports the position the same way it reports Google.",
+    body: "Point FreeSERP at a video or a channel, give it your keywords, and it reports the YouTube position the same way it reports Google — a separate search surface, tracked on its own.",
     points: [
       "Track any video or whole channel against your keyword set",
       "Daily positions with the same day-over-day deltas",
@@ -262,7 +261,7 @@ const TRACKERS: Tracker[] = [
     key: "ai",
     kicker: "AI Visibility Tracker",
     title: "Find Out How Visible Your Brand Is Across AI Search",
-    body: "A growing share of buying decisions never touches a blue link. FreeSERP runs your prompts against ChatGPT, Gemini, Perplexity and Claude on a schedule, then scores how often you are named, cited, and how early in the answer you appear.",
+    body: "FreeSERP runs your prompts against ChatGPT, Gemini, Perplexity and Claude on a schedule, then scores how often you are named, how often you are linked, and how early in the answer you appear. This is separate from AI Overviews on Google's results page.",
     points: [
       "ChatGPT, Gemini, Perplexity and Claude, run on a schedule",
       "Mention rate, citation rate and prominence in the answer",
@@ -275,51 +274,51 @@ const TRACKERS: Tracker[] = [
 ];
 
 const STATS = [
-  { value: "5+", label: "trackers on one credit balance" },
+  { value: "4", label: "tracking views on one credit balance" },
   { value: "69", label: "countries and all device types" },
   // serp/adaptiveDepth.ts: MAX_DEPTH 100 on a full check; routine checks may read less.
   { value: "100", label: "results deep on a full rank check" },
-  { value: "100", label: "free credits a month for 3 months" },
+  { value: "100", label: "free credits a month for 3 months, Google only" },
 ];
 
 const PERSONAS = [
   {
     icon: Building2,
     title: "Agencies",
-    text: "One dashboard per client, daily updates, and CSV or PDF exports that drop straight into the monthly report. No per-seat pricing.",
+    text: "Report monthly: a project per client, scheduled checks, and CSV or PDF rank exports for the client report.",
   },
   {
     icon: MapPin,
     title: "Local businesses",
-    text: "Find out where in your service area you actually show up in the Map Pack — and which competitor is holding the corners you lose.",
+    text: "Compare map grids: where in your service area you show up in the Map Pack, and which competitor holds the points you lose.",
   },
   {
     icon: Users,
     title: "In-house SEO and creators",
-    text: "Google, YouTube and AI answers side by side, so you can prove which channel moved and defend the budget behind it.",
+    text: "Monitor videos, search and AI answers side by side, and see which channel moved.",
   },
   {
     icon: Store,
     title: "Business owners",
-    text: "See where you stand without hiring anyone to read it for you. Open the dashboard, read the position, and know whether last month's work paid.",
+    text: "Check leads: compare positions and clicks with the visits and enquiries they bring in.",
   },
   {
     icon: Briefcase,
     title: "Freelancers",
-    text: "Track every client you have taken on from one balance, on a plan that costs less than a single seat of the tools your clients expect you to own.",
+    text: "Manage client projects from one credit balance. Individual plans have one login.",
   },
   {
     icon: Landmark,
     title: "Corporate firms",
-    text: "Multiple brands, regions and domains as separate projects, each with its own keyword set and its own history, all reporting into one account.",
+    text: "Compare regions: brands, markets and domains as separate projects, each with its own keyword set and history.",
   },
 ];
 
 const BENEFITS = [
   {
     icon: Wallet,
-    title: "One balance, every tool",
-    text: "Credits are shared. On any paid plan, spend them on rank checks, map grids, audits or keyword research — no tool is reserved for a higher tier.",
+    title: "One balance across tools",
+    text: "Credits are shared. On paid plans, rank checks, map grids, audits and keyword research all spend the same balance.",
   },
   {
     icon: Clock,
@@ -353,8 +352,8 @@ const BENEFITS = [
   },
   {
     icon: Download,
-    title: "Export anything",
-    text: "CSV and PDF export on every table, so the data lives in your stack rather than behind our login.",
+    title: "CSV and PDF exports",
+    text: "Export rank reports as CSV or PDF on paid plans, so the data lives in your stack rather than behind our login.",
   },
   {
     icon: Layers,
@@ -378,18 +377,15 @@ const PAID_POINTS = [
   "Cancel anytime",
 ];
 
-/** The cheapest paid plan, as a price string. From CREDIT_PLANS so it can't drift. */
-const FROM = `$${CREDIT_PLANS[0].price}/month`;
 
 /** Jump links under the hero. Every id here is a section id further down. */
 const TOC = [
-  { href: "#covers", label: "What SEO tracking covers" },
-  { href: "#trackers", label: "The trackers" },
-  { href: "#metrics", label: "SEO metrics to track" },
-  { href: "#setup", label: "Set up in 5 steps" },
-  { href: "#free-tracking", label: "Search Console and GA4" },
+  { href: "#coverage", label: "Coverage" },
+  { href: "#metrics", label: "Metrics" },
+  { href: "#setup", label: "Setup" },
+  { href: "#compare", label: "Compare tools" },
   { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#faq", label: "FAQs" },
 ];
 
 /**
@@ -400,219 +396,224 @@ const TOC = [
  * youtube, llm-tracker PLATFORMS, gsc, ga4 (keyEvents), page-audit (63 rules),
  * competitor-analysis (top-10 pages, backlink COUNTS only).
  */
-const COVERAGE: { title: string; text: React.ReactNode; where: string }[] = [
+const COVERAGE: { title: string; text: React.ReactNode; link: { href: string; label: string } }[] = [
   {
-    title: "Keyword rankings",
+    title: "Keyword positions",
     text: (
       <>
-        Your Google position for each keyword on desktop and mobile, in any of 69 countries and
-        down to a single city, with the history behind it. If positions are all you need, start
+        Compare country, city and device for each keyword on Google, with the history behind it.
+        Bing is a separate engine inside the same rank view. If positions are all you need, start
         with our <Link href="/rank-tracking-tools" className="underline underline-offset-2">rank tracking tools</Link>.
       </>
     ),
-    where: "Google Rank Tracker",
+    link: { href: "/rank-tracker", label: "Check Google rankings" },
   },
   {
-    title: "SERP features and AI Overviews",
-    text: "Each check records which features sit on the results page — AI Overviews, featured snippets, the local pack, People Also Ask, image and video packs, knowledge panels — and flags when one appears or disappears for a tracked keyword.",
-    where: "SERP features in the rank report",
+    title: "SERP features",
+    text: "Check AI Overviews, featured snippets, local packs and related questions on Google's results page. Each check records which features appear and flags when one appears or disappears. A feature on the page doesn't mean your brand was cited in it.",
+    link: { href: "/rank-tracker", label: "See SERP features in the rank report" },
   },
   {
-    title: "Local pack",
-    text: "A geo-grid from 3×3 up to 21×21 around your business shows where in your area you make the Map Pack, scored as ARP, ATRP and SoLV.",
-    where: "Google Maps Tracker",
+    title: "Local SEO tracking",
+    text: "See where your business reaches the top three on a Maps grid — from 3×3 to 21×21 points, at the radius you set around your pin.",
+    link: { href: "/google-maps-rank-tracker", label: "Explore a Maps grid" },
   },
   {
-    title: "Video",
-    text: "Positions for a video or a whole channel against your keywords, with country and language targeting.",
-    where: "YouTube Rank Tracker",
+    title: "Video search",
+    text: "Track a YouTube video or channel by country and language.",
+    link: { href: "/youtube-rank-tracker", label: "Track YouTube" },
   },
   {
-    title: "AI assistants",
-    text: "Your prompts run on a schedule against ChatGPT, Gemini, Perplexity and Claude, scored for mention rate, citation rate and prominence in the answer.",
-    where: "AI Visibility Tracker",
+    title: "AI SEO tracking",
+    text: "See which assistants — ChatGPT, Gemini, Perplexity and Claude — name your brand or cite your pages. This is separate from AI Overviews on Google's results page.",
+    link: { href: "/ai-rank-tracker", label: "Track AI answers" },
   },
   {
     title: "Clicks and impressions",
-    text: "Search Console's clicks, impressions and CTR, sitting next to the tracked position they belong to.",
-    where: "Search Console integration",
+    text: "Use Search Console to find pages with high impressions and few clicks, with clicks and impressions next to the tracked position.",
+    link: { href: "/search-console", label: "Review clicks" },
   },
   {
-    title: "Engagement and conversions",
-    text: "Sessions, engaged sessions and engagement rate from GA4, plus the key events you mark as conversions, so a climb in position can be checked against real visits.",
-    where: "GA4 integration",
+    title: "Visits and leads",
+    text: "Check organic sessions, engagement and key events in GA4, grouped by landing page and period. A conversion can't be assigned to one search query.",
+    link: { href: "#setup", label: "See how to connect your data" },
   },
   {
     title: "Site health",
-    text: "Website Audit runs 63 SEO rules on a real browser crawl, and the Keyword Score Checker reads LCP, CLS and TTFB.",
-    where: "Website Audit and Keyword Score Checker",
+    text: "Review crawl findings and page speed after a release: Website Audit runs 63 SEO rules on a real browser crawl, and the Keyword Score Checker reads LCP, CLS and TTFB.",
+    link: { href: "/site-audit", label: "Run a site audit" },
   },
   {
-    title: "Competitors",
-    text: "The real top 10 for any tracked keyword, with your page and theirs compared side by side.",
-    where: "Competitor analysis",
+    title: "Competitor SEO tracking",
+    text: "Compare your page with competing results for a keyword, check by check.",
+    link: { href: "/competitor-analysis", label: "Compare competing pages" },
   },
   {
-    title: "Backlinks (counts only)",
-    text: "FreeSERP shows backlink counts for a page and the competitors beside it. It is not a running link log: for new-and-lost link alerts, use a dedicated backlink tool.",
-    where: "Competitor analysis",
+    title: "Backlink counts",
+    text: "Compare authority signals in a competitor report at a point in time. It is not a running link log: for new and lost links, use a dedicated backlink tool.",
+    link: { href: "/competitor-analysis", label: "Compare backlink counts" },
   },
 ];
 
-/** "SEO metrics to track" table. Cadences are advice, not product limits. */
-const METRICS: { metric: string; tells: string; where: string; often: string }[] = [
-  {
-    metric: "Keyword rankings",
-    tells: "Where each target keyword sits, by country, city and device",
-    where: "Google Rank Tracker",
-    often: "Daily, checked automatically",
-  },
-  {
-    metric: "Visibility bands (Top 3 / 4–10 / 11–20 / 21–100)",
-    tells: "Whether the whole keyword set is moving, not just one term",
-    where: "Keywords dashboard",
-    often: "Weekly",
-  },
-  {
-    metric: "Impressions",
-    tells: "How often Google showed your pages: reach and demand",
-    where: "Search Console integration",
-    often: "Weekly",
-  },
-  {
-    metric: "Clicks and CTR",
-    tells: "Whether those impressions turn into visits",
-    where: "Search Console integration",
-    often: "Weekly",
-  },
-  {
-    metric: "Organic sessions and engagement rate",
-    tells: "What visitors do once they land",
-    where: "GA4 integration",
-    often: "Weekly",
-  },
-  {
-    metric: "Conversions (GA4 key events)",
-    tells: "Whether search traffic turns into leads or sales: the ROI number",
-    where: "GA4 integration",
-    often: "Monthly",
-  },
-  {
-    metric: "Core Web Vitals (LCP, CLS) and TTFB",
-    tells: "Whether page speed is holding rankings back",
-    where: "Keyword Score Checker; Website Audit for the 63 SEO rules",
-    often: "Monthly, and after releases",
-  },
-  {
-    metric: "SERP features",
-    tells: "Which features (AI Overviews, snippets, local pack) show for your keywords",
-    where: "SERP features in the rank report",
-    often: "With each rank check",
-  },
-  {
-    metric: "Map Pack SoLV",
-    tells: "The share of grid points where you are in the local top 3",
-    where: "Google Maps Tracker",
-    often: "Weekly or monthly",
-  },
-  {
-    metric: "AI mention rate",
-    tells: "How often ChatGPT, Gemini, Perplexity and Claude name you",
-    where: "AI Visibility Tracker",
-    often: "Weekly",
-  },
-  {
-    metric: "Backlinks",
-    tells: "Authority compared with the pages above you",
-    where: "Backlink counts in competitor analysis (counts, not a link log)",
-    often: "Monthly",
-  },
+/** "SEO tracking metrics" table: source and review rhythm, then the next action. Cadences are advice, not product limits. */
+const METRICS: { metric: string; source: string; next: string }[] = [
+  { metric: "Position and bands", source: "Rank tracker · daily / weekly", next: "Compare the same keyword set, device and market. Bands: top 3, 4–10, 11–20, 21–100 and unranked." },
+  { metric: "SERP features", source: "Rank report · each check", next: "Look for a new AI Overview, local pack or featured result." },
+  { metric: "Impressions, clicks, CTR", source: "Search Console · weekly", next: "Check high-impression pages with declining click rates. CTR = clicks ÷ impressions." },
+  { metric: "Sessions and engagement", source: "GA4 · weekly", next: "Compare organic landing pages and review device changes." },
+  { metric: "Key events", source: "GA4 · monthly", next: "Verify lead events and compare business value with costs." },
+  { metric: "Map Pack share", source: "Maps · weekly", next: "Keep the same grid and radius. Share = top-three points ÷ measured grid points. Inspect weak locations." },
+  { metric: "Video position", source: "YouTube · weekly", next: "Review the same video, query, country and language." },
+  { metric: "Mentions and citations", source: "AI tracker · weekly", next: "Read the answers and compare named and linked sources. Rates use valid answers; failed samples are left out." },
+  { metric: "Health and speed", source: "Site audit · monthly and after releases", next: "Investigate new issues. Recheck the page after each fix. LCP and CLS as measured, TTFB shown separately." },
+  { metric: "Rival pages and backlinks", source: "Competitor report · monthly", next: "Review who gained position and compare backlink counts." },
 ];
 
-/** "How to set up SEO tracking in 5 steps". Paid-only steps say so. */
+/** "How to track SEO progress in 5 steps". Paid-only steps say so. */
 const SETUP_STEPS: { title: string; text: string }[] = [
   {
-    title: "Record a baseline",
-    text: "Before you change anything, note today's positions for the keywords that matter, Search Console clicks and GA4 sessions. Every later result is measured against this.",
+    title: "Set a baseline",
+    text: "Pick a goal. Save 28 days of search clicks, visits and leads where available. Record the starting positions.",
   },
   {
-    title: "Add a project and keywords",
-    text: "Create a project for the domain and add keywords with the country, city and device (desktop or mobile) your buyers search from.",
+    title: "Create a project",
+    text: "Add your domain and keywords. Choose the search location and device, then run the first check.",
   },
   {
-    title: "Connect Search Console and GA4",
-    text: "Link both so clicks, impressions and engagement sit beside your positions (Search Console needs a paid plan). In GA4, mark your conversions as key events so they show up.",
+    title: "Connect your data",
+    text: "On a paid plan, connect the matching Search Console and GA4 properties. Confirm which events count as leads.",
   },
   {
-    title: "Set the check frequency",
-    text: "Let rankings check themselves daily (automatic checks are a paid feature; the free plan runs manual checks), review traffic weekly, and report monthly or quarterly.",
+    title: "Set a review schedule",
+    text: "Use manual Google checks on the trial or schedule paid checks. Review traffic weekly and key events monthly.",
   },
   {
-    title: "Schedule the report and compare",
-    text: "Have the rank report emailed daily, weekly or monthly, export PDF or CSV when you need a copy, and compare each one against your baseline. Reports and their PDF are on paid plans.",
+    title: "Share the results",
+    text: "Compare like periods. Record changes and agree on one next action. Schedule a paid report or use your own summary.",
+  },
+];
+
+/** "Compare SEO tracking tools by use case" — public prices checked on COMPARE_DATE. */
+const COMPARE_DATE = "December 16, 2026";
+const STARTER = CREDIT_PLANS[0];
+const TOOL_ROWS: { name: string; href: string; fit: string; get: string; price: string }[] = [
+  {
+    name: "Google Search Console and GA4",
+    href: "https://search.google.com/search-console/about",
+    fit: "Measuring search demand, site traffic and lead events on your own website.",
+    get: "Queries, clicks, impressions, organic sessions and configured key events. Use Search Console to check indexing.",
+    price: "Free standard tools. Pair with a rank tracker for repeatable city and device checks or competitor monitoring.",
+  },
+  {
+    name: "FreeSERP Starter",
+    href: "/pricing",
+    fit: "Teams using Google, Maps grids, YouTube and four AI assistants on one balance.",
+    get: `${STARTER.credits} credits per month. Compare ranks with connected data. Choose how often to spend credits on each channel.`,
+    price: `$${STARTER.price}/mo billed monthly, or $${STARTER.annual * 12}/year billed annually. ${STARTER.credits / 5} single-keyword Google checks if used only for that.`,
+  },
+  {
+    name: "Semrush SEO",
+    href: "https://www.semrush.com/pricing/seo/",
+    fit: "Broader keyword research and competitor analysis alongside daily position tracking.",
+    get: "The entry SEO plan lists 500 tracked keywords. Compare the add-ons needed for local and AI use cases.",
+    price: "Listed at $139.95 monthly or $117.33/mo billed annually. Different limits make a direct cost-per-keyword claim misleading.",
+  },
+  {
+    name: "Ahrefs Lite",
+    href: "https://ahrefs.com/pricing",
+    fit: "Teams combining backlink and site research with scheduled rank checks.",
+    get: "The plan comparison lists 750 tracked keywords with weekly updates. Check costs for other update intervals.",
+    price: "Listed at $129/mo. Compare the actual tracking cadence, markets and allowance before choosing a plan.",
+  },
+  {
+    name: "AgencyAnalytics",
+    href: "https://agencyanalytics.com/pricing",
+    fit: "Agencies prioritizing client dashboards and branded reporting.",
+    get: "Look at white-label workflows, data integrations and report delivery. Compare with FreeSERP's custom team plan.",
+    price: "Check current pricing for a matching client count.",
   },
 ];
 
 const FAQS = [
   {
     q: "What is SEO tracking?",
-    a: "Watching the numbers that show whether your search work is paying off — where you rank, how often you appear, how many people click, what they do next, and how healthy the site is — over time, against the goals the business actually cares about. Tracked consistently, those numbers tell you what to keep doing and give you something concrete to show a client or a boss.",
+    a: "SEO tracking follows changes in search visibility, site visits and business outcomes over time. It helps you see which landing pages attract relevant traffic and where you might improve them.",
+  },
+  {
+    q: "How do you track SEO?",
+    a: "Choose a goal and record your starting results. Track the same queries, locations and devices, then review clicks in Search Console and organic sessions and leads in GA4. Compare equal periods after a change.",
   },
   {
     q: "Which SEO metrics should I track?",
-    a: "Rankings, visibility, impressions, clicks and CTR, engagement, conversions, site health and SERP features — the metrics table on this page shows where each lives in FreeSERP and how often to check it. Backlinks matter too, but FreeSERP shows backlink counts for a page and its competitors, not a running link log.",
+    a: "Start with positions, impressions, clicks, click-through rate, organic sessions and the key events that matter to your business. Add site health, local visibility or AI citations when they support your goal.",
+  },
+  {
+    q: "What software should I use for SEO?",
+    a: "Search Console and GA4 are useful starting points for your own site. Add a tracker for scheduled keyword checks, local Maps results, YouTube or AI answers. Compare the cost at your actual check frequency.",
   },
   {
     q: "What should I look for in SEO tracking software?",
-    a: `Which engines it covers (Google only, or also Maps, YouTube and AI assistants), desktop and mobile, city-level targeting, rank history, alerts when positions or SERP features change, a view of the competitors above you, CSV and PDF export, and the price per keyword. FreeSERP covers all of these on one credit balance, from ${FROM}.`,
+    a: "Check location and device options, ranking history, SERP features, alert rules, competitor views and data exports. For client work, check report branding, user access and limits on scheduled delivery.",
   },
   {
     q: "How accurate is SEO tracking?",
-    a: "FreeSERP reads a live, non-personalised Google results page for the country, city and device you set — up to the top 100 results on a full check — and shows the competing pages from the same check. A search in your own browser is personalised by history and location, so it will often differ. Search Console's average position blends every device and location into one number, so read it as a trend rather than a rank.",
+    a: "Each check captures one result set for a time, location and device. A personal search may differ. Search Console averages your top result across impressions in the selected segment. Compare matching settings and trends.",
   },
   {
-    q: "Can I track AI Overviews and SERP features?",
-    a: "Yes. Every rank check records which SERP features appear for the keyword — AI Overviews, featured snippets, the local pack, People Also Ask, image and video packs and knowledge panels — and flags when one appears or disappears. For answers inside ChatGPT, Gemini, Perplexity and Claude, the AI Visibility Tracker scores how often you are mentioned and cited.",
+    q: "What is a good SEO tracking cycle?",
+    a: "Check priority positions daily if the budget allows, review clicks and engagement weekly, and report outcomes monthly or quarterly. Recheck site health after major releases and allow time for trends to emerge.",
   },
   {
-    q: "Can I white-label SEO tracking reports for clients?",
-    a: "Not on the self-serve plans. They include the rank report, PDF and CSV export, and scheduled email digests. White-labelled client reports are offered on a custom team plan for agencies — see Teams on the pricing page or email support@freeserp.com.",
+    q: "How do I measure SEO ROI?",
+    a: "Compare attributable gross profit with SEO costs. Subtract the cost from the profit, divide by the cost and multiply by 100. If you have only leads, report them separately or label any estimated lead value and assumptions.",
   },
   {
-    q: "How do I prove SEO ROI to stakeholders?",
-    a: "Record a baseline before you change anything, then compare the same metrics afterwards: positions for the keywords that matter, clicks and impressions from Search Console, and visits from GA4. Tie the movement to a goal such as leads or sales, and send it as a report people can open without logging in — every table on FreeSERP exports to CSV or PDF.",
+    q: "Can ChatGPT do my SEO?",
+    a: "It can help organize keywords, interpret a report you share and draft ideas for a page. Check suggestions against actual search results, analytics and a site crawl before publishing changes.",
   },
   {
-    q: "Does FreeSERP replace Google Search Console and GA4?",
-    a: "No — it reads from them. Connect both and their clicks, impressions, CTR, sessions and engagement sit in the same account as your tracked positions. Search Console is still the place to manage indexing and coverage; FreeSERP adds the daily rank checks, Maps, YouTube and AI tracking that neither of them does.",
+    q: "Is SEO still useful in 2026?",
+    a: "Yes. Search results, Maps, videos and AI answers can all help people find a business. Check which channels send qualified visits, leads or sales. A better rank alone does not establish business value.",
   },
   {
-    q: "What's a good SEO tracking cycle?",
-    a: "Let rankings check themselves daily so you catch sudden drops, review traffic and engagement weekly, and report monthly or quarterly. SEO moves slowly, so judge the trend over several weeks rather than any single day's position.",
+    q: "Does FreeSERP replace Search Console and GA4?",
+    a: "They work together. Google’s dashboards provide clicks, site engagement and key events. FreeSERP adds repeatable position checks and competitor views. Use Search Console directly for indexing and coverage.",
   },
   {
-    q: "What do I get on the free plan?",
-    a: `100 credits a month for your first 3 months, with no credit card. They cover Google rank tracking — projects, keywords, manual checks and rank history. Maps, YouTube and AI tracking unlock on any paid plan (from ${FROM}).`,
+    q: "Can I get alerts when my rankings change?",
+    a: "On paid plans, Rank Tracker can email you about sharp keyword movements, a move onto or off page one, or a SERP feature appearing or disappearing. The in-app activity feed shows changes from recurring checks. Check the project’s alert settings.",
   },
   {
-    q: "How do credits work across the four trackers?",
-    a: "Five credits check one keyword on Google or YouTube. A local map grid scan costs 35 to 1,475 credits depending on the grid size you choose, and research tools such as the Keyword Magic Tool and Website Audit draw from the same balance.",
+    q: "Can I track AI Overviews and other SERP features?",
+    a: "The rank report records features such as AI Overviews, featured snippets, local results and People Also Ask. A feature appearing on the results page does not establish that your brand was cited.",
   },
   {
-    q: "Do you really track the Google Map Pack?",
-    a: "Yes. You place a pin, choose a radius and a grid size from 3×3 to 21×21, and we read the local results at every point — then report ARP, ATRP and SoLV plus the competing businesses at each point.",
+    q: "How does local SEO tracking work?",
+    a: "Choose a business, radius and grid size from 3×3 to 21×21. View rank at each point. Share of local voice shows the percentage of grid points where your business appears in the top three.",
   },
   {
-    q: "Which AI assistants does the AI tracker cover?",
-    a: "ChatGPT, Gemini, Perplexity and Claude. You supply the prompts your buyers would actually type, and we score how often you are mentioned, how often you are cited, and who gets named instead.",
+    q: "Which AI assistants does FreeSERP track?",
+    a: "Compare responses from ChatGPT, Gemini, Perplexity and Claude. Mention rate shows how often a brand appears. Citation rate shows how often a source links to it. Review the saved answers for context.",
   },
   {
-    q: "Can I track Google and YouTube for the same brand?",
-    a: "Yes. YouTube projects sit alongside your Google projects in the same account and spend the same credit balance, so nothing needs a second subscription.",
+    q: "Can I track Google and YouTube together?",
+    a: "Paid plans let you track Google keywords and YouTube videos or channels using one credit balance. Review each channel separately because its rankings come from a different search surface.",
+  },
+  {
+    q: "What does the free trial include?",
+    a: "You get 100 credits each month for your first three months of manual Google rank checks and history. One keyword check uses five credits. Scheduled checks, Maps, YouTube and AI tracking require a paid plan.",
+  },
+  {
+    q: "How do credits work across the trackers?",
+    a: "A Google or YouTube keyword check costs 5 credits. Maps scans use 35–1,475 depending on grid size. AI answers use 5–35 each. Review the cost before scheduling.",
+  },
+  {
+    q: "Can I white-label reports for clients?",
+    a: "White-label reports are available on a custom team plan. Standard paid plans include rank reports, PDF and CSV exports and scheduled email summaries. Contact the team about branding and shared access.",
   },
   {
     q: "Do I need a credit card to start?",
-    a: `No. The free plan needs no card and covers Google rank tracking. Paid plans start at ${FROM} and can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.`,
+    a: "No card is required for the three-month Google tracking trial. You can also explore the demo and sample report before signing up. Review the billing interval and amount due before choosing a paid plan.",
   },
 ];
 
@@ -626,55 +627,74 @@ const WRAP = "mx-auto w-full max-w-[1072px] px-5 sm:px-8";
    ══════════════════════════════════════════════════════════════════════════ */
 
 export default function TrackingSuitePage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+  const url = `${SITE}/tracking-suite`;
+  // Offers mirror the visible plan cards (monthly) plus Starter's annual price,
+  // which the comparison quotes. No $0 offer: the free trial covers Google only.
+  const offers = [
+    {
+      "@type": "Offer",
+      name: `${STARTER.label} annual subscription`,
+      price: (STARTER.annual * 12).toFixed(2),
+      priceCurrency: "USD",
+      url: `${SITE}/pricing`,
+      priceSpecification: { "@type": "UnitPriceSpecification", billingDuration: "P1Y", price: (STARTER.annual * 12).toFixed(2), priceCurrency: "USD" },
+    },
+    ...CREDIT_PLANS.map((p) => ({
+      "@type": "Offer",
+      name: `${p.label} monthly subscription`,
+      price: p.price.toFixed(2),
+      priceCurrency: "USD",
+      url: `${SITE}/pricing`,
+      priceSpecification: { "@type": "UnitPriceSpecification", billingDuration: "P1M", price: p.price.toFixed(2), priceCurrency: "USD" },
     })),
-  };
-
-  // Product + breadcrumb, after components/rank-tracker/copy.ts. Prices come
-  // from CREDIT_PLANS. No aggregateRating: there is no review data to back one.
-  const appSchema = {
+  ];
+  const schema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "FreeSERP SEO Tracking Suite",
-    description: META_DESCRIPTION,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: `${SITE}/tracking-suite`,
-    offers: [
-      { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-      ...CREDIT_PLANS.map((p) => ({
-        "@type": "Offer",
-        name: p.label,
-        price: String(p.price),
-        priceCurrency: "USD",
-        description: `${p.credits.toLocaleString("en-US")} credits a month, billed monthly`,
-      })),
-    ],
-  };
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-      { "@type": "ListItem", position: 2, name: "Tracking Suite", item: `${SITE}/tracking-suite` },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: TITLE,
+        description: META_DESCRIPTION,
+        isPartOf: { "@id": `${SITE}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#app` },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${url}#app`,
+        name: "FreeSERP SEO Tracking Software",
+        description: META_DESCRIPTION,
+        url,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        publisher: { "@id": `${SITE}/#organization` },
+        offers,
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "SEO Tracking Software", item: url },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
     ],
   };
 
   return (
     <div className={`ads-scope ${inter.className} w-full overflow-x-hidden`}>
-      {[faqSchema, appSchema, breadcrumbSchema].map((s) => (
-        <script
-          key={s["@type"]}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
-        />
-      ))}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <Nav solid />
 
@@ -690,19 +710,31 @@ export default function TrackingSuitePage() {
             breathe. */}
         <section id="top" className="relative pt-28 pb-6 sm:pt-32">
           <div className={`${WRAP} text-center`}>
-            <span className="ads-tag">Google Search · Google Maps · YouTube · AI search</span>
+            <nav aria-label="Breadcrumb" className="mb-5 text-[13px] text-[var(--muted)]">
+              <ol className="flex flex-wrap items-center justify-center gap-1.5">
+                <li>
+                  <Link href="/" className="hover:underline">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden>›</li>
+                <li aria-current="page" className="text-[var(--ink)]">
+                  SEO Tracking Software
+                </li>
+              </ol>
+            </nav>
+            <span className="ads-tag">Google Search · Maps · YouTube · AI answers</span>
 
             <h1 className="ads-h1 mx-auto mt-6 max-w-[20ch]">
-              SEO tracking software for every ranking that matters
+              SEO tracking software for rankings, traffic and leads
             </h1>
 
-            <p className="ads-lead mx-auto mt-5 max-w-[64ch]">
-              SEO tracking is monitoring the numbers that show whether search work pays off —
-              rankings, SERP features, clicks, impressions, engagement and site health — over
-              time. FreeSERP tracks them in one dashboard across Google, Maps, YouTube and AI
-              assistants, with Search Console clicks beside every position.
+            <p className="ads-lead mx-auto mt-5 max-w-[60ch]">
+              Compare search positions with clicks and visits. Connect Search Console and GA4 on a
+              paid plan to see which landing pages generate leads or sales.
             </p>
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Cta placement="hero" label="Try Google tracking free" />
               <a
                 href={SAMPLE_REPORTS.rank.href}
                 target="_blank"
@@ -712,7 +744,12 @@ export default function TrackingSuitePage() {
                 View sample report
               </a>
             </div>
-
+            <p className="mt-4 text-[13.5px] font-medium">
+              100 credits a month for 3 months · Manual Google checks · No card
+            </p>
+            <p className="mt-1 text-[13px] text-[var(--muted)]">
+              Paid plans add Maps, YouTube, AI tracking and scheduled checks.
+            </p>
           </div>
 
           {/* Every surface FreeSERP tracks, said as marks rather than prose.
@@ -738,6 +775,9 @@ export default function TrackingSuitePage() {
 
           <div className={`${WRAP} mt-8 sm:mt-10`}>
             <div className="mx-auto max-w-[820px]">
+              <p className="mb-3 text-center text-[12.5px] text-[var(--muted)]">
+                Example dashboard from a demo workspace with invented data — not a customer account.
+              </p>
               <Shot
                 src={HERO_SHOT.src}
                 alt={HERO_SHOT.alt}
@@ -750,8 +790,18 @@ export default function TrackingSuitePage() {
             </div>
           </div>
 
-          {/* Table of contents: the page is long enough now to need one. */}
-          <nav aria-label="On this page" className={`${WRAP} mt-10`}>
+          {/* The definition, with the jump links under it. */}
+          <div className={`${WRAP} mt-10`}>
+            <div className="ads-card mx-auto max-w-[760px] p-7 text-left">
+              <h2 className="text-[22px] font-semibold tracking-[-0.02em]">What is SEO tracking?</h2>
+              <p className="mt-2.5 text-[15.5px] leading-[1.6] text-[var(--body)]">
+                SEO tracking measures how your search visibility, traffic and business results change
+                over time. Compare rankings and clicks with visits, leads or sales to decide which pages
+                need work.
+              </p>
+            </div>
+          </div>
+          <nav aria-label="On this page" className={`${WRAP} mt-5`}>
             <ul className="flex flex-wrap justify-center gap-2.5">
               {TOC.map((t) => (
                 <li key={t.href}>
@@ -766,8 +816,9 @@ export default function TrackingSuitePage() {
 
         <DemoSection
           title="Try each tracker before you sign up"
-          sub="One SEO tracking question per tab: where you rank, where on the map you show up, whether your videos are found, and whether AI answers name you."
+          sub="SEO progress first — positions, clicks, visits and leads together — then one tracking question per tab: where you rank, where on the map you show up, whether your videos are found, and whether AI answers name you."
           tabs={[
+            { label: "SEO progress", demo: <SeoProgressPreview /> },
             { label: "Google & Bing", demo: <RankTrackerDemo /> },
             { label: "Google Maps", demo: <GeoGridDemo /> },
             { label: "YouTube", demo: <YouTubeRankDemo /> },
@@ -778,20 +829,20 @@ export default function TrackingSuitePage() {
         {/* ── what SEO tracking covers ─────────────────────────────────────
             The topic, broken into its parts, each tied to the tool that does
             it. Honest about backlinks: counts only. */}
-        <section id="covers" className="scroll-mt-24 py-14 sm:py-20">
+        <section id="coverage" className="scroll-mt-24 py-14 sm:py-20">
           <div className={WRAP}>
-            <SectionHead
-              tag="The topic"
-              title="What SEO tracking covers"
-              sub="SEO tracking is more than a rank check. These are the parts worth measuring, and where each one lives in FreeSERP."
-            />
+            <SectionHead tag="The topic" title="What SEO tracking covers" sub="Choose what you need to measure." />
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2">
               {COVERAGE.map((c) => (
                 <div key={c.title} className="ads-card p-7">
                   <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{c.title}</h3>
                   <p className="mt-2.5 text-[15px] leading-[1.6] text-[var(--body)]">{c.text}</p>
-                  <p className="mt-3 text-[13px] font-medium text-[var(--muted)]">In FreeSERP: {c.where}</p>
+                  <p className="mt-3 text-[13.5px] font-medium">
+                    <Link href={c.link.href} className="underline underline-offset-2">
+                      {c.link.label} →
+                    </Link>
+                  </p>
                 </div>
               ))}
             </div>
@@ -804,7 +855,7 @@ export default function TrackingSuitePage() {
             both decide, in one glance, that the page is written for them. */}
         <section className="py-14 sm:py-20">
           <div className={WRAP}>
-            <SectionHead tag="Who it is for" title="Built for everyone chasing a position" />
+            <SectionHead tag="Who it is for" title="Who uses SEO tracking?" />
 
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {PERSONAS.map((p) => (
@@ -918,12 +969,13 @@ export default function TrackingSuitePage() {
           <div className={WRAP}>
             <SectionHead
               tag="Why FreeSERP"
-              title="SEO metrics to track, side by side"
-              sub="Rankings, visibility, clicks, impressions, engagement and site health together in one place, so you can show what your SEO work is returning. FreeSERP runs recurring checks for you, so you spot what is changing and know where to focus next."
+              title="Tracking SEO performance across your website"
+              sub="Rankings, visibility, clicks, impressions, engagement and site health together in one place. On paid plans, recurring checks run for you, so you spot what is changing and know where to focus next."
             />
 
             <p className="ads-note">
-              Get 100 free credits a month for your first 3 months of Google rank tracking. Unlock every tool from $9/month.
+              Get 100 free credits a month for your first 3 months of Google rank tracking. Paid plans add
+              Maps, YouTube and AI tracking — Starter is ${STARTER.price}/month.
             </p>
 
             <div className="mt-12 space-y-10">
@@ -964,27 +1016,25 @@ export default function TrackingSuitePage() {
           <div className={WRAP}>
             <SectionHead
               tag="Metrics"
-              title="SEO metrics to track (and where to find them)"
-              sub="What each number tells you, where it lives in FreeSERP, and how often it is worth a look."
+              title="SEO tracking metrics"
+              sub="Where each number comes from, how often to review it, and what to check next. A rank check records one search context; Search Console's average position summarizes your top result across impressions. Zero impressions or answers show as no data, not zero."
             />
 
             <div className="ads-card mt-12 overflow-x-auto">
-              <table className="w-full min-w-[720px] border-collapse text-left text-[14px] leading-[1.5]">
+              <table className="w-full min-w-[640px] border-collapse text-left text-[14px] leading-[1.5]">
                 <thead>
                   <tr className="border-b border-[var(--line)] text-[13px] text-[var(--muted)]">
                     <th scope="col" className="px-5 py-4 font-medium">Metric</th>
-                    <th scope="col" className="px-5 py-4 font-medium">What it tells you</th>
-                    <th scope="col" className="px-5 py-4 font-medium">Where it lives in FreeSERP</th>
-                    <th scope="col" className="px-5 py-4 font-medium">How often to check</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Source / review</th>
+                    <th scope="col" className="px-5 py-4 font-medium">What to check next</th>
                   </tr>
                 </thead>
                 <tbody>
                   {METRICS.map((m) => (
                     <tr key={m.metric} className="border-b border-[var(--line)] last:border-0 align-top">
                       <th scope="row" className="px-5 py-4 font-semibold">{m.metric}</th>
-                      <td className="px-5 py-4 text-[var(--body)]">{m.tells}</td>
-                      <td className="px-5 py-4 text-[var(--body)]">{m.where}</td>
-                      <td className="px-5 py-4 text-[var(--body)]">{m.often}</td>
+                      <td className="px-5 py-4 text-[var(--body)]">{m.source}</td>
+                      <td className="px-5 py-4 text-[var(--body)]">{m.next}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -998,14 +1048,14 @@ export default function TrackingSuitePage() {
           <div className={WRAP}>
             <SectionHead
               tag="How to"
-              title="How to set up SEO tracking in 5 steps"
+              title="How to track SEO progress in 5 steps"
               sub="Tracking SEO performance is mostly discipline: a baseline, the same metrics every time, and a fixed rhythm for reading them."
             />
 
             <ol className="mx-auto mt-12 max-w-[760px] space-y-3">
               {SETUP_STEPS.map((s, i) => (
                 <li key={s.title} className="ads-card flex gap-5 p-6">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[15px] font-semibold text-white">
+                  <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[15px] font-semibold text-white">
                     {i + 1}
                   </span>
                   <div>
@@ -1017,7 +1067,7 @@ export default function TrackingSuitePage() {
             </ol>
 
             <div className="mt-8 flex justify-center">
-              <Cta placement="setup_steps" label="Start free" />
+              <Cta placement="setup_steps" label="Try Google tracking free" />
             </div>
           </div>
         </section>
@@ -1029,8 +1079,8 @@ export default function TrackingSuitePage() {
           <div className={WRAP}>
             <SectionHead
               tag="Free tools"
-              title="Free SEO tracking: what Search Console and GA4 do and don't do"
-              sub="Google's own tools are free and authoritative. They are also where most SEO tracking should start — and where it runs out."
+              title="Free SEO tracking with Search Console and GA4"
+              sub="Start with Google's dashboards. Add FreeSERP when you need consistent location checks, competitor comparisons or scheduled reporting."
             />
 
             <div className="mt-12 grid gap-4 lg:grid-cols-3">
@@ -1047,14 +1097,14 @@ export default function TrackingSuitePage() {
                 <ul className="mt-4 space-y-3">
                   <Point>Search Console keeps 16 months of performance history</Point>
                   <Point>Low-volume queries are anonymised and left out of the query table</Point>
-                  <Point>Average position blends every device and location into one number</Point>
+                  <Point>Average position summarizes your top result across impressions; you can filter by country and device, not by a fixed city</Point>
                   <Point>No view of competitors, the Map Pack, YouTube or AI assistants</Point>
                 </ul>
               </div>
               <div className="ads-card p-7">
                 <h3 className="text-[17px] font-semibold tracking-[-0.02em]">What a tracker adds</h3>
                 <ul className="mt-4 space-y-3">
-                  <Point>A position per keyword, country, city and device, checked daily</Point>
+                  <Point>A position per keyword, country, city and device, from a fixed location</Point>
                   <Point>The competing pages above you for each keyword</Point>
                   <Point>Map Pack grids, YouTube rankings and AI answers</Point>
                   <Point>Search Console and GA4 numbers pulled in beside each position</Point>
@@ -1067,48 +1117,52 @@ export default function TrackingSuitePage() {
               <Link href="/search-console" className="underline underline-offset-2">
                 Search Console integration
               </Link>{" "}
-              puts clicks and impressions next to your tracked positions.
+              puts clicks and impressions next to your tracked positions. Clicks and sessions rarely match
+              exactly: a person may click more than once or leave before analytics loads, and query privacy,
+              dates and attribution differ — compare trends by landing page and country.
             </p>
           </div>
         </section>
 
-        {/* ── testimonials ────────────────────────────────────────────────
-            The same three quotes the home page runs, imported rather than
-            re-written: a landing page that invents its own customers is one
-            whose social proof contradicts the site the moment a visitor clicks
-            through. framerusercontent.com is already in next.config's
-            remotePatterns, so next/image can optimize the avatars. */}
-        <section className="pb-14 sm:pb-20">
+        {/* ── tool comparison ──────────────────────────────────────────── */}
+        <section id="compare" className="scroll-mt-24 pb-14 sm:pb-20">
           <div className={WRAP}>
-            <SectionHead tag="Testimonials" title="Results from real customers" />
-
-            <div className="mt-12 grid gap-4 lg:grid-cols-3">
-              {TESTIMONIALS.map((t) => (
-                <figure key={t.name} className="ads-card flex flex-col p-7">
-                  <div className="flex gap-1 text-[#f5a623]" aria-label="Rated 5 out of 5">
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <Star key={s} className="h-3.5 w-3.5" fill="currentColor" strokeWidth={0} />
-                    ))}
-                  </div>
-                  <blockquote className="mt-5 mb-auto text-[15px] leading-[1.6]">
-                    {t.text}
-                  </blockquote>
-                  <figcaption className="mt-7 flex items-center gap-3">
-                    <Image
-                      src={t.img}
-                      alt=""
-                      width={40}
-                      height={40}
-                      className="h-10 w-10 rounded-full object-cover"
-                    />
-                    <span>
-                      <span className="block text-[14px] font-semibold">{t.name}</span>
-                      <span className="block text-[13px] text-[var(--muted)]">{t.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
+            <SectionHead
+              tag="Compare"
+              title="Compare SEO tracking tools by use case"
+              sub={`Public US pricing checked ${COMPARE_DATE}. Pricing and allowances vary by term, region and package.`}
+            />
+            <div className="ads-card mt-12 overflow-x-auto">
+              <table className="w-full min-w-[760px] border-collapse text-left text-[14px] leading-[1.5]">
+                <thead>
+                  <tr className="border-b border-[var(--line)] text-[13px] text-[var(--muted)]">
+                    <th scope="col" className="px-5 py-4 font-medium">Tool or plan</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Best fit</th>
+                    <th scope="col" className="px-5 py-4 font-medium">What you get</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Price and tradeoff · USD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TOOL_ROWS.map((t) => (
+                    <tr key={t.name} className="border-b border-[var(--line)] last:border-0 align-top">
+                      <th scope="row" className="px-5 py-4 font-semibold">
+                        <a
+                          href={t.href}
+                          {...(t.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                          className="underline underline-offset-2"
+                        >
+                          {t.name}
+                        </a>
+                      </th>
+                      <td className="px-5 py-4 text-[var(--body)]">{t.fit}</td>
+                      <td className="px-5 py-4 text-[var(--body)]">{t.get}</td>
+                      <td className="px-5 py-4 text-[var(--body)]">{t.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+            <p className="mt-4 text-center text-[13px] text-[var(--muted)]">FreeSERP publishes this comparison.</p>
           </div>
         </section>
 
@@ -1116,11 +1170,13 @@ export default function TrackingSuitePage() {
             rather than as a rank-tracker feature. */}
         <SampleReport
           {...SAMPLE_REPORTS.rank}
+          downloadOpensReport
           copy={{
             ...SAMPLE_REPORTS.rank.copy,
-            title: "The report to send when someone asks if SEO is working",
+            title: "See a sample rank report",
             description:
-              "Open an example of the rank report FreeSERP builds for a project, filled with example data.",
+              "Open an example of the rank report FreeSERP builds for a project, filled with example data. It covers rankings; the SEO progress view above is a preview with example figures.",
+            download: "Open report to download PDF",
           }}
           spacing="pb-14 sm:pb-20"
         />
@@ -1135,7 +1191,7 @@ export default function TrackingSuitePage() {
             <SectionHead
               tag="Pricing"
               title="Start free. Pay when you outgrow it."
-              sub="Free covers Google rank tracking. Any paid plan unlocks Maps, YouTube and AI tracking — plus audits and keyword research."
+              sub="Try Google rank tracking free for 3 months: 100 credits each month for manual checks — up to 20 keyword checks — with no card. Paid plans add Maps, YouTube, AI tracking, scheduled checks and report exports. Prices below are billed monthly; annual billing and the Lite plan are on the pricing page."
             />
 
             <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -1156,7 +1212,7 @@ export default function TrackingSuitePage() {
                 </ul>
                 <Cta
                   placement="pricing_free"
-                  label="Start for free"
+                  label="Start free Google tracking"
                   size="sm"
                   variant="ghost"
                   arrow={false}
@@ -1178,7 +1234,7 @@ export default function TrackingSuitePage() {
                   <h3 className="text-[15px] font-semibold">{plan.label}</h3>
                   <p className="mt-4 text-[40px] leading-none font-semibold tracking-[-0.03em]">
                     ${plan.price}
-                    <span className="ml-1 text-[14px] font-normal text-[var(--muted)]">/mo</span>
+                    <span className="ml-1 text-[14px] font-normal text-[var(--muted)]">/mo billed monthly</span>
                   </p>
                   <p className="mt-3.5 text-[13.5px] leading-[1.55] text-[var(--body)]">
                     {plan.credits.toLocaleString()} credits — about{" "}
@@ -1203,7 +1259,9 @@ export default function TrackingSuitePage() {
             </div>
 
             <p className="mt-6 text-center text-[13.5px] text-[var(--muted)]">
-              Credits are shared across every tool. Top-ups are available on any paid plan.
+              Credits are shared across every tool: Google or YouTube 5 per keyword, Maps 35–1,475 per scan,
+              AI 5–35 per answer. Top-ups are available on any paid plan. Individual plans have one login;
+              white-label reporting needs a custom team plan.
             </p>
           </div>
         </section>
@@ -1216,7 +1274,7 @@ export default function TrackingSuitePage() {
           <div className={WRAP}>
             <SectionHead
               tag="FAQ"
-              title="Everything you need to know"
+              title="SEO tracking FAQs"
               sub="The questions people ask before they sign up. Anything else — support@freeserp.com."
             />
 
@@ -1246,15 +1304,16 @@ export default function TrackingSuitePage() {
         <div className={WRAP}>
           <div className="ads-on-dark ads-panel bg-[var(--ink)] px-6 py-16 text-center text-white sm:px-12 sm:py-20">
             <LogoMark className="mx-auto h-10 w-10" />
-            <h2 className="ads-h2 mx-auto mt-6 max-w-[16ch]">
-              Every ranking you own, on one screen
-            </h2>
+            <h2 className="ads-h2 mx-auto mt-6 max-w-[16ch]">Start with your Google rankings</h2>
             <p className="mx-auto mt-5 max-w-[54ch] text-[16px] leading-[1.6] text-white/60">
-              Google, Google Maps, YouTube and AI answers. Track Google free with 100 credits a
-              month for 3 months and no card — unlock the rest from $9/month.
+              Run manual Google checks free for three months. Connect traffic data and add Maps, YouTube
+              or AI tracking on a paid plan.
             </p>
-            <div className="mt-8 flex justify-center">
-              <Cta placement="final_cta" />
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Cta placement="final_cta" label="Start free Google tracking" />
+              <Link href="/pricing" className="ads-btn ads-btn-lg ads-btn-ghost">
+                Compare plans
+              </Link>
             </div>
 
             <ul className="mx-auto mt-12 flex max-w-[640px] flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-white/45">
@@ -1283,6 +1342,57 @@ export default function TrackingSuitePage() {
 /* ══════════════════════════════════════════════════════════════════════════
    PIECES
    ══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * The suite's "SEO progress" tab: a static preview with illustrative figures —
+ * not a customer, an integration result or a measurement. Kept as plain
+ * markup (no state) until a real performance export exists.
+ */
+const PROGRESS = [
+  { label: "Top 10 keywords", from: "12", to: "18", source: "Rank checks" },
+  { label: "Google clicks", from: "400", to: "480", source: "Search Console" },
+  { label: "Organic sessions", from: "360", to: "420", source: "GA4" },
+  { label: "Lead form submissions", from: "12", to: "15", source: "GA4 key event" },
+];
+
+function SeoProgressPreview() {
+  return (
+    <div className="ads-card mx-auto max-w-[760px] p-6 text-left sm:p-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h3 className="text-[22px] font-semibold tracking-[-0.02em]">SEO progress</h3>
+        <span className="text-[12px] font-semibold tracking-[0.06em] text-[#3b7a2a] uppercase">
+          Example data · preview
+        </span>
+      </div>
+      <p className="mt-1.5 text-[13.5px] text-[var(--muted)]">
+        28 days vs. previous 28 days · Organic search · US
+      </p>
+      <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+        {PROGRESS.map((p) => (
+          <div key={p.label} className="rounded-[14px] bg-[var(--canvas)] p-4">
+            <dt className="text-[13.5px] font-medium">{p.label}</dt>
+            <dd className="mt-1 text-[24px] font-semibold tracking-[-0.02em]">
+              {p.from} → {p.to}
+            </dd>
+            <dd className="text-[12.5px] text-[var(--muted)]">{p.source}</dd>
+          </div>
+        ))}
+      </dl>
+      <h4 className="mt-6 text-[16px] font-semibold">What changed this month?</h4>
+      <p className="mt-1.5 text-[14.5px] leading-[1.6] text-[var(--body)]">
+        Six more keywords reached the top 10. Organic search led to three more form submissions.
+        Check which landing pages gained clicks, then review the forms on those pages.
+      </p>
+      <p className="mt-4 rounded-[12px] bg-[#eef6e6] px-4 py-3 text-[13.5px] font-medium">
+        Next check · Compare landing pages by device
+      </p>
+      <p className="mt-4 text-[12.5px] text-[var(--muted)]">
+        Illustrative figures — not a customer, an integration result or a measured outcome. Each source
+        keeps its own window and refresh date; unmatched data shows as unavailable.
+      </p>
+    </div>
+  );
+}
 
 function SectionHead({ tag, title, sub }: { tag: string; title: string; sub?: string }) {
   return (

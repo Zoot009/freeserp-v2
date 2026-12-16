@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SampleReport } from "@/components/landing/SampleReport";
 import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
-import Image from "next/image";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import {
@@ -18,15 +17,13 @@ import {
   RefreshCw,
   ShieldCheck,
   Sparkles,
-  Star,
   Users,
   Wallet,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { LogoMark } from "@/components/landing/ui/Logo";
-import { TESTIMONIALS } from "@/components/home/data";
-import { CREDIT_PLANS, FREE_CREDITS, FREE_MONTHS } from "@/app/pricing/PricingPlans";
+import { CREDIT_PLANS, LITE_PLAN } from "@/app/pricing/PricingPlans";
 import { Cta } from "./Cta";
 import { SignupPopup } from "./SignupPopup";
 // Same `.cmpa-` design system as /competitor-analysis, imported rather than
@@ -63,11 +60,12 @@ const inter = Inter({
   display: "swap",
 });
 
-// No free tier for audits yet. Once one exists, switch the title to
-// "Free AEO & GEO Audit Tool – AI Visibility Score | FreeSERP".
-const TITLE = "AEO & GEO Audit Tool: Check If AI Cites Your Site | FreeSERP";
+// Variant A of the page-optimisation handoff (current paid audit). Once a free,
+// no-signup crawler check works, switch to variant B: "GEO Audit Tool & Free AI
+// Crawler Checker | FreeSERP", H1 "GEO audit tool with a free AI crawler check".
+const TITLE = "GEO Audit Tool & AEO Checker | AI Visibility Audit";
 const DESCRIPTION =
-  "Run an AEO & GEO audit: test 9 AI crawlers, schema and answer-first content, then see if ChatGPT, Perplexity, Gemini & AI Overviews cite you. Fixes ranked.";
+  "Check crawler access and measure citations across up to five AI engines. Get AEO and GEO scores, see who gets cited instead and prioritize fixes.";
 
 const baseMetadata: Metadata = {
   title: TITLE,
@@ -116,26 +114,65 @@ export async function generateMetadata() {
    CONTENT
    ══════════════════════════════════════════════════════════════════════════ */
 
+/** The four benefits under the hero, each linking to the evidence for it. */
 const HERO_POINTS = [
-  "An AEO score and a GEO score",
-  "Checks across 7 categories",
-  "Real answers from 5 AI engines",
-  "Fixes ranked by points per effort",
+  { text: "Two readiness scores", href: "#scores" },
+  { text: "Seven scored categories", href: "#improve" },
+  { text: "10 questions per selected engine (up to five)", href: "#visibility" },
+  { text: "Fixes ranked by effort and impact", href: "#fixes" },
 ];
 
 const ENGINES = ["ChatGPT", "Claude", "Perplexity", "Gemini", "AI Overviews"];
 
 const BOT_GROUPS: { name: string; bots: { name: string; blocked?: boolean }[] }[] = [
-  { name: "Search bots", bots: [{ name: "Googlebot" }, { name: "Bingbot" }] },
+  { name: "Search crawlers", bots: [{ name: "Googlebot" }, { name: "Bingbot" }] },
   {
-    name: "AI answer bots",
+    name: "Answer search",
     bots: [{ name: "OAI-SearchBot" }, { name: "PerplexityBot", blocked: true }, { name: "Claude-SearchBot" }],
   },
   {
-    name: "AI training bots",
-    bots: [{ name: "GPTBot" }, { name: "ClaudeBot" }, { name: "Google-Extended" }, { name: "CCBot" }],
+    name: "Training or reuse settings",
+    bots: [{ name: "GPTBot" }, { name: "ClaudeBot" }, { name: "Google-Extended (token)" }, { name: "CCBot" }],
   },
 ];
+
+/** The nine rules the audit reads, by purpose — ai-crawlers.ts groups, with what each result can and can't show. */
+const TOKENS = [
+  {
+    purpose: "Search",
+    tokens: "Googlebot, Bingbot",
+    means: "The search rules that apply to the page. Bingbot feeds the estimated Copilot readiness view. Access alone can't verify indexing.",
+  },
+  {
+    purpose: "Answer search",
+    tokens: "OAI-SearchBot",
+    means: "ChatGPT search access, judged separately from GPTBot. You can allow search while declining training.",
+  },
+  {
+    purpose: "Answer search",
+    tokens: "Claude-SearchBot, PerplexityBot",
+    means: "The matching rule for each service and path: what the file permits, not proof that the service read or cited the page.",
+  },
+  {
+    purpose: "Model training",
+    tokens: "GPTBot, ClaudeBot",
+    means: "Your training preference, reported separately. Allowing it is your choice; a training-only block is not a search block.",
+  },
+  {
+    purpose: "Reuse control",
+    tokens: "Google-Extended",
+    means: "A robots.txt product token with no HTTP crawler of its own. It doesn't affect Googlebot or Google Search eligibility.",
+  },
+  {
+    purpose: "Web archive",
+    tokens: "CCBot",
+    means: "Common Crawl, reported separately. Blocking it isn't evidence that an answer engine failed to retrieve a page.",
+  },
+];
+
+/** The exact cap trigger — aeo-audit engine/scoring/config.ts CAPS with ai-crawlers.ts severities. */
+const CAP_RULE =
+  "Both scores are capped at 40 when robots.txt can’t be fetched, or when it blocks Googlebot or an AI answer bot (OAI-SearchBot, PerplexityBot or Claude-SearchBot) from the homepage. A block on only some pages lowers the score without capping it, and training settings never trigger the cap.";
 
 /** Blog guides this page links to — every slug confirmed in the live sitemap. */
 const GUIDE = {
@@ -147,34 +184,37 @@ const GUIDE = {
 };
 
 const CRAWL_POINTS: React.ReactNode[] = [
-  "Every bot tested on every page in the audit",
-  "The exact Disallow line quoted, with the fix to paste",
+  "Every rule tested on every audited page, with the URL and line behind each result",
+  "The matching Disallow line quoted, with a narrow change to consider if you want that access",
   "Sitemap, robots.txt reachability, cookie-redirect loops",
-  <>
-    llms.txt checked — and a template if you have none (
-    <InLink href={GUIDE.llmsTxt}>what llms.txt is</InLink>)
-  </>,
+  <span key="llms">
+    llms.txt reported separately as found, not found or couldn&rsquo;t check — an optional file, so a
+    missing one never means bots are blocked. A template is included if you want one.
+    <span className="mt-1 block">
+      <InLink href={GUIDE.llmsTxt}>What llms.txt is →</InLink>
+    </span>
+  </span>,
 ];
 
 /** The direct answer under the hero, and the SEO / AEO / GEO comparison. */
 const COMPARE = [
   {
     name: "SEO",
-    goal: "Rank your pages in the search results",
-    measured: "Crawling and indexing, titles and meta tags, links, speed, keyword positions",
-    fix: "Indexing problems, on-page basics, internal links and page speed",
+    goal: "Help people find the page in search results.",
+    measured: "Discovery, indexing, search queries and organic rankings.",
+    fix: "Repair a broken internal link to a service page.",
   },
   {
     name: "AEO",
-    goal: "Be the answer a search engine or AI assistant lifts into its reply",
-    measured: "Question-style headings, a direct answer up top, lists, tables, FAQ and schema markup",
-    fix: "Put a one- or two-sentence answer under each question heading and mark up FAQs",
+    goal: "Make a useful answer easy to extract.",
+    measured: "Question headings, direct answers and readable steps.",
+    fix: "Answer the question in the first sentence, then explain.",
   },
   {
     name: "GEO",
-    goal: "Get your brand cited as a source in AI-generated answers",
-    measured: "AI crawler access, entity and trust signals, and whether AI engines actually cite you",
-    fix: "Unblock the AI answer bots, define your organisation, name authors and show reviews",
+    goal: "Make information easier to cite and measure links.",
+    measured: "Source links in sampled answers, competing sources and site checks.",
+    fix: "Add first-hand evidence and retest the same questions.",
   },
 ];
 
@@ -184,25 +224,25 @@ const ENGINE_DETAILS = [
     name: "ChatGPT",
     crawler: "OAI-SearchBot fetches pages for ChatGPT search; GPTBot collects training data.",
     cited:
-      "The answer is the one the ChatGPT app gives, with the sources it shows. Cited means the answer links to your site.",
+      "The answer is the one the ChatGPT app gives, with the sources it shows. Cited means the answer links to your site, with the linked URL and its source position; an unlinked brand mention is counted separately.",
   },
   {
     name: "Claude",
     crawler: "Claude-SearchBot fetches pages for Claude's web search; ClaudeBot collects training data.",
     cited:
-      "Asked through Anthropic's Claude model with web search turned on. Cited means the answer links to your site.",
+      "Asked through Anthropic's Claude model with web search turned on — a model response with search, which can differ from what the Claude app shows. Cited means the answer links to your site.",
   },
   {
     name: "Perplexity",
     crawler: "PerplexityBot fetches the pages Perplexity answers from.",
     cited:
-      "Asked through Perplexity's Sonar model with web search, in your site's country. Cited means the answer links to your site.",
+      "Asked through Perplexity's Sonar model with web search, in your site's country and language. Cited means the answer links to your site; the cited domains and positions are listed.",
   },
   {
     name: "Gemini",
-    crawler: "Googlebot crawls the site; Google-Extended decides whether Gemini may train on and ground answers in it.",
+    crawler: "Googlebot crawls the site. Google-Extended is a robots.txt product token, not a separate crawler: it decides whether Gemini may train on and ground answers in the content, and doesn't affect Google Search.",
     cited:
-      "The answer is the one the Gemini app gives, with the sources it shows. Cited means the answer links to your site.",
+      "The answer is the one the Gemini app gives, with the sources it shows and the answer date. Cited means the answer links to your site — separate evidence from the robots.txt result.",
   },
   {
     name: "Google AI Overviews",
@@ -226,49 +266,63 @@ const GRADES = [
   { g: "F", range: "under 60" },
 ];
 
-/** How to improve the GEO score: each maps to real audit rules (checkId in aeo-audit engine/checks). */
+/** How to improve each of the seven scored categories, with the evidence to check after the fix. */
 const IMPROVE = [
   {
-    title: "Unblock the AI answer bots",
-    category: "Crawl access · 20% of GEO",
-    text: "Allow OAI-SearchBot, PerplexityBot and Claude-SearchBot in robots.txt. Blocking them is high severity and caps both scores at 40. Blocking training bots such as GPTBot or Google-Extended is a choice you can keep.",
+    title: "Crawl access",
+    weights: "AEO 20% · GEO 20%",
+    text: "Check the rule for the URL customers need. Allow the relevant search crawler only if the business wants that content discovered.",
+    after: "Rerun the check. Verify the matching rule and page response independently. Keep intentional exclusions.",
     href: GUIDE.checklist,
     link: "AI search optimization checklist",
   },
   {
-    title: "Add Organization schema with sameAs links",
-    category: "Structured data · 15% of GEO",
-    text: "Define your organisation in JSON-LD and list your profiles elsewhere as sameAs, so AI engines can tie your site to one clear entity. The audit also checks WebSite, Article, FAQPage and breadcrumb markup.",
+    title: "Rendering",
+    weights: "AEO 10% · GEO 10%",
+    text: "Put the main answer and essential links in accessible HTML. Avoid hiding the key answer behind an interaction.",
+    after: "Compare the server response with the rendered page. Confirm critical content and real links are present.",
+    href: GUIDE.checklist,
+    link: "AI search optimization checklist",
+  },
+  {
+    title: "Structured data",
+    weights: "AEO 20% · GEO 15%",
+    text: "Describe the real organization and applicable page type. Match names, authors, dates and profile links to visible content.",
+    after: "Validate JSON-LD and check for duplicate entities. Use FAQ markup only for genuine visible FAQs. Markup doesn't guarantee a citation.",
     href: GUIDE.schema,
     link: "Schema markup for AI search",
   },
   {
-    title: "Write answer-first headings",
-    category: "Content structure · 10% of GEO, 25% of AEO",
-    text: "One H1, headings in order, headings phrased the way people ask, and the direct answer in the first sentence or two underneath. This is what lets an engine lift your page into its reply.",
+    title: "Content structure",
+    weights: "AEO 25% · GEO 10%",
+    text: "Use a clear heading and answer the question immediately. Add a short list, table or example where it helps.",
+    after: "Inspect the heading outline and confirm the first paragraph gives a useful answer on its own.",
     href: GUIDE.aiOverviews,
     link: "How to rank in AI Overviews",
   },
   {
-    title: "Name your authors and date your pages",
-    category: "Entity & trust 25% · Freshness 10% of GEO",
-    text: "Show a named author on articles, a visible publish or update date that is also declared in the page's data, and keep articles updated within the last two years.",
+    title: "Entity and trust",
+    weights: "AEO 10% · GEO 25%",
+    text: "Identify the business and authors. Link to relevant experience, sources, contact details and authorized customer evidence.",
+    after: "Check consistent brand names and real authorship across the page, profile links and schema.",
     href: GUIDE.entity,
     link: "Entity SEO for AI visibility",
   },
   {
-    title: "Show customer reviews or testimonials",
-    category: "Entity & trust · 25% of GEO",
-    text: "Reviews are one of the trust signals the audit looks for, next to a real About page, easy-to-find contact details and one consistent brand name.",
-    href: GUIDE.entity,
-    link: "Entity SEO for AI visibility",
+    title: "Freshness",
+    weights: "AEO 5% · GEO 10%",
+    text: "Update stale facts and prices. Show an honest revision date when content materially changes.",
+    after: "Match visible dates, structured dates and sitemap history. Avoid automatically stamping every page with today’s date.",
+    href: GUIDE.checklist,
+    link: "AI search optimization checklist",
   },
   {
-    title: "Add an llms.txt file",
-    category: "Crawl access · low severity",
-    text: "A short Markdown file at your site's root that says what the site is and links its key pages. Few engines read it yet, so treat it as a cheap extra — the audit hands you a template if you have none.",
-    href: GUIDE.llmsTxt,
-    link: "llms.txt explained",
+    title: "Technical basics",
+    weights: "AEO 10% · GEO 10%",
+    text: "Repair broken URLs and redirect loops. Check HTTPS, canonical selection, mobile readability and indexing directives.",
+    after: "Retest the affected URLs and compare the same page set. Unresolved issues stay listed rather than reported as a blanket success.",
+    href: GUIDE.checklist,
+    link: "AI search optimization checklist",
   },
 ];
 
@@ -328,7 +382,7 @@ const CITED_INSTEAD = [
 
 const FIXES = [
   {
-    title: "Allow PerplexityBot in robots.txt",
+    title: "Review the PerplexityBot block in robots.txt",
     sev: "Critical",
     gain: "+8 AEO · +8 GEO",
     effort: "Low effort",
@@ -360,7 +414,7 @@ const FIXES = [
 const OUTPUT_POINTS = [
   "What was found, why it matters and how to fix it — per rule",
   "What got fixed and what newly broke since the last audit",
-  "Readiness per engine, incl. Copilot — clearly labelled an estimate",
+  "Readiness per engine, incl. Copilot — labelled “Estimated · no questions submitted”",
   "The whole report as a PDF",
 ];
 
@@ -380,38 +434,38 @@ const CHIPS = [
 const STEPS = [
   {
     n: "01",
-    title: "Enter your website",
-    text: "Type the domain and pick how deep to go — 5, 10 or 20 pages besides the homepage. About, contact, FAQ, pricing and your newest articles are read first.",
+    title: "Confirm the domain and page set",
+    text: "Enter your site. Pick the homepage plus 5, 10 or 20 more pages. About, contact, FAQ, pricing and your newest articles are read first, and the report lists the pages it read.",
   },
   {
     n: "02",
-    title: "Pick the AI engines",
-    text: "Choose which of ChatGPT, Claude, Perplexity, Gemini and AI Overviews to ask. The credit cost is shown before you start.",
+    title: "Select engines and review the cost",
+    text: "Choose where you want to measure citations. Ten questions go to each selected engine in your site’s market and language, and the total credits are shown before you start.",
   },
   {
     n: "03",
-    title: "Crawl, check, ask",
-    text: "Your pages are crawled politely, respecting robots.txt, every check runs, and ten questions go to each engine you picked. Most audits finish in 2–5 minutes.",
+    title: "Read the scores and answers separately",
+    text: "Check the two readiness grades first. Then see where your site was linked, mentioned or absent, and which domains were cited instead, question by question.",
   },
   {
     n: "04",
-    title: "Fix, then re-audit",
-    text: "Work down the Fix first list, then run the audit again — the report shows what got fixed, what broke and how both scores moved.",
+    title: "Fix the highest-priority issues",
+    text: "Open each affected page, apply the suggested change and re-audit. The report compares the runs: what got fixed, what newly broke and how both scores moved.",
   },
 ];
 
 const STATS = [
   { value: "7", label: "scored categories" },
-  { value: "5", label: "AI engines asked" },
-  { value: "10", label: "questions per engine" },
-  { value: "$9", label: "a month for 500 credits" },
+  { value: "5", label: "AI engines you can choose from" },
+  { value: "10", label: "questions per selected engine" },
+  { value: "105", label: "credits for a one-engine audit" },
 ];
 
 const BENEFITS: { icon: LucideIcon; title: string; text: string; link?: { href: string; label: string } }[] = [
   {
     icon: Sparkles,
-    title: "Copy-paste fixes",
-    text: "A blocked bot comes back with the exact robots.txt line to change, and a missing llms.txt with a template to start from.",
+    title: "Fixes you can review",
+    text: "A blocked bot comes back with the matching robots.txt line and a narrow change to consider if you want that access. A missing llms.txt comes with an optional template. Nothing is changed on your site.",
   },
   {
     icon: Users,
@@ -446,7 +500,7 @@ const BENEFITS: { icon: LucideIcon; title: string; text: string; link?: { href: 
 const FREE_POINTS = [
   "100 credits a month for your first 3 months",
   "Google rank tracking and history",
-  "AEO audits from 105 credits on a paid plan",
+  "AEO & GEO audits need paid access (from 105 credits)",
   "No credit card required",
 ];
 
@@ -459,32 +513,51 @@ const PAID_POINTS = [
 
 /** The cheapest audit: (9 base + one 1-unit engine at 12) × 5 — credits/catalog.ts. */
 const CREDITS_PER_AUDIT = 105;
-const STARTER = CREDIT_PLANS[0];
 
 const FAQS = [
   {
     q: "What is a GEO audit?",
-    a: "A GEO (generative engine optimisation) audit checks whether AI engines like ChatGPT, Claude, Perplexity and Gemini can reach, read and trust your site, and whether they actually cite it. FreeSERP's GEO audit scores seven categories out of 100, with entity and trust signals weighted most, and asks each engine you pick ten real questions to see who gets cited. It works as a GEO checker and an AEO checker in the same run.",
+    a: "A generative engine optimization audit checks how easily AI search services can access and understand your pages. FreeSERP also tests questions and shows which answers link to your site or cite another source.",
   },
   {
     q: "What is an AEO audit?",
-    a: "An AEO (answer engine optimisation) audit checks whether your pages can be lifted straight into an answer: question-style headings, a direct answer in the first sentence or two, lists, tables, FAQ content and schema markup, on pages the crawlers can reach and read. In FreeSERP's AEO score, content structure counts most (25%), then crawl access and structured data (20% each).",
+    a: "An answer engine optimization audit checks whether people and search systems can find a clear answer on your page. It looks at headings, answer placement, page structure, readability and relevant markup.",
   },
   {
-    q: "What is the difference between SEO, AEO and GEO?",
-    a: "SEO gets your pages ranked in the search results. AEO gets a page used as the direct answer to a question. GEO gets your brand cited as a source in AI-generated answers. All three rest on the same base — pages that crawlers can reach, read without JavaScript and understand — which is why one audit can score AEO and GEO from the same checks.",
+    q: "What is GEO vs AEO vs SEO?",
+    a: "SEO helps people find your pages in search. AEO focuses on clear answers to specific questions. GEO studies how your content is represented and cited in generative answers. The three approaches overlap.",
   },
   {
     q: "Is GEO replacing SEO?",
-    a: "No — GEO builds on SEO. Google's AI Overviews read your pages through Googlebot, the same crawler as Google Search, so a site that is hard to crawl or index is hard for AI to cite too. That is why the audit tests Googlebot and Bingbot alongside the AI crawlers, and why blocking Googlebot caps both scores at 40.",
+    a: "No. Accessible pages, useful content and reliable sources support both. GEO adds a way to see how generative systems describe your business and which sources they cite.",
   },
   {
-    q: "What are AEO and GEO, and how do they overlap?",
-    a: "AEO — answer engine optimisation — is about making a page the answer: a clear, quotable reply that a search engine or AI assistant can lift straight into its response. GEO — generative engine optimisation — is about making your brand the source generative AI like ChatGPT, Claude, Perplexity and Gemini trusts enough to cite. They overlap heavily, because both depend on pages AI crawlers can reach, read without JavaScript and understand. The audit scores both out of 100 from the same checks, weighted differently: content structure counts most for AEO, entity and trust signals count most for GEO.",
+    q: "How much does an SEO audit typically cost?",
+    a: "Cost depends on the number of pages, technical depth and whether an expert reviews the results. Compare quotes for the same scope. FreeSERP’s AEO and GEO audit starts at 105 credits. See Audit Suite for conventional SEO checks.",
+  },
+  {
+    q: "What does AEO stand for?",
+    a: "AEO stands for answer engine optimization. It means organizing content so the answer to a real question is easy to locate, understand and use.",
+  },
+  {
+    q: "Is AEO different from SEO?",
+    a: "Yes. SEO covers discovery, indexing and rankings. AEO focuses on how clearly a page answers a question. A well-structured service page can support both goals.",
+  },
+  {
+    q: "Is ChatGPT AEO?",
+    a: "No. ChatGPT is an AI assistant. AEO is a way to improve how a page answers questions. A ChatGPT citation test examines which sources appeared in a particular answer.",
+  },
+  {
+    q: "Is the GEO audit free?",
+    a: "The demo and sample report are free to explore. A full site audit with measured answers requires paid access and starts at 105 credits. You choose the engines before you run it.",
+  },
+  {
+    q: "Does a high score guarantee AI citations?",
+    a: "No. The scores measure site readiness. Citations are links observed in a sample of answers. They can vary with the engine, wording, location and date, even when your pages have not changed.",
   },
   {
     q: "Which AI crawlers does it check in robots.txt?",
-    a: "Search bots (Googlebot, Bingbot), AI answer bots (OAI-SearchBot, PerplexityBot, Claude-SearchBot) and AI training bots (GPTBot, ClaudeBot, Google-Extended, CCBot) — each tested against your robots.txt on every audited page. A block is reported with the exact Disallow line and the fix. Blocking training bots can be a deliberate choice: the answer engines use separate crawlers, and blocking Google-Extended does not affect Google Search.",
+    a: "Nine rules, grouped by purpose: search crawlers (Googlebot, Bingbot), answer search (OAI-SearchBot, PerplexityBot, Claude-SearchBot), model training (GPTBot, ClaudeBot), the Google-Extended product token (a reuse control with no crawler of its own) and Common Crawl's CCBot — each tested against your robots.txt on every audited page. A block is reported with the matching line. Allowing training or reuse is your choice: answer engines use separate crawlers, and blocking Google-Extended does not affect Google Search.",
   },
   {
     q: "What does answer-first content look like?",
@@ -492,15 +565,15 @@ const FAQS = [
   },
   {
     q: "Does schema markup help AI engines cite you?",
-    a: "Structured data does not guarantee a citation, but it tells machines plainly who you are and what each page is. The audit checks that your JSON-LD parses, that your organisation is defined (with sameAs links to your profiles elsewhere), that the site has WebSite schema, that articles carry Article schema, that Q&A content is marked up as FAQPage, that breadcrumbs are marked up, and that required fields are filled in across 9 schema types.",
+    a: "Structured data does not guarantee a citation, but it tells machines plainly who you are and what each page is. It should describe what is visible on the page. The audit checks that your JSON-LD parses, that your organization is defined (with sameAs links to your profiles elsewhere), that the site has WebSite schema, that articles carry Article schema, that Q&A content is marked up as FAQPage, that breadcrumbs are marked up, and that required fields are filled in across 9 schema types.",
   },
   {
     q: "What entity and trust signals does it look for?",
-    a: "Whether AI can tell who is behind the site and believe it: an About page that actually describes the business, easy-to-find contact details (and no placeholder ones), named authors on articles, customer reviews or testimonials, one consistent brand name, links to your profiles elsewhere declared as sameAs, and articles that link to the outside sources their claims rest on. Beyond what the audit checks, original data, specific figures and quotes from named experts all make a page more worth citing.",
+    a: "Whether the people and business behind the site are clearly identified: an About page that actually describes the business, easy-to-find contact details (and no placeholder ones), named authors on articles, customer reviews or testimonials, one consistent brand name, links to your profiles elsewhere declared as sameAs, and articles that link to the outside sources their claims rest on. Beyond what the audit checks, original data, specific figures and quotes from named experts all make a page more worth citing.",
   },
   {
     q: "Why do dates and freshness matter for AI answers?",
-    a: "Prices, rules and best practice change, so engines that weigh freshness pass over pages that look abandoned. The audit checks that pages show a publish or update date and declare it in the page's data, that articles were updated within the last two years, that no date is set in the future, and that your sitemap carries lastmod dates that actually vary by page.",
+    a: "Prices, rules and best practice change, so engines that weigh freshness pass over pages that look abandoned. The audit checks that pages show a publish or update date and declare it in the page's data, that articles were updated within the last two years, that no date is set in the future, and that your sitemap carries lastmod dates that actually vary by page. Show an honest revision date when content materially changes, rather than stamping every page with today's date.",
   },
   {
     q: "Why does it check whether content works without JavaScript?",
@@ -508,7 +581,7 @@ const FAQS = [
   },
   {
     q: "How do you measure whether AI cites my site?",
-    a: "Ten questions a customer would ask are written from your homepage and About page, then put to each engine you pick — ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews — in your site's country and language. Each answer is marked cited (with the source position), read but not cited, named without a link, or absent, and the domains cited instead are listed. Answers are asked fresh on every run, so you can track citations over time rather than trust a single snapshot.",
+    a: "Ten questions a customer would ask are written from your homepage and About page, then put to each engine you pick — up to five: ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews — in your site's country and language. Each answer is marked cited (with the source position in that answer), read but not cited (your page was among the sources the engine retrieved), named without a link, or absent; a search with no AI Overview is recorded as such. The citation rate is answers linking to your site divided by measurable answers, and the domains cited instead are listed. Answers are asked fresh on every run.",
   },
   {
     q: "Why do AI answers change when I test prompts myself?",
@@ -516,7 +589,7 @@ const FAQS = [
   },
   {
     q: "How is the AEO and GEO score calculated?",
-    a: "Every rule carries a severity worth 8 (critical), 5 (high), 3 (medium) or 1 (low) points, and is scored by the share of audited pages it passes on. Rules add up to seven category scores, and the categories are weighted differently for AEO and GEO — see the weight table in the AEO vs GEO section. If robots.txt blocks Googlebot or the AI answer bots, or cannot be fetched at all, both scores are capped at 40. Scores are graded A (90 and up), B (80+), C (70+), D (60+) and F (under 60).",
+    a: `Every rule carries a severity worth 8 (critical), 5 (high), 3 (medium) or 1 (low) points, and is scored by the share of audited pages it passes on. Rules add up to seven category scores, and the categories are weighted differently for AEO and GEO — see the weight table in the AEO vs GEO section. The total is rounded once. ${CAP_RULE} Scores are graded A (90 and up), B (80+), C (70+), D (60+) and F (under 60).`,
   },
   {
     q: "How long does an audit take?",
@@ -524,15 +597,11 @@ const FAQS = [
   },
   {
     q: "How often should I re-run an AEO and GEO audit?",
-    a: "Run it again after you ship fixes, and after anything that can quietly undo them — a redesign, a new CMS or theme, a robots.txt or firewall change. Beyond that, a monthly or quarterly check is a sensible rhythm, because AI answers shift from run to run. Each re-run is compared with the last one: what got fixed, what newly broke and how both scores moved.",
-  },
-  {
-    q: "Is the AEO & GEO audit free?",
-    a: `No. Audits run on paid plans, from $${STARTER.price}/month for ${STARTER.credits} credits, and the cheapest audit (ChatGPT only) is ${CREDITS_PER_AUDIT} credits. The free plan's ${FREE_CREDITS} credits a month for your first ${FREE_MONTHS} months cover Google rank tracking, not audits. You can open the sample report for free to see exactly what an audit gives you before you pay.`,
+    a: "Run it again after you ship fixes, and after anything that can quietly undo them — a redesign, a new CMS or theme, a robots.txt or firewall change. Beyond that, a monthly or quarterly check is a sensible rhythm, because AI answers shift from run to run. Each re-run is compared with the last one: what got fixed, what newly broke and how both scores moved. To follow the same questions between audits, use the AI Rank Tracker.",
   },
   {
     q: "What does an audit cost?",
-    a: "45 credits for the crawl and checks, plus the engines you ask: ChatGPT, Gemini and AI Overviews add 60 each, Perplexity 120 and Claude 1,200. So ChatGPT alone is 105 credits, everything except Claude is 345, and all five engines are 1,545. At least one engine is required. A failed audit is refunded automatically.",
+    a: "45 credits for the crawl and checks, plus the engines you ask: ChatGPT, Gemini and AI Overviews add 60 each, Perplexity 120 and Claude 1,200. So ChatGPT alone is 105 credits, Perplexity alone 165, Claude alone 1,245, everything except Claude 345, and all five engines 1,545. At least one engine is required, and paid access still needs enough credits for the engines you pick. A failed audit is refunded automatically.",
   },
   {
     q: "How many pages does it read?",
@@ -544,7 +613,7 @@ const FAQS = [
   },
   {
     q: "Do I need a credit card to start?",
-    a: "For AEO audits, yes: they run on paid plans, from $9/month. The free plan needs no card and covers Google rank tracking with 100 credits a month for your first 3 months. Plans can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.",
+    a: `For AEO & GEO audits, yes: they need paid access and enough credits. The ${LITE_PLAN.label} plan's ${LITE_PLAN.credits} credits a month fall five short of the cheapest audit; ${CREDIT_PLANS[0].label} at $${CREDIT_PLANS[0].price}/month includes ${CREDIT_PLANS[0].credits.toLocaleString("en-US")}. The free plan needs no card and covers Google rank tracking with 100 credits a month for your first 3 months. Plans can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.`,
   },
 ];
 
@@ -557,63 +626,76 @@ const SITE = "https://freeserp.com";
 
 export default function AeoGeoAuditPage() {
   const url = `${SITE}/aeo-geo-audit`;
-  const schemas = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-        { "@type": "ListItem", position: 2, name: "Audit Suite", item: `${SITE}/audit-suite` },
-        { "@type": "ListItem", position: 3, name: "AEO & GEO Audit", item: url },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "FreeSERP AEO & GEO Audit",
-      description: DESCRIPTION,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      url,
-      // Paid plans only: audits are not on the free plan, so no $0 offer.
-      offers: CREDIT_PLANS.map((p) => ({
-        "@type": "Offer",
-        name: p.label,
-        price: String(p.price),
-        priceCurrency: "USD",
-        description: `${p.credits.toLocaleString("en-US")} credits a month, billed monthly`,
-      })),
-      featureList: [
-        "Tests 9 AI and search crawlers against robots.txt",
-        "AEO and GEO scores across 7 categories",
-        "Real answers from 5 AI engines: ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews",
-        "10 questions per engine",
-        "Domains cited instead of you",
-        "Fixes ranked by points per effort",
-        "Run-to-run comparison",
-        "PDF report",
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-  ];
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: TITLE,
+        description: DESCRIPTION,
+        isPartOf: { "@id": `${SITE}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#app` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Audit Suite", item: `${SITE}/audit-suite` },
+          { "@type": "ListItem", position: 3, name: "AEO & GEO Audit", item: url },
+        ],
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${url}#app`,
+        name: "FreeSERP AEO & GEO Audit",
+        description: DESCRIPTION,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url,
+        publisher: { "@id": `${SITE}/#organization` },
+        // Paid access only, so no $0 offer — a demo or sample report never makes the audit free.
+        offers: CREDIT_PLANS.map((p) => ({
+          "@type": "Offer",
+          name: p.label,
+          price: String(p.price),
+          priceCurrency: "USD",
+          description: `${p.credits.toLocaleString("en-US")} credits a month, billed monthly`,
+        })),
+        featureList: [
+          "Tests 9 search, answer and training robots.txt rules",
+          "AEO and GEO readiness scores across 7 categories",
+          "10 questions per selected engine, up to five: ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews",
+          "Domains cited instead of you",
+          "Fixes ranked by estimated impact and effort",
+          "Run-to-run comparison",
+          "PDF report",
+        ],
+      },
+      {
+        "@type": "HowTo",
+        "@id": `${url}#howto`,
+        name: "How to run an AEO and GEO audit",
+        step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text, url: `${url}#step-${i + 1}` })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className={`cmpa-scope ${inter.className} w-full overflow-x-hidden`}>
-      {schemas.map((s) => (
-        <script
-          key={s["@type"]}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
-        />
-      ))}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <Nav />
 
@@ -622,26 +704,44 @@ export default function AeoGeoAuditPage() {
         <section id="top" className="cmpa-band cmpa-on-dark pt-28 pb-20 sm:pt-36 sm:pb-28">
           <div className={`${WRAP} grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr]`}>
             <div className="text-center lg:text-left">
-              <a href="#measured" className="cmpa-eyebrow">
+              <nav aria-label="Breadcrumb" className="mb-6 text-[13px] text-white/70">
+                <ol className="flex flex-wrap items-center justify-center gap-1.5 lg:justify-start">
+                  <li>
+                    <Link href="/" className="hover:text-white hover:underline">
+                      Home
+                    </Link>
+                  </li>
+                  <li aria-hidden>›</li>
+                  <li>
+                    <Link href="/audit-suite" className="hover:text-white hover:underline">
+                      Audit Suite
+                    </Link>
+                  </li>
+                  <li aria-hidden>›</li>
+                  <li aria-current="page" className="text-white">
+                    AEO &amp; GEO Audit
+                  </li>
+                </ol>
+              </nav>
+
+              <a href="#visibility" className="cmpa-eyebrow">
                 <b>New</b>
                 See the real answers AI engines give
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
               </a>
 
               <h1 className="cmpa-h1 mx-auto mt-7 max-w-[20ch] text-white lg:mx-0">
-                AEO &amp; GEO Audit: Get Your Website{" "}
-                <span className="cmpa-grad-text">Cited by AI Answers</span>
+                GEO audit tool for <span className="cmpa-grad-text">AI visibility and AEO</span>
               </h1>
 
               <p className="cmpa-lead mx-auto mt-6 max-w-[54ch] lg:mx-0">
-                An AEO &amp; GEO audit tool and AI readiness checker: FreeSERP checks whether
-                ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can read, trust and quote
-                your site — scores you for AEO and GEO, asks the engines real questions to see who
-                they cite, and ranks every fix by how much it moves the score.
+                Can AI search reach your pages? Do its answers link to you? Our AEO and GEO audit
+                checks crawler access, tests 10 questions per selected engine, shows who gets cited
+                instead and ranks fixes by impact and effort.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <Cta placement="hero" label="Audit my site" />
+                <Cta placement="hero" label="Run a paid audit" />
                 <a
                   href={SAMPLE_REPORTS.aeo.href}
                   target="_blank"
@@ -651,6 +751,10 @@ export default function AeoGeoAuditPage() {
                   View sample report
                 </a>
               </div>
+              <p className="mt-4 text-[13px] text-white/60">
+                Paid access required. You choose up to five engines before you run it; one engine
+                starts at {CREDITS_PER_AUDIT} credits.
+              </p>
             </div>
 
             <HeroChat />
@@ -660,13 +764,14 @@ export default function AeoGeoAuditPage() {
         <div className={`${WRAP} mt-8`}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {HERO_POINTS.map((p) => (
-              <div
-                key={p}
-                className="flex items-start gap-2.5 rounded-[14px] border border-[#eaeaea] bg-white px-4 py-3.5 text-[14px] leading-[1.4] font-medium"
+              <a
+                key={p.text}
+                href={p.href}
+                className="flex items-start gap-2.5 rounded-[14px] border border-[#eaeaea] bg-white px-4 py-3.5 text-[14px] leading-[1.4] font-medium hover:border-[var(--accent)]"
               >
                 <Check className="mt-px h-4 w-4 shrink-0 text-[var(--accent)]" strokeWidth={2.6} />
-                {p}
-              </div>
+                {p.text}
+              </a>
             ))}
           </div>
         </div>
@@ -678,16 +783,16 @@ export default function AeoGeoAuditPage() {
               label="Basics"
               name="Definition"
               title="What is a GEO audit (and an AEO audit)?"
-              sub="A GEO audit checks whether AI engines like ChatGPT, Claude, Perplexity and Gemini can reach, read and trust your site — and whether they actually cite it. An AEO audit checks whether your pages can be lifted straight into an answer. FreeSERP runs both from one crawl and scores each out of 100."
+              sub="A GEO (generative engine optimization) audit checks how accessible your pages are to AI search and samples which sites get cited. An AEO (answer engine optimization) audit checks how clearly your pages answer real questions. FreeSERP reports both scores separately — readiness scores from the site checks, and the links actually observed in sampled answers."
             />
             <div className="cmpa-table-scroll mt-12">
               <table className="cmpa-table">
                 <thead>
                   <tr>
-                    <th scope="col" />
+                    <th scope="col">Approach</th>
                     <th scope="col">Goal</th>
-                    <th scope="col">What&rsquo;s measured</th>
-                    <th scope="col">What to fix</th>
+                    <th scope="col">Evidence to inspect</th>
+                    <th scope="col">Example action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -702,10 +807,18 @@ export default function AeoGeoAuditPage() {
                 </tbody>
               </table>
             </div>
+            <p className="mx-auto mt-6 max-w-[72ch] text-center text-[14.5px] leading-[1.6] text-[var(--body)]">
+              GEO complements SEO rather than replacing it: a page has to be discoverable before it can be
+              cited. AEO is narrower — how clearly one page answers one question. ChatGPT, Gemini and the
+              others are engines you measure, not optimization methods.
+            </p>
           </div>
         </section>
 
-        <DemoSection title="Block a bot, watch the score move">
+        <DemoSection
+          title="Try the AEO and GEO checker"
+          sub="An example that changes a simulated robots.txt file. Toggle crawlers with a pointer or keyboard; Reset restores the sample."
+        >
           <AeoDemo />
         </DemoSection>
 
@@ -717,13 +830,13 @@ export default function AeoGeoAuditPage() {
                 <b>Step 1</b>
                 Crawl access
               </span>
-              <h2 className="cmpa-h2 mt-5">If the AI bots can&rsquo;t get in, nothing else counts</h2>
+              <h2 className="cmpa-h2 mt-5">AI crawler access checker: what can reach this page?</h2>
               <p className="cmpa-lead mt-4 max-w-[52ch]">
-                A built-in AI crawler access checker: GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot
-                and five more AI and search crawlers are tested against your robots.txt. Block
-                Googlebot or the answer bots and both scores are capped at 40 — however good the rest
-                of the site is.
+                Nine crawler and product rules are tested against your robots.txt for every audited
+                page, with the URL and line behind each result. Robots rules are one part of
+                readiness: an allowed rule doesn&rsquo;t prove a page was fetched or cited.
               </p>
+              <p className="mt-4 max-w-[52ch] text-[14.5px] leading-[1.6] text-[var(--body)]">{CAP_RULE}</p>
               <ul className="mt-7 space-y-3">
                 {CRAWL_POINTS.map((p, i) => (
                   <Point key={i}>{p}</Point>
@@ -765,11 +878,40 @@ export default function AeoGeoAuditPage() {
               <div className="aeo-fixline">
                 <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-[#c1deff]" strokeWidth={2} />
                 <span>
-                  PerplexityBot is blocked on line 6. Remove the Disallow so Perplexity can read your
-                  pages — and cite them.
+                  PerplexityBot is blocked for every page by the rule on line 6. If you want Perplexity
+                  to be able to read these pages, narrow or remove that rule, then re-run the check.
+                  FreeSERP never edits your file.
                 </span>
               </div>
             </div>
+          </div>
+          <div className={`${WRAP} mt-12`}>
+            <div className="cmpa-table-scroll">
+              <table className="cmpa-table">
+                <caption className="sr-only">The nine robots.txt rules the audit checks, by purpose</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Purpose</th>
+                    <th scope="col">Token or control</th>
+                    <th scope="col">What the result means</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TOKENS.map((t) => (
+                    <tr key={t.tokens}>
+                      <th scope="row">{t.purpose}</th>
+                      <td>{t.tokens}</td>
+                      <td>{t.means}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-[13.5px] leading-[1.6] text-[var(--muted)]">
+              Optional llms.txt is reported on its own line as found, not found or couldn&rsquo;t check,
+              with the file URL. Creating one doesn&rsquo;t promise citations. Review any robots.txt
+              change before you apply it.
+            </p>
           </div>
         </section>
 
@@ -779,7 +921,7 @@ export default function AeoGeoAuditPage() {
             <SectionHead
               label="Step 2"
               name="On the page"
-              title="Can it read it, lift the answer out, and trust who wrote it?"
+              title="Can AI read and use your page content?"
               sub="Checked on every page in the audit and scored by the share of pages that pass."
             />
 
@@ -858,13 +1000,13 @@ export default function AeoGeoAuditPage() {
         </section>
 
         {/* ── AEO vs GEO ── */}
-        <section className="py-20 sm:py-28">
+        <section id="scores" className="scroll-mt-24 py-20 sm:py-28">
           <div className={WRAP}>
             <SectionHead
               label="Score"
               name="AEO vs GEO"
               title="AEO vs GEO: what the audit scores"
-              sub="AEO asks whether your pages can be the answer. GEO asks whether your brand is worth citing. Both need pages AI can reach, read and trust, so the same seven categories feed both scores, weighted differently."
+              sub="Use the AI readiness checker to see where your pages need work. The AEO checker highlights answer structure. The GEO score gives more weight to entity and trust signals. The same seven categories feed both, weighted differently, and the measured citation rate is reported beside the scores, never inside them."
             />
 
             <div className="cmpa-soft mt-12 p-5 sm:p-10">
@@ -919,7 +1061,8 @@ export default function AeoGeoAuditPage() {
                     ))}
                   </div>
                   <p className="mt-3 text-[12.5px] text-[var(--muted)]">
-                    Scored by the share of pages each rule passes on. Both scores are graded A to F.
+                    Scored by the share of audited pages each rule passes on. The total is rounded once
+                    and graded A ≥90, B ≥80, C ≥70, D ≥60, F below 60.
                   </p>
                 </div>
 
@@ -928,8 +1071,7 @@ export default function AeoGeoAuditPage() {
                   <div>
                     <p className="text-[14.5px] font-semibold tracking-[-0.3px]">The hard ceiling</p>
                     <p className="mt-1 text-[13px] leading-[1.5] text-[var(--body)]">
-                      If robots.txt blocks Googlebot or the AI answer bots, both scores are capped at
-                      40 — however good everything else is.
+                      {CAP_RULE} The report shows the rule that triggered it and the uncapped scores.
                     </p>
                   </div>
                 </div>
@@ -939,7 +1081,7 @@ export default function AeoGeoAuditPage() {
         </section>
 
         {/* ── measured: the question × engine matrix on a dark panel ── */}
-        <section id="measured" className="scroll-mt-24 pb-20 sm:pb-28">
+        <section id="visibility" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
             <div className="cmpa-on-dark cmpa-ink-panel cmpa-panel px-5 py-12 sm:px-12 sm:py-16">
               <div className="mx-auto max-w-[66ch] text-center">
@@ -947,11 +1089,11 @@ export default function AeoGeoAuditPage() {
                   <b>Step 3</b>
                   Measured, not predicted
                 </span>
-                <h2 className="cmpa-h2 mt-5">AI visibility audit: real answers from 5 AI engines</h2>
+                <h2 className="cmpa-h2 mt-5">AI visibility audit: what the answers show</h2>
                 <p className="mx-auto mt-4 max-w-[58ch] text-[16px] leading-[1.6] text-white/60">
-                  Ten real questions, written from your own homepage and About page, asked to every
-                  engine you pick in your site&rsquo;s country and language, and marked answer by
-                  answer.
+                  Ten questions per selected engine — up to five engines — written from your own
+                  homepage and About page, asked in your site&rsquo;s country and language, and marked
+                  by what each answer actually shows. Five example questions are shown here.
                 </p>
               </div>
 
@@ -982,13 +1124,13 @@ export default function AeoGeoAuditPage() {
 
               <div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[12.5px] text-white/65">
                 <span className="flex items-center gap-2">
-                  <MarkIcon c={{ m: "cited", pos: 1 }} /> Cited, with source position
+                  <MarkIcon c={{ m: "cited", pos: 1 }} /> Cited, with its source position in that answer
                 </span>
                 <span className="flex items-center gap-2">
-                  <MarkIcon c={{ m: "read" }} /> Read your site, cited others
+                  <MarkIcon c={{ m: "read" }} /> Read your site, cited others (your page was in its sources)
                 </span>
                 <span className="flex items-center gap-2">
-                  <MarkIcon c={{ m: "named" }} /> Named you, no link
+                  <MarkIcon c={{ m: "named" }} /> Named without a link
                 </span>
                 <span className="flex items-center gap-2">
                   <MarkIcon c={{ m: "absent" }} /> Absent
@@ -1001,11 +1143,11 @@ export default function AeoGeoAuditPage() {
                     {Math.round((CITED / CELLS.length) * 100)}%
                   </div>
                   <div className="mt-2 text-[13px] text-white/55">
-                    cited in {CITED} of {CELLS.length} answers
+                    linked in {CITED} of {CELLS.length} measured example answers
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 md:justify-end">
-                  <span className="mr-1 text-[12.5px] text-white/55">Cited instead:</span>
+                  <span className="mr-1 text-[12.5px] text-white/55">Cited instead (distinct answers):</span>
                   {CITED_INSTEAD.map((c) => (
                     <span key={c.d} className="aeo-domain">
                       {c.d} <b>{c.n}×</b>
@@ -1024,7 +1166,7 @@ export default function AeoGeoAuditPage() {
               label="Engines"
               name="Who is asked"
               title="Which AI engines does the audit check?"
-              sub="Five engines are asked the same ten questions, and each one's crawlers are tested against your robots.txt."
+              sub="Up to five engines — the ones you select — are asked the same ten questions, and each one's crawlers are tested against your robots.txt. Each engine is reached differently, with its own limits."
             />
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {ENGINE_DETAILS.map((e) => (
@@ -1037,9 +1179,9 @@ export default function AeoGeoAuditPage() {
               <div className="cmpa-soft p-7">
                 <h3 className="text-[17px] font-semibold tracking-[-0.5px]">Microsoft Copilot</h3>
                 <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">
-                  Not asked. Copilot gets an estimated readiness score from Bingbot&rsquo;s access and
-                  the audit&rsquo;s category scores, clearly labelled an estimate rather than a
-                  measured citation.
+                  Estimated · no questions submitted. Copilot gets a readiness estimate from
+                  Bingbot&rsquo;s access and the audit&rsquo;s category scores. It is left out of
+                  measured citation totals and engine charges.
                 </p>
               </div>
             </div>
@@ -1073,27 +1215,27 @@ export default function AeoGeoAuditPage() {
               <div className="cmpa-card p-7">
                 <h3 className="text-[17px] font-semibold tracking-[-0.5px]">&ldquo;Capped at 40&rdquo;</h3>
                 <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">
-                  Your robots.txt blocks Googlebot or the AI answer bots, or can&rsquo;t be fetched at
-                  all. Both scores stay at 40 or below until that is fixed, however good the rest of
-                  the site is — so fix it first.
+                  {CAP_RULE} The report names the rule that triggered it and shows the uncapped scores.
                 </p>
               </div>
               <div className="cmpa-card p-7">
                 <h3 className="text-[17px] font-semibold tracking-[-0.5px]">Cited, read, named or absent</h3>
                 <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">
-                  <b>Cited</b>: the answer links to your site, with its source position.{" "}
-                  <b>Read your site, cited others</b>: the engine fetched your pages while searching
-                  but linked elsewhere — your content is close, not chosen.{" "}
-                  <b>Named you, no link</b>: the brand is mentioned without a link.{" "}
-                  <b>Absent</b>: none of these.
+                  <b>Cited</b>: the answer links to your site, with its source position in that
+                  answer. <b>Read your site, cited others</b>: your page was among the sources the
+                  engine retrieved, but the answer linked elsewhere. <b>Named without a link</b>: the
+                  brand is mentioned without a link. <b>Absent</b>: none of these. A search with no AI
+                  Overview, or an engine that couldn&rsquo;t be reached, is recorded separately and
+                  never counted as absent.
                 </p>
               </div>
               <div className="cmpa-card p-7">
                 <h3 className="text-[17px] font-semibold tracking-[-0.5px]">After you fix the top items</h3>
                 <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">
-                  Every fix in the list shows the AEO and GEO points it is worth, so you know the gain
-                  before you start. Re-run the audit and the report shows what got fixed, what newly
-                  broke and how both scores actually moved.
+                  Every fix shows an estimate of the AEO and GEO points it is worth. Estimates overlap,
+                  so they don&rsquo;t add up, and a higher score doesn&rsquo;t predict a new citation.
+                  Re-run the audit and the report shows what got fixed, what newly broke and how both
+                  scores actually moved.
                 </p>
               </div>
             </div>
@@ -1101,7 +1243,7 @@ export default function AeoGeoAuditPage() {
         </section>
 
         {/* ── fix first ── */}
-        <section id="plan" className="scroll-mt-24 pb-20 sm:pb-28">
+        <section id="fixes" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={`${WRAP} grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]`}>
             <div className="cmpa-soft order-2 p-5 sm:p-7 lg:order-1">
               <div className="mb-4 flex items-center justify-between">
@@ -1116,7 +1258,7 @@ export default function AeoGeoAuditPage() {
                       <div className="text-[15px] font-semibold tracking-[-0.3px]">{f.title}</div>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         <span className={`aeo-tag${f.sev === "Critical" ? " crit" : ""}`}>{f.sev}</span>
-                        <span className="aeo-tag gain">{f.gain}</span>
+                        <span className="aeo-tag gain">est. {f.gain}</span>
                         <span className="aeo-tag">{f.effort}</span>
                         <span className="aeo-tag">{f.where}</span>
                       </div>
@@ -1124,6 +1266,11 @@ export default function AeoGeoAuditPage() {
                   </div>
                 ))}
               </div>
+              <p className="mt-4 text-[13px] leading-[1.55] text-[var(--body)]">
+                <b className="font-semibold">Example fix card:</b> &ldquo;Two blog articles have no visible
+                author. Add a real byline linked to an author profile and keep the article markup
+                consistent. Re-run the check on both pages.&rdquo; The estimated effect is shown separately.
+              </p>
             </div>
 
             <div className="order-1 lg:order-2">
@@ -1131,11 +1278,13 @@ export default function AeoGeoAuditPage() {
                 <b>Output</b>
                 What you get back
               </span>
-              <h2 className="cmpa-h2 mt-5">Every fix, ranked by what it&rsquo;s worth</h2>
+              <h2 className="cmpa-h2 mt-5">Every fix, ranked by estimated impact and effort</h2>
               <p className="cmpa-lead mt-4 max-w-[52ch]">
-                Each failing rule is sorted by the points it adds to AEO and GEO for the effort it
-                takes — so the quick, high-impact fixes rise to the top. For the wider picture, see
-                our <InLink href={GUIDE.checklist}>AI search optimization checklist</InLink>.
+                Each failing rule is sorted by the estimated points it adds to AEO and GEO, divided by
+                its effort (low 1, medium 2, high 4); ties go to the higher severity, then the rule
+                failing on more pages. Each fix shows its affected pages, severity and effort. For
+                the wider picture, see our{" "}
+                <InLink href={GUIDE.checklist}>AI search optimization checklist</InLink>.
               </p>
               <ul className="mt-7 space-y-3">
                 {OUTPUT_POINTS.map((p) => (
@@ -1163,20 +1312,35 @@ export default function AeoGeoAuditPage() {
             <SectionHead
               label="Fixes"
               name="Improve"
-              title="How to improve your GEO score"
-              sub="The six changes that map most directly to what the audit scores, with the category each one feeds."
+              title="How to improve your AEO and GEO scores"
+              sub="One practical action for each of the seven scored categories, and the evidence to check afterwards. A better tool score is not the same as a change in real AI answers — re-run the measured questions to see those."
             />
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {IMPROVE.map((s) => (
                 <div key={s.title} className="cmpa-card flex flex-col p-7">
-                  <span className="text-[12.5px] text-[var(--muted)]">{s.category}</span>
+                  <span className="text-[12.5px] text-[var(--muted)]">{s.weights}</span>
                   <h3 className="mt-2 text-[17px] font-semibold tracking-[-0.5px]">{s.title}</h3>
-                  <p className="mt-2 mb-4 text-[14.5px] leading-[1.6] text-[var(--body)]">{s.text}</p>
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">{s.text}</p>
+                  <p className="mt-3 mb-4 text-[13.5px] leading-[1.55] text-[var(--muted)]">
+                    <b className="font-semibold text-[var(--ink)]">After the fix:</b> {s.after}
+                  </p>
                   <span className="mt-auto text-[14px]">
                     <InLink href={s.href}>{s.link} →</InLink>
                   </span>
                 </div>
               ))}
+              <div className="cmpa-soft flex flex-col p-7">
+                <span className="text-[12.5px] text-[var(--muted)]">Optional tip</span>
+                <h3 className="mt-2 text-[17px] font-semibold tracking-[-0.5px]">An llms.txt file</h3>
+                <p className="mt-2 mb-4 text-[14.5px] leading-[1.6] text-[var(--body)]">
+                  A short Markdown file at your site&rsquo;s root that says what the site is and links its
+                  key pages. Few engines read it yet, so treat it as a cheap extra, not a route to
+                  citations.
+                </p>
+                <span className="mt-auto text-[14px]">
+                  <InLink href={GUIDE.llmsTxt}>llms.txt explained →</InLink>
+                </span>
+              </div>
             </div>
           </div>
         </section>
@@ -1203,16 +1367,21 @@ export default function AeoGeoAuditPage() {
         {/* ── how it works ── */}
         <section id="how" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
-            <SectionHead label="Setup" name="How it works" title="One domain in, a ranked fix list out" />
+            <SectionHead label="Setup" name="How it works" title="How to run an AEO and GEO audit" />
             <div className="cmpa-steps mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((s) => (
-                <div key={s.n} className="cmpa-card flex flex-col p-7">
+              {STEPS.map((s, i) => (
+                <div key={s.n} id={`step-${i + 1}`} className="cmpa-card flex scroll-mt-24 flex-col p-7">
                   <span className="cmpa-step-n">{s.n}</span>
                   <h3 className="mt-5 text-[17px] font-semibold tracking-[-0.5px]">{s.title}</h3>
                   <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">{s.text}</p>
                 </div>
               ))}
             </div>
+            <p className="mx-auto mt-6 max-w-[72ch] text-center text-[14.5px] leading-[1.6] text-[var(--body)]">
+              Re-audits compare like with like — the same engines, market and page scope — so recheck
+              after fixes, major site changes or periodically. Between audits, follow the same questions
+              with the <InLink href="/ai-rank-tracker">AI Rank Tracker</InLink>.
+            </p>
           </div>
         </section>
 
@@ -1265,9 +1434,12 @@ export default function AeoGeoAuditPage() {
         {/* The shared note reads "audits needs a paid plan"; fixed here until sample-reports.ts is. */}
         <SampleReport
           {...SAMPLE_REPORTS.aeo}
+          id="sample"
+          downloadOpensReport
           copy={{
             ...SAMPLE_REPORTS.aeo.copy,
-            note: "Example data with all five AI engines asked — opens in a new tab. AEO & GEO audits need a paid plan.",
+            download: "Open report to download PDF",
+            note: "Illustrative data for a fictional retailer, Brightpeak Outdoor, with all five AI engines asked — a different example from the demo and the hero. Opens in a new tab. AEO & GEO audits need paid access.",
           }}
           spacing="pb-20 sm:pb-28"
         />
@@ -1279,7 +1451,7 @@ export default function AeoGeoAuditPage() {
               label="Pricing"
               name="Credits"
               title="Choose the plan that fits"
-              sub="AEO audits are on every paid plan, on one balance with rank tracking, AI visibility, site audits and keyword research. Audit counts below assume one engine (ChatGPT) per audit."
+              sub={`AEO & GEO audits are on every paid plan, on one balance with rank tracking, AI visibility, site audits and keyword research, and paid access still needs enough credits. Audit counts below assume one engine (ChatGPT) per audit. ${LITE_PLAN.label}'s ${LITE_PLAN.credits} credits a month fall five short of a one-engine audit.`}
             />
             <PricingGrid
               unit="audits"
@@ -1293,9 +1465,10 @@ export default function AeoGeoAuditPage() {
                   Not sure which engines to ask?
                 </p>
                 <p className="mt-1.5 max-w-[62ch] text-[14.5px] leading-[1.55] text-[var(--body)]">
-                  ChatGPT alone is 105 credits an audit, every engine except Claude is 345, and all
-                  five are 1,545. Tell us how many sites you look after and we will size the balance
-                  for you.
+                  One standard engine (ChatGPT, Gemini or AI Overviews) is 105 credits an audit,
+                  Perplexity alone 165, Claude alone 1,245, four engines without Claude 345 and all
+                  five 1,545 — so a 500-credit balance covers one four-engine audit, not a five-engine
+                  one. Tell us how many sites you look after and we will size the balance for you.
                 </p>
               </div>
               <a href="mailto:support@freeserp.com" className="cmpa-btn cmpa-btn-sm cmpa-btn-ink shrink-0">
@@ -1305,7 +1478,6 @@ export default function AeoGeoAuditPage() {
           </div>
         </section>
 
-        <Testimonials />
         <Faq faqs={FAQS} />
       </main>
 
@@ -1317,11 +1489,12 @@ export default function AeoGeoAuditPage() {
               Find out <span className="cmpa-grad-text">what AI says about you</span>
             </h2>
             <p className="mx-auto mt-5 max-w-[54ch] text-[16px] leading-[1.6] text-white/60">
-              Two scores, real answers from five AI engines and a fix list ranked by impact. On
-              any paid plan from $9/month.
+              Two readiness scores, measured answers from up to five AI engines and a fix list
+              ranked by estimated impact and effort. Paid access required; audits start at{" "}
+              {CREDITS_PER_AUDIT} credits.
             </p>
             <div className="mt-8 flex justify-center">
-              <Cta placement="final_cta" label="Audit my site" />
+              <Cta placement="final_cta" label="Run a paid audit" />
             </div>
           </div>
         </div>
@@ -1382,7 +1555,7 @@ function HeroChat() {
             <div className="mt-2.5 grid gap-2">
               <div className="aeo-src me">
                 <span className="n">1</span>
-                <span className="font-semibold">yoursite.com</span>
+                <span className="font-semibold">yoursite.com/crm-guide</span>
                 <span className="aeo-pill">Cited · #1</span>
               </div>
               <div className="aeo-src">
@@ -1394,6 +1567,10 @@ function HeroChat() {
                 review-site.com
               </div>
             </div>
+            <p className="mt-3 text-[11.5px] leading-[1.45] text-[var(--muted)]">
+              Illustrative answer for a fictional CRM. &ldquo;Cited · #1&rdquo; means this answer listed
+              your page as its first source; a position applies to that one answer only.
+            </p>
           </div>
         </div>
       </div>
@@ -1547,36 +1724,6 @@ function PricingGrid({
         </article>
       ))}
     </div>
-  );
-}
-
-/** The home page's own testimonials, imported rather than invented. */
-function Testimonials() {
-  return (
-    <section className="pb-20 sm:pb-28">
-      <div className={WRAP}>
-        <SectionHead label="Use case" name="Customers" title="See why teams switch" />
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="cmpa-card flex flex-col p-7">
-              <div className="flex gap-1 text-[#f5a623]" aria-label="Rated 5 out of 5">
-                {[0, 1, 2, 3, 4].map((s) => (
-                  <Star key={s} className="h-3.5 w-3.5" fill="currentColor" strokeWidth={0} />
-                ))}
-              </div>
-              <blockquote className="mt-5 mb-auto text-[15px] leading-[1.6]">{t.text}</blockquote>
-              <figcaption className="mt-7 flex items-center gap-3">
-                <Image src={t.img} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
-                <span>
-                  <span className="block text-[14px] font-semibold">{t.name}</span>
-                  <span className="block text-[13px] text-[var(--muted)]">{t.role}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 

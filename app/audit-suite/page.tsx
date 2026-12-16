@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SampleReport } from "@/components/landing/SampleReport";
 import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
 import Image from "next/image";
+import Link from "next/link";
 import { Inter } from "next/font/google";
 import {
   ArrowRight,
@@ -14,12 +15,10 @@ import {
   Gauge,
   Layers,
   MessageSquareText,
-  Star,
   Users,
   Wallet,
 } from "lucide-react";
 import { LogoMark } from "@/components/landing/ui/Logo";
-import { TESTIMONIALS } from "@/components/home/data";
 import { CREDIT_PLANS } from "@/app/pricing/PricingPlans";
 import { Cta } from "./Cta";
 import { SignupPopup } from "./SignupPopup";
@@ -76,10 +75,12 @@ const inter = Inter({
   display: "swap",
 });
 
-const TITLE = "SEO Audit Tools: Site, Page & AI Search Audits | FreeSERP";
-// The 1,000-page figure the SEO review suggested is left out: the backend's
-// plan budget (billing/planLimits auditMaxPages) is 500 pages on paid plans.
-const DESCRIPTION = `SEO audit tools in one suite: crawl your site, grade pages on 63 checks, audit AI visibility and compare rivals. See a free sample report. From $${CREDIT_PLANS[0].price}/mo.`;
+// Pre-launch copy from the page-optimisation handoff. When a free one-page check
+// ships, switch to "Free SEO Audit Tool for One Page | AI & Maps | FreeSERP".
+const TITLE = "SEO Audit Tool for Sites, Pages, AI & Maps | FreeSERP";
+const DESCRIPTION =
+  "Compare pages with top results, map internal links and check AI citations and Google Maps visibility. Explore nine SEO tools and a sample audit report.";
+const STARTER = CREDIT_PLANS[0];
 
 const baseMetadata: Metadata = {
   title: TITLE,
@@ -150,15 +151,15 @@ const HERO_SHOT: Shot = {
   src: "/shots/site-audit.png",
   width: 3200,
   height: 2000,
-  alt: "FreeSERP Full Website Audit: a crawl of patagonia.com in progress at 428 of 1,000 pages, with 735 findings rolled up into a prioritised issue list",
+  alt: "Example site crawl in a demo workspace with invented data: a Full Website Audit in progress, with affected URLs grouped by issue and severity",
 };
 
 /** What the hero screenshot is actually showing, said in four lines. */
 const HERO_POINTS = [
-  "Up to 1,000 pages in one crawl",
+  "Up to 1,000 pages per crawl, depending on plan",
   "Findings ranked Critical, Warning, Notice",
   "Every issue counted across every page",
-  "5 credits per 20 pages",
+  "5 credits per 20 pages, with a 20-page minimum",
 ];
 
 interface Feature {
@@ -181,8 +182,8 @@ const FEATURES: Feature[] = [
     label: "Crawl",
     kicker: "Full Website Audit",
     title: "The whole site, graded and grouped",
-    body: "Where every SEO audit starts: can search engines reach, crawl and index your pages? The website audit tool reads robots.txt, the XML sitemap, noindex tags, canonicals and HTTPS along the way, and when the crawl finishes it is a report, not a progress bar — one site average over six category grades, then every finding grouped by issue or page, with the URLs and the exact element behind each one.",
-    link: { text: "website audit tool", href: "/site-audit" },
+    body: "Where every SEO audit starts: can search engines reach, crawl and index your pages? The technical SEO audit tool reads robots.txt, the XML sitemap, noindex tags, canonicals and HTTPS along the way, and when the crawl finishes it is a report, not a progress bar — one site average with a grade per category, then every finding grouped by issue or page, with the URLs and the exact element behind each one.",
+    link: { text: "technical SEO audit tool", href: "/site-audit" },
     points: [
       "A site average, and a grade per category",
       "Findings by issue, or by page, either way",
@@ -200,7 +201,7 @@ const FEATURES: Feature[] = [
     key: "page-audit",
     label: "Audit",
     kicker: "Page Audit",
-    title: "One page, 63 checks, graded",
+    title: "One page, 63 Page Audit rules, graded",
     link: { text: "on-page SEO audit", href: "/page-audit" },
     body: "The on-page SEO audit, for the page you actually care about: titles, meta descriptions, headings, alt text, mobile viewport, tap targets, Core Web Vitals and more, scored end to end. Six category grades sit under one overall score, and every failed check says what it found, why it matters and where.",
     points: [
@@ -222,7 +223,7 @@ const FEATURES: Feature[] = [
     kicker: "Competitor Analysis",
     title: "Your page against the ones ranking above it",
     link: { text: "competitor SEO analysis", href: "/competitor-analysis" },
-    body: "The competitive audit, as a competitor SEO analysis one keyword at a time. Pick a keyword and FreeSERP puts your page beside the pages beating you, scored on the same 63 on-page checks. Not a list of what they rank for — a column-by-column read of what they do differently on the page that outranks yours.",
+    body: "The competitive audit, as a competitor SEO analysis one keyword at a time. Pick a keyword and FreeSERP puts your page beside up to ten competing results, every page scored on the same checks in the same columns. Not a list of what they rank for — a column-by-column read of what each page does differently.",
     points: [
       "Your domain and the pages above it, side by side",
       "Overall SEO score plus every check behind it",
@@ -255,6 +256,36 @@ const FEATURES: Feature[] = [
       height: 1680,
       alt: "FreeSERP Internal Links Analysis: 428 pages crawled with 3,914 internal links, 4 orphan pages and a max depth of 5, drawn as a node graph",
     },
+  },
+  {
+    // Costs: aeo.audit (9 base + 12 per engine unit) × 5 — ChatGPT alone is 105.
+    key: "aeo-geo-audit",
+    label: "AI search",
+    kicker: "AEO & GEO Audit",
+    title: "AI SEO audit tool for answers and citations",
+    body: "The AI search part of the audit. The AEO & GEO audit reads robots.txt for AI crawler access, looks for llms.txt, validates your structured data, checks the content is there without JavaScript, and scores answer-first structure, trust and freshness. Then it puts ten questions a customer would ask to each AI engine you pick, and shows whether the answers cite you or someone else.",
+    link: { text: "AEO & GEO audit", href: "/aeo-geo-audit" },
+    points: [
+      "AI crawler access in robots.txt, and llms.txt",
+      "Structured data, and content readable without JavaScript",
+      "ChatGPT, Gemini, AI Overviews, Perplexity or Claude",
+      "From 105 credits an audit",
+    ],
+  },
+  {
+    // Costs: gbp.audit 60 + the 3×3 grid's maps.scan.point 35 = 95.
+    key: "google-maps-audit",
+    label: "Local",
+    kicker: "Google Maps Audit",
+    title: "Google Maps and Business Profile audit",
+    body: "For businesses that win customers on Google Maps. Paste a Maps link and the Google Maps audit grades the Business Profile on 50+ checks — profile details, reviews, photos, posts, the website behind it and local citations — scans a 3×3 local rank grid, sets it beside your top Maps competitors and ends in a 30-day fix plan. No Google sign-in needed.",
+    link: { text: "Google Maps audit", href: "/google-maps-audit" },
+    points: [
+      "50+ checks across eight categories",
+      "A 3×3 local rank grid around the business",
+      "Your top Maps competitors, side by side",
+      "A 30-day fix plan · 95 credits an audit",
+    ],
   },
   {
     key: "keywords",
@@ -316,36 +347,6 @@ const FEATURES: Feature[] = [
       alt: "FreeSERP Keyword Score Checker: a page scored 86, Grade A, split into on-page 91 and off-page 78, with Domain Authority 91, Page Authority 64, backlink counts and the page's TTFB, LCP and CLS",
     },
   },
-  {
-    // Costs: aeo.audit (9 base + 12 per engine unit) × 5 — ChatGPT alone is 105.
-    key: "aeo-geo-audit",
-    label: "AI search",
-    kicker: "AEO & GEO Audit",
-    title: "Will AI answers cite you?",
-    body: "The AI search part of the audit. The AEO & GEO audit reads robots.txt for AI crawler access, looks for llms.txt, validates your structured data, checks the content is there without JavaScript, and scores answer-first structure, trust and freshness. Then it puts ten questions a customer would ask to each AI engine you pick, and shows whether the answers cite you or someone else.",
-    link: { text: "AEO & GEO audit", href: "/aeo-geo-audit" },
-    points: [
-      "AI crawler access in robots.txt, and llms.txt",
-      "Structured data, and content readable without JavaScript",
-      "ChatGPT, Gemini, AI Overviews, Perplexity or Claude",
-      "From 105 credits an audit",
-    ],
-  },
-  {
-    // Costs: gbp.audit 60 + the 3×3 grid's maps.scan.point 35 = 95.
-    key: "google-maps-audit",
-    label: "Local",
-    kicker: "Google Maps Audit",
-    title: "Local: Google Business Profile audit",
-    body: "For businesses that win customers on Google Maps. Paste a Maps link and the Google Maps audit grades the Business Profile on 50+ checks — profile details, reviews, photos, posts, the website behind it and local citations — scans a 3×3 local rank grid, sets it beside your top Maps competitors and ends in a 30-day fix plan. No Google sign-in needed.",
-    link: { text: "Google Maps audit", href: "/google-maps-audit" },
-    points: [
-      "50+ checks across eight categories",
-      "A 3×3 local rank grid around the business",
-      "Your top Maps competitors, side by side",
-      "A 30-day fix plan · 95 credits an audit",
-    ],
-  },
 ];
 
 /**
@@ -353,53 +354,82 @@ const FEATURES: Feature[] = [
  * tool below really runs (page-audit's 63 rules, the AEO engine's checks, the
  * link graph, the keyword lookups), and `tools` names which.
  */
-const CHECKLIST = [
+const CHECKLIST: {
+  title: string;
+  tools: { name: string; href: string }[];
+  text: string;
+  next: string;
+  chips: string[];
+}[] = [
   {
     title: "Indexing & crawlability",
-    tools: "Full Website Audit",
+    tools: [{ name: "Full Website Audit", href: "/site-audit" }],
     text: "If search engines cannot reach or index a page, nothing else on this list matters. The crawl reads robots.txt, the XML sitemap, noindex tags and headers, and canonical tags on every page it finds.",
+    next: "Fix unintended blocks first, then confirm actual index status in Search Console.",
     chips: ["Robots.txt blocking", "XML sitemap", "Noindex tags", "Canonical tags"],
   },
   {
     title: "Security",
-    tools: "Full Website Audit and Page Audit",
+    tools: [
+      { name: "Full Website Audit", href: "/site-audit" },
+      { name: "Page Audit", href: "/page-audit" },
+    ],
     text: "Every page should load over HTTPS with a valid SSL certificate. The audit also checks the domain's SPF and DMARC records.",
+    next: "Renew or fix the certificate and redirect HTTP to HTTPS, then recrawl the affected URLs.",
     chips: ["HTTPS & SSL", "SPF & DMARC"],
   },
   {
     title: "On-page",
-    tools: "Page Audit",
+    tools: [{ name: "Page Audit", href: "/page-audit" }],
     text: "How each page is built for search: its title, meta description, one H1 and a sensible heading order, alt text, URLs, language and hreflang, and the tags that shape a shared link.",
+    next: "Fix the template first when the same issue repeats across many pages.",
     chips: ["Title length", "Meta description length", "Duplicate H1", "Heading hierarchy", "Missing alt text", "Friendly URLs", "Hreflang", "Open Graph image"],
   },
   {
     title: "Mobile & Core Web Vitals",
-    tools: "Page Audit and Keyword Score Checker",
-    text: "The mobile viewport, tap target and font sizes, then PageSpeed on mobile and desktop with Core Web Vitals, load time and page size. The Keyword Score Checker reports TTFB, FCP, LCP and CLS beside your target keyword.",
+    tools: [
+      { name: "Page Audit", href: "/page-audit" },
+      { name: "Keyword Score Checker", href: "/keyword-score-checker" },
+    ],
+    text: "The mobile viewport, tap target and font sizes, then PageSpeed on mobile and desktop with Core Web Vitals, load time and page size. The Keyword Score Checker reports TTFB, FCP, LCP and CLS beside your target keyword. These are lab diagnostics, not field data.",
+    next: "Start with the slowest important pages; mark any metric that couldn't be measured as unavailable.",
     chips: ["Mobile viewport", "Tap target size", "Core Web Vitals", "Largest Contentful Paint", "Page speed"],
   },
   {
     title: "Site architecture",
-    tools: "Internal Link Analysis and Full Website Audit",
+    tools: [
+      { name: "Internal Link Analysis", href: "/internal-link-analysis" },
+      { name: "Full Website Audit", href: "/site-audit" },
+    ],
     text: "How pages link to each other: which ones nothing links to, how many clicks deep each sits from the homepage, and where link equity pools. The site crawl flags broken internal links on the way.",
+    next: "Link orphan and deep pages from relevant hubs, and fix broken links.",
     chips: ["Orphan pages", "Crawl depth", "Link equity share", "Broken internal links"],
   },
   {
     title: "Content",
-    tools: "Competitor Analysis and Keyword Magic Tool",
-    text: "Whether a page says enough, and about the right terms. Competitor Analysis sets your word count and keyword use beside the pages above you; the Keyword Magic Tool finds the related searches worth covering.",
+    tools: [
+      { name: "Competitor Analysis", href: "/competitor-analysis" },
+      { name: "Keyword Magic Tool", href: "/keyword-research" },
+    ],
+    text: "Whether a page says enough, and about the right terms. Competitor Analysis sets your word count and keyword use beside the competing pages; the Keyword Magic Tool finds the related searches worth covering.",
+    next: "Check search intent, original evidence, accuracy and freshness before adding more words.",
     chips: ["Word count", "Keyword occurrences", "Search volume", "Keyword difficulty", "CPC", "Search intent"],
   },
   {
     title: "Authority & backlinks",
-    tools: "Competitor Analysis and Keyword Score Checker",
+    tools: [
+      { name: "Competitor Analysis", href: "/competitor-analysis" },
+      { name: "Keyword Score Checker", href: "/keyword-score-checker" },
+    ],
     text: "Domain Authority, Page Authority and backlink counts for your page and the ones outranking it — usually enough to tell whether authority is the gap. It is a comparison, not a link-by-link backlink audit.",
+    next: "Use a dedicated backlink tool when you need new and lost links.",
     chips: ["Domain Authority", "Page Authority", "Backlink counts"],
   },
   {
     title: "AI search readiness",
-    tools: "AEO & GEO Audit",
+    tools: [{ name: "AEO & GEO Audit", href: "/aeo-geo-audit" }],
     text: "Whether AI crawlers may read the site, whether the content is there without JavaScript, and whether ChatGPT, Gemini, AI Overviews, Perplexity and Claude actually cite it.",
+    next: "Allow the crawlers you want, fix rendering, then rerun the same questions.",
     chips: ["AI crawler access", "llms.txt", "Structured data", "Content without JavaScript", "AI citations"],
   },
 ];
@@ -419,11 +449,11 @@ const STEPS = [
     text: "Run Internal Link Analysis to see crawl depth, where link equity pools, and the orphan pages nothing links to.",
   },
   {
-    name: "Audit your key pages on 63 checks",
-    text: "Put the pages that earn your traffic through the Page Audit for on-page, mobile and speed, and ask the finished audit what to fix first.",
+    name: "Inspect your priority pages",
+    text: "Put the pages that earn your traffic through the Page Audit's 63 rules for on-page, mobile and speed, and ask the finished audit what to fix first.",
   },
   {
-    name: "Compare with the pages outranking you",
+    name: "Compare rivals",
     text: "Use Competitor Analysis on the keywords where you are close but not first, check where you rank in Keywords, and plan new or refreshed content with the Keyword Magic Tool and the Keyword Score Checker.",
   },
   {
@@ -434,19 +464,27 @@ const STEPS = [
 
 const AGENCY = CREDIT_PLANS.find((p) => p.slug === "agency-3k")!;
 
-const AGENCY_POINTS = [
-  "Audit a prospect's site before the pitch: a page audit is 5 credits, a 100-page crawl 25.",
-  "Re-crawl each client after a round of fixes to show what changed.",
-  "Export any report as PDF or CSV for the client report you already send.",
-  "Share Competitor Analysis reports by link, under your agency's name.",
-  `One credit balance across every client and every tool. The ${AGENCY.label} plan's ${AGENCY.credits.toLocaleString()} credits crawl about ${(Math.floor(AGENCY.credits / 5) * 20).toLocaleString()} pages a month.`,
+/** The agency workflow. A verified client result is a fourth step to add once one is approved. */
+const AGENCY_STEPS = [
+  {
+    title: "Scope the client work",
+    text: "Review one prospect page for 5 credits. A 100-page crawl uses 25 credits. Show which issues affect templates or important pages before quoting a fix.",
+  },
+  {
+    title: "Share the evidence",
+    text: "Open an affected URL with the client. Share the supported report or export — Competitor Analysis can be shared by link under your agency's name. Ask about custom team reporting if the client requires your branding on audit reports.",
+  },
+  {
+    title: "Assign and retest",
+    text: `Record the issue, affected pages, owner and due date. Crawl the same scope after delivery and compare the remaining findings. The ${AGENCY.label} plan's ${AGENCY.credits.toLocaleString()} credits cover about ${(Math.floor(AGENCY.credits / 5) * 20).toLocaleString()} crawled pages a month across multiple crawls, with no other spend.`,
+  },
 ];
 
 const STATS = [
   { value: String(FEATURES.length), label: "tools on one credit balance" },
-  { value: "63", label: "on-page checks per page" },
-  { value: "1,000", label: "pages in a single crawl" },
-  { value: "100", label: "free credits a month for 3 months" },
+  { value: "63", label: "Page Audit rules per page" },
+  { value: "1,000", label: "pages at most per crawl, depending on plan" },
+  { value: "100", label: "free credits a month for 3 months — Google rank tracking only" },
 ];
 
 const PERSONAS = [
@@ -454,24 +492,27 @@ const PERSONAS = [
     icon: Building2,
     title: "Agencies",
     text: "Audit a prospect's site before the pitch, and every client's on the same schedule. Exports drop into the report you already send.",
+    next: { href: "#agencies", label: "See the client report workflow" },
   },
   {
     icon: Users,
     title: "In-house SEO",
-    text: "Turn a vague 'the site has issues' into a list with counts against it — and the comparison that says which fix moves a ranking.",
+    text: "Turn a vague 'the site has issues' into a list with counts against it — and a comparison with the pages above you.",
+    next: { href: "/competitor-analysis", label: "Compare a page with rivals" },
   },
   {
     icon: Code2,
     title: "Developers and owners",
     text: "Find the broken links, the 4MB hero images and the pages nothing links to, without learning an SEO platform first.",
+    next: { href: "#checklist", label: "Open the issue checklist" },
   },
 ];
 
 const BENEFITS = [
   {
     icon: Wallet,
-    title: "One balance, every tool",
-    text: "Credits are shared across audits, analyses, keyword research and rank tracking. Any paid plan unlocks every tool.",
+    title: "One credit balance",
+    text: "On paid plans, audits, analyses, keyword research and rank tracking all spend the same credits.",
   },
   {
     icon: Gauge,
@@ -490,8 +531,8 @@ const BENEFITS = [
   },
   {
     icon: Download,
-    title: "Export anything",
-    text: "CSV and PDF export on every report, so the findings live in your stack rather than behind our login.",
+    title: "Exports by tool",
+    text: "PDF or CSV for the site audit, PDF for the page audit, and CSV, JSON or Markdown for competitor analysis — so the findings live in your stack.",
   },
   {
     icon: Layers,
@@ -509,6 +550,7 @@ const FREE_POINTS = [
 
 const PAID_POINTS = [
   "All nine tools, audits included",
+  "Audits of your own URLs",
   "Full Keyword Magic result pages",
   "CSV and PDF export",
   "Cancel anytime",
@@ -517,35 +559,55 @@ const PAID_POINTS = [
 const FAQS = [
   {
     q: "What is an SEO audit?",
-    a: "An SEO audit is a health check of everything that decides whether search engines can find, understand and rank your pages: whether they are crawled and indexed, how the site is structured, how each page is built, how fast and mobile-friendly it is, how it compares with the competition and where it ranks today. The point is not the report itself but a prioritised list of fixes.",
+    a: "An SEO audit checks whether search engines can reach and understand your pages. It identifies technical issues, content gaps and links that need attention so you can decide what to fix first.",
+  },
+  {
+    q: "How do I audit a website for SEO?",
+    a: "Crawl the site, check indexing and crawl access, and map internal links. Review priority pages, compare them with competing results and check AI visibility. Assign each fix and recrawl once it ships.",
+  },
+  {
+    q: "Can ChatGPT do an SEO audit?",
+    a: "ChatGPT can help interpret a report and draft fixes. Use a crawler and performance measurements to collect evidence first. On a completed FreeSERP Page Audit, you can ask which issue to fix first for 5 credits per question.",
+  },
+  {
+    q: "What are the best SEO audit tools for agencies?",
+    a: "Compare crawl limits, branded reports, client access, export formats and the cost of repeating each audit. Try the same client brief in two tools and check whether a developer can act on the report.",
+  },
+  {
+    q: "Is there a free SEO audit tool here?",
+    a: "You can use the interactive demo and view an example report without an account. Running an audit of your own site requires a paid plan. The separate Google rank tracking trial does not include audits.",
+  },
+  {
+    q: "Which issues should I fix first?",
+    a: "Start with important pages that cannot be crawled or indexed as intended. Then review widespread template problems, broken links and mobile performance. Rank tasks by severity, affected pages and business value.",
+  },
+  {
+    q: "What does the technical SEO audit checklist cover?",
+    a: "Review crawl access, indexing directives, canonicals, HTTPS, status codes, mobile rendering, performance and internal links. Confirm actual index status in Search Console and check the same URLs after fixes.",
+  },
+  {
+    q: "Can I put my brand on a client report?",
+    a: "Custom team plans offer branded reporting. Confirm the specific audit and export format with the team before choosing a plan. A named share link for Competitor Analysis is a separate option.",
+  },
+  {
+    q: "Does an audit check AI visibility and Google Maps?",
+    a: "The AEO & GEO audit reviews access and citations for selected AI engines — ChatGPT, Gemini, Google AI Overviews, Perplexity and Claude, from 105 credits with one engine. The Google Maps audit reviews your Business Profile, nearby competitors and a local rank grid for 95 credits. They run separately on the same paid balance.",
+  },
+  {
+    q: "How often should I repeat an audit?",
+    a: "Check important pages after major edits and recrawl after a migration or release. A monthly review suits frequently updated sites. A quarterly check can work for quieter sites. Verify critical fixes promptly.",
+  },
+  {
+    q: "Does an SEO audit change my rankings?",
+    a: "An audit reads your site and reports what it finds. You choose which changes to publish. Compare technical findings and keyword performance after the work, allowing for changes in demand and competing pages.",
   },
   {
     q: "What should a complete SEO audit checklist cover?",
     a: "Indexing (are your important pages in Google at all), crawlability (robots.txt, XML sitemap, noindex and canonical tags), security (HTTPS and SSL), rankings and traffic, site architecture (internal links, orphan pages, crawl depth, URL structure), on-page SEO (titles, meta descriptions, headings, keyword use, alt text), content quality and freshness, mobile-friendliness, page speed and Core Web Vitals, backlinks and authority, and how you stack up against the pages ranking above you.",
   },
   {
-    q: "Which issues should I fix first?",
-    a: "Work from severity and reach. Critical findings come before warnings, and warnings before notices; an issue that touches hundreds of pages, or the pages that earn your traffic, beats a one-off. Anything stopping a page being crawled or indexed goes to the top, because no amount of on-page work helps a page Google cannot see. Grouping findings by issue in the site audit shows you that reach at a glance.",
-  },
-  {
     q: "Does the audit check mobile-friendliness and Core Web Vitals?",
-    a: "Yes. The Page Audit checks the mobile viewport, tap target size and font size, runs PageSpeed for both mobile and desktop, and reports Core Web Vitals alongside load time and page size. Competitor Analysis and the Keyword Score Checker put the same speed figures beside your target keyword.",
-  },
-  {
-    q: "Does the audit check visibility in ChatGPT and AI Overviews?",
-    a: "Yes, with the AEO & GEO Audit. It checks whether AI crawlers are allowed in robots.txt, looks for llms.txt, validates structured data and checks the content is readable without JavaScript. Then it puts ten questions a customer would ask to the engines you pick — ChatGPT, Gemini, Google AI Overviews, Perplexity and Claude — and marks whether each answer cites you, and which domains it cites instead. ChatGPT alone is 105 credits an audit.",
-  },
-  {
-    q: "Can ChatGPT do an SEO audit?",
-    a: "Not on its own. A chat assistant can read a page or two you point it at, but it cannot crawl a whole site, run PageSpeed to measure Core Web Vitals, or know a real search volume. FreeSERP crawls with its own browser, takes volumes from a keyword database, and then lets you ask the finished page audit follow-up questions in plain English — 5 credits a question.",
-  },
-  {
-    q: "Is the SEO audit free?",
-    a: `The sample report is free to open, no account needed. Running audits needs a paid plan, from $${CREDIT_PLANS[0].price}/month for ${CREDIT_PLANS[0].credits.toLocaleString()} credits: a page audit is 5 credits and a site crawl 5 credits per 20 pages. The free plan needs no card and covers Google rank tracking, with 100 credits a month for your first 3 months.`,
-  },
-  {
-    q: "Will running an audit affect my rankings?",
-    a: "No. The audit only reads your pages, much as a visitor's browser does, and changes nothing on your site. Rankings move when you ship the fixes it finds, not because an audit ran.",
+    a: "Yes. The Page Audit checks the mobile viewport, tap target size and font size, runs PageSpeed for both mobile and desktop, and reports Core Web Vitals alongside load time and page size. These are lab measurements, not field data. Competitor Analysis and the Keyword Score Checker put the same speed figures beside your target keyword.",
   },
   {
     q: "Does it look at backlinks?",
@@ -553,19 +615,15 @@ const FAQS = [
   },
   {
     q: "Why include competitors in an SEO audit?",
-    a: "A technical audit tells you what is broken; a competitive audit tells you what is missing. A page can pass every check and still sit below a rival with deeper content, faster load times or more authority. Comparing yourself with the pages that outrank you shows which gap actually explains the ranking, so the fix list is ordered by what moves positions rather than by what is easiest to tick off.",
+    a: "A technical audit tells you what is broken; a competitive audit tells you what is missing. A page can pass every check and still sit below a rival with deeper content, faster load times or more authority. Comparing yourself with the pages that outrank you shows which gaps are worth investigating first.",
   },
   {
     q: "What should I do after the audit?",
-    a: "Turn the findings into an action plan: group them by issue, decide what to fix first, and give each fix an owner. Export the report as PDF or CSV for whoever needs to sign it off. Once changes ship, re-crawl to confirm the issues are gone and watch the affected keywords in Keywords to see whether positions follow. Pages whose rankings keep sliding are the first candidates for a content refresh.",
-  },
-  {
-    q: "How often should I run an SEO audit?",
-    a: "Run a full crawl after any redesign, migration or large batch of new pages, and on a regular rhythm in between — monthly for sites that change often, quarterly for quieter ones. Audit individual pages before and after you edit them, and re-crawl any time you want to confirm a fix.",
+    a: "Turn the findings into an action plan: group them by issue, decide what to fix first, and give each fix an owner. Export the report for whoever needs to sign it off. Once changes ship, re-crawl to confirm the issues are gone and watch the affected keywords in Keywords. Treat score improvements and search performance as separate outcomes.",
   },
   {
     q: "What do I get on the free plan?",
-    a: "Google rank tracking: projects, Google keywords, manual rank checks and rank history, with 100 credits a month for your first 3 months and no credit card. Audits, competitor analysis, internal link analysis and keyword research are on paid plans from $9/month.",
+    a: `Google rank tracking: projects, Google keywords, manual rank checks and rank history, with 100 credits a month for your first 3 months and no credit card. Audits, competitor analysis, internal link analysis and keyword research are on paid plans — ${STARTER.label} is $${STARTER.price}/month.`,
   },
   {
     q: "What does each tool cost in credits?",
@@ -573,7 +631,7 @@ const FAQS = [
   },
   {
     q: "How many pages will the site audit crawl?",
-    a: "Up to 1,000 in one crawl. It starts at the URL you give it and follows internal links outward with a real browser, so what it audits is what a visitor can actually reach.",
+    a: "Up to 1,000 pages per crawl, depending on plan. It starts at the URL you give it and follows internal links outward with a real browser, so what it audits is what a visitor can actually reach. Bigger sites need more than one crawl.",
   },
   {
     q: "Is the keyword data real or AI-generated?",
@@ -581,12 +639,73 @@ const FAQS = [
   },
   {
     q: "What is the difference between Page Audit and Keyword Score Checker?",
-    a: "Page Audit grades a page on its own merits across 63 checks in six categories. The Keyword Score Checker scores that same page against one target keyword, including page speed and an authority lookup — it answers 'is this page built to rank for this term', not 'is this page healthy'.",
+    a: "Page Audit grades a page on its own merits across 63 rules in six categories. The Keyword Score Checker scores that same page against one target keyword, including page speed and an authority lookup — it answers 'is this page built to rank for this term', not 'is this page healthy'.",
   },
   {
     q: "Do I need a credit card to start?",
-    a: "No. The free plan needs no card. Paid plans start at $9/month and can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.",
+    a: `No. The free plan needs no card. ${STARTER.label} is $${STARTER.price}/month and plans can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.`,
   },
+];
+
+/** "Which SEO audit tool fits your project?" — reviewed on COMPARE_DATE. */
+const COMPARE_DATE = "December 16, 2026";
+const TOOL_ROWS: { name: string; href: string; fit: string; inspect: string; access: string }[] = [
+  {
+    name: "FreeSERP",
+    href: "/pricing",
+    fit: "Teams moving between technical, page, local and AI audits.",
+    inspect: "Site crawl, 63-rule Page Audit, rival columns, link graph, AI citations and Maps profile audit on one balance.",
+    access: `Sample open to all. ${STARTER.label} $${STARTER.price}/mo billed monthly, or $${STARTER.annual * 12}/year, ${STARTER.credits} credits.`,
+  },
+  {
+    name: "SEOptimer",
+    href: "https://www.seoptimer.com",
+    fit: "Agencies building a branded prospect report.",
+    inspect: "Review white-label PDFs, bulk reporting and lead capture through an embedded checker.",
+    access: "Check current packaging and limits.",
+  },
+  {
+    name: "Semrush",
+    href: "https://www.semrush.com/siteaudit/",
+    fit: "A quick initial check with an option for ongoing site analysis.",
+    inspect: "Compare the SEO and AI search snapshot with the project crawl, history and issue reports.",
+    access: "The free checker and full Site Audit cover different scopes.",
+  },
+  {
+    name: "SEO Site Checkup",
+    href: "https://seositecheckup.com",
+    fit: "A first check with competitor context.",
+    inspect: "Review the optional competitor field, technical results and separate AI visibility features.",
+    access: "Confirm free usage frequency and reporting entitlements.",
+  },
+  {
+    name: "Ahrefs",
+    href: "https://ahrefs.com/site-audit",
+    fit: "Technical discovery and AI crawler readiness.",
+    inspect: "Review AI bot access, visibility of content without JavaScript and structured data issues.",
+    access: "Compare verified-site allowance and crawl frequency with your actual needs.",
+  },
+  {
+    name: "Seobility",
+    href: "https://www.seobility.net/en/",
+    fit: "Scheduled crawls and issue exports across many URLs.",
+    inspect: "Compare prioritization and per-page checks. Look at automated crawl scheduling, CSV and PDF export.",
+    access: "The vendor describes up to 100,000 pages depending on plan. Check the selected tier.",
+  },
+];
+
+/** Figures from the public sample report (Brightpeak Outdoor, fictional). */
+const SAMPLE_FIGURES = [
+  { v: "C+", k: "Grade" },
+  { v: "22", k: "Pages" },
+  { v: "55", k: "Issues" },
+  { v: "16", k: "Fix groups" },
+];
+const SAMPLE_ISSUES = [
+  { issue: "Images missing alt text", pages: 6 },
+  { issue: "Canonical tag missing", pages: 4 },
+  { issue: "Missing description", pages: 3 },
+  { issue: "Slow mobile LCP", pages: 1 },
 ];
 
 const SITE = "https://freeserp.com";
@@ -603,60 +722,83 @@ const WRAP = "mx-auto w-full max-w-[1139px] px-5 sm:px-8";
    ══════════════════════════════════════════════════════════════════════════ */
 
 export default function AuditSuitePage() {
-  // Same shape as components/rank-tracker/copy.ts. Offers come from CREDIT_PLANS
-  // so they can never quote a price checkout does not charge. No aggregateRating.
   const url = `${SITE}/audit-suite`;
-  const schemas = [
+  // One graph. Offers mirror the visible plan cards (monthly) plus Starter's
+  // annual price. No $0 offer until a free single-page check actually works.
+  const offers = [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-        { "@type": "ListItem", position: 2, name: "Audit Suite", item: url },
-      ],
+      "@type": "Offer",
+      name: `${STARTER.label} annual subscription`,
+      price: (STARTER.annual * 12).toFixed(2),
+      priceCurrency: "USD",
+      url: `${SITE}/pricing`,
+      priceSpecification: { "@type": "UnitPriceSpecification", price: (STARTER.annual * 12).toFixed(2), priceCurrency: "USD", billingDuration: "P1Y" },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "FreeSERP SEO Audit Tools",
-      description: DESCRIPTION,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      url,
-      offers: [
-        { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-        ...CREDIT_PLANS.map((p) => ({
-          "@type": "Offer",
-          name: p.label,
-          price: String(p.price),
-          priceCurrency: "USD",
-          description: `${p.credits.toLocaleString()} credits a month`,
-        })),
-      ],
-      featureList: FEATURES.map((f) => f.kicker),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: "How to run an SEO audit in 6 steps",
-      step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
+    ...CREDIT_PLANS.map((p) => ({
+      "@type": "Offer",
+      name: `${p.label} monthly subscription`,
+      price: p.price.toFixed(2),
+      priceCurrency: "USD",
+      url: `${SITE}/pricing`,
+      priceSpecification: { "@type": "UnitPriceSpecification", price: p.price.toFixed(2), priceCurrency: "USD", billingDuration: "P1M" },
+    })),
   ];
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: TITLE,
+        description: DESCRIPTION,
+        isPartOf: { "@id": `${SITE}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#app` },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${url}#app`,
+        name: "FreeSERP SEO Audit Tools",
+        description: DESCRIPTION,
+        url,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        publisher: { "@id": `${SITE}/#organization` },
+        offers,
+        featureList: FEATURES.map((f) => f.kicker),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "SEO Audit Tools", item: url },
+        ],
+      },
+      {
+        "@type": "HowTo",
+        "@id": `${url}#howto`,
+        name: "How to audit a website for SEO in 6 steps",
+        step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text, url: `${url}#step-${i + 1}` })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
 
   return (
     <div className={`ads-scope ${inter.className} w-full overflow-x-hidden`}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
       <Nav solid />
@@ -668,6 +810,19 @@ export default function AuditSuitePage() {
             block in the toolkit below — the flagship tool, in both its states. */}
         <section id="top" className="relative pt-28 pb-6 sm:pt-36">
           <div className={`${WRAP} text-center`}>
+            <nav aria-label="Breadcrumb" className="mb-6 text-[13px] text-[var(--muted)]">
+              <ol className="flex flex-wrap items-center justify-center gap-1.5">
+                <li>
+                  <Link href="/" className="hover:underline">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden>›</li>
+                <li aria-current="page" className="text-[var(--ink)]">
+                  SEO Audit Tools
+                </li>
+              </ol>
+            </nav>
             <a
               href="#page-audit"
               className="inline-flex items-center gap-2.5 rounded-full border border-[#46484d1f] bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-medium text-[var(--body)] transition-colors hover:border-[#46484d3d]"
@@ -679,26 +834,39 @@ export default function AuditSuitePage() {
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
             </a>
 
-            <h1 className="ads-h1 mx-auto mt-7 max-w-[20ch]">
-              SEO audit tools that find what is holding your site back
+            <h1 className="ads-h1 mx-auto mt-7 max-w-[22ch]">
+              SEO audit tools for your site, pages, AI search and Maps
             </h1>
 
-            <p className="ads-lead mx-auto mt-6 max-w-[62ch]">
-              A complete SEO audit workflow in one place. Crawl every page and get one
-              prioritised list of what is broken. Grade a single page against 63 checks. Put
-              yourself beside the pages outranking you, map your internal links, find the
-              keywords worth writing for, and see whether AI answers and Google Maps show you.
+            <p className="ads-lead mx-auto mt-6 max-w-[60ch]">
+              Choose an SEO audit tool for one page or your whole site. Compare your page with top
+              results, map internal links and see which sources AI answers cite. Paid tools share one
+              balance.
             </p>
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href={SAMPLE_REPORTS.audit.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ads-btn ads-btn-lg ads-btn-ghost"
               >
-                View sample report
+                View sample SEO audit report
+              </a>
+              <a href="#pricing" className="ads-btn ads-btn-lg ads-btn-ghost">
+                Compare audit plans
               </a>
             </div>
+            <p className="mt-4 text-[13.5px] text-[var(--body)]">
+              Try the demo and sample report without an account. Auditing your own URL requires a paid
+              plan.
+            </p>
+            <p className="mt-1 text-[13px] text-[var(--muted)]">
+              {STARTER.label} includes {STARTER.credits} credits per month at ${STARTER.price}/mo, billed
+              monthly or ${STARTER.annual * 12}/year.
+            </p>
+            <p className="mt-3 text-[13px] font-semibold">
+              9 tools · 63 Page Audit rules · Up to 1,000 pages per crawl, depending on plan
+            </p>
           </div>
 
           <div className={`${WRAP} mt-12 sm:mt-16`}>
@@ -726,16 +894,18 @@ export default function AuditSuitePage() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-center text-[13px] text-[var(--muted)]">
-              Above: the Full Website Audit, mid-crawl
+            <p className="mx-auto mt-4 max-w-[70ch] text-center text-[13px] text-[var(--muted)]">
+              Example site crawl in progress, from a demo workspace with invented data. Open a finding to
+              see the affected URLs, prioritize fixes and check the same pages again after publishing.
             </p>
           </div>
         </section>
 
         <DemoSection
-          title="Try the SEO audit tools, hands-on"
+          title="Try the SEO audit tools with example data"
+          sub="Example data only — nothing runs on your site and no credits are spent. The AI search and Google Maps audits are shown further down, with links to their own pages."
           tabs={[
-            { label: "Site audit", demo: <SiteAuditDemo /> },
+            { label: "Site audit", demo: <SiteAuditDemo runLabel="Run example crawl" /> },
             { label: "Page audit", demo: <PageAuditDemo /> },
             { label: "Competitors", demo: <CompetitorDemo /> },
             { label: "Internal links", demo: <LinkGraphDemo /> },
@@ -757,9 +927,33 @@ export default function AuditSuitePage() {
                   </span>
                   <h3 className="mt-5 text-[19px] font-semibold tracking-[-0.5px]">{p.title}</h3>
                   <p className="mt-2.5 text-[15px] leading-[1.6] text-[var(--body)]">{p.text}</p>
+                  <a href={p.next.href} className={`mt-4 inline-block text-[14px] ${LINK}`}>
+                    {p.next.label} →
+                  </a>
                 </div>
               ))}
             </div>
+
+            <nav aria-label="On this page" className="mt-10">
+              <ul className="flex flex-wrap justify-center gap-2.5 text-[13.5px] font-medium">
+                {[
+                  ["#tools", "Tools"],
+                  ["#workflow", "Workflow"],
+                  ["#technical", "Technical checks"],
+                  ["#report", "Sample report"],
+                  ["#agencies", "Agencies"],
+                  ["#compare", "Compare tools"],
+                  ["#pricing", "Pricing"],
+                  ["#faq", "FAQs"],
+                ].map(([href, label]) => (
+                  <li key={href}>
+                    <a href={href} className="ads-chip hover:bg-white">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </section>
 
@@ -774,16 +968,19 @@ export default function AuditSuitePage() {
             <SectionHead
               label="Toolkit"
               name="Audit & research"
-              title="Nine SEO audit tools, one workflow"
-              sub="Crawl and index, on-page, architecture, competitors, rankings, content, AI search and local — in the order a full SEO audit runs, without a second subscription for each."
+              title="Nine SEO audit tools on one credit balance"
+              sub="Six audit and analysis tools first — crawl, page, competitors, internal links, AI search and Google Maps — then three research and follow-up tools. Each counts differently: a crawl has a page limit, and the 63 checks are Page Audit rules."
             />
           </div>
 
           <div className={`${WRAP} mt-14 space-y-20 sm:space-y-28`}>
-            {FEATURES.map((f) => {
+            {FEATURES.map((f, i) => {
               const [before, after] = f.body.split(f.link.text);
               return (
               <article key={f.key} id={f.key} className="scroll-mt-24">
+                {i === 6 && (
+                  <h3 className="ads-h3 mb-14 text-center text-[var(--muted)]">Research and follow-up</h3>
+                )}
                 <div className="mx-auto max-w-[760px] text-center">
                   <span className="ads-tag">
                     <b>{f.label}</b>
@@ -834,18 +1031,18 @@ export default function AuditSuitePage() {
 
         {/* ── how to run an audit ──────────────────────────────────────────
             The same six steps go out as HowTo JSON-LD. */}
-        <section id="how-to" className="scroll-mt-24 pt-20 sm:pt-28">
+        <section id="workflow" className="scroll-mt-24 pt-20 sm:pt-28">
           <div className={WRAP}>
             <SectionHead
               label="How"
               name="Step by step"
-              title="How to run an SEO audit in 6 steps"
+              title="How to audit a website for SEO in 6 steps"
               sub="The order the tools above are built for: technical blockers first, then structure, pages, competitors and AI search."
             />
             <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {STEPS.map((s, i) => (
-                <li key={s.name} className="ads-card p-7">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[var(--surface)] text-[15px] font-semibold">
+                <li key={s.name} id={`step-${i + 1}`} className="ads-card scroll-mt-24 p-7">
+                  <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[var(--surface)] text-[15px] font-semibold">
                     {i + 1}
                   </span>
                   <h3 className="mt-5 text-[17px] font-semibold tracking-[-0.5px]">{s.name}</h3>
@@ -853,6 +1050,13 @@ export default function AuditSuitePage() {
                 </li>
               ))}
             </ol>
+            <p className="mx-auto mt-6 max-w-[66ch] text-center text-[14.5px] leading-[1.6] text-[var(--body)]">
+              Local business? Add the{" "}
+              <a href="/google-maps-audit" className={LINK}>
+                Google Maps audit
+              </a>{" "}
+              for your Business Profile, nearby competitors and a local rank grid.
+            </p>
           </div>
         </section>
 
@@ -864,27 +1068,54 @@ export default function AuditSuitePage() {
             <SectionHead
               label="Checks"
               name="Under the hood"
-              title="SEO audit checklist: what every audit checks"
-              sub="Eight groups, from indexing to AI search, and the FreeSERP tool that checks each one."
+              title="SEO audit checklist"
+              sub="Eight groups, from indexing to AI search, the FreeSERP tool that checks each one, and the next step. Combine the tool output with intent, traffic and conversion evidence before deciding what to change."
             />
-            <div className="mt-12 grid gap-4 md:grid-cols-2">
-              {CHECKLIST.map((g) => (
-                <div key={g.title} className="ads-card p-7">
-                  <h3 className="text-[17px] font-semibold tracking-[-0.5px]">{g.title}</h3>
-                  <p className="mt-1 text-[13px] font-medium text-[var(--muted)]">
-                    Checked by: {g.tools}
-                  </p>
-                  <p className="mt-3 text-[14.5px] leading-[1.6] text-[var(--body)]">{g.text}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {g.chips.map((c) => (
-                      <span key={c} className="ads-chip">
-                        {c}
-                      </span>
-                    ))}
-                  </div>
+            {[
+              { id: "technical", title: "Technical SEO audit checklist", groups: CHECKLIST.slice(0, 5) },
+              { id: "content-checks", title: "Content, authority and AI readiness", groups: CHECKLIST.slice(5) },
+            ].map((part) => (
+              <div key={part.id} id={part.id} className="scroll-mt-24">
+                <h3 className="ads-h3 mt-12 text-center">{part.title}</h3>
+                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                  {part.groups.map((g) => (
+                    <div key={g.title} className="ads-card p-7">
+                      <h4 className="text-[17px] font-semibold tracking-[-0.5px]">{g.title}</h4>
+                      <p className="mt-1 text-[13px] font-medium text-[var(--muted)]">
+                        Checked by:{" "}
+                        {g.tools.map((t, k) => (
+                          <span key={t.href}>
+                            {k > 0 && " and "}
+                            <a href={t.href} className={LINK}>
+                              {t.name}
+                            </a>
+                          </span>
+                        ))}
+                      </p>
+                      <p className="mt-3 text-[14.5px] leading-[1.6] text-[var(--body)]">{g.text}</p>
+                      <p className="mt-2 text-[14px] leading-[1.55]">
+                        <b className="font-semibold">Next step:</b> {g.next}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {g.chips.map((c) => (
+                          <span key={c} className="ads-chip">
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
+            <p className="mx-auto mt-8 max-w-[66ch] text-center text-[14px] leading-[1.6] text-[var(--muted)]">
+              Confirm actual index status in Search Console; a crawl can&rsquo;t see Google&rsquo;s index. Absent
+              data is shown as unavailable, never as a pass or a fail. For local businesses, also review the{" "}
+              <a href="/google-maps-audit" className={LINK}>
+                Google Business Profile
+              </a>
+              .
+            </p>
           </div>
         </section>
 
@@ -942,15 +1173,119 @@ export default function AuditSuitePage() {
               title="SEO audit tool for agencies"
               sub="Audit prospects before the pitch and clients after every release, all from one credit balance."
             />
-            <ul className="ads-card mx-auto mt-12 max-w-[780px] space-y-3 p-7">
-              {AGENCY_POINTS.map((p) => (
-                <Point key={p}>{p}</Point>
+            <ol className="mx-auto mt-12 grid max-w-[900px] gap-4 md:grid-cols-3">
+              {AGENCY_STEPS.map((s, i) => (
+                <li key={s.title} className="ads-card p-7">
+                  <span aria-hidden className="text-[13px] font-semibold text-[var(--accent)]">
+                    0{i + 1}
+                  </span>
+                  <h3 className="mt-2 text-[17px] font-semibold tracking-[-0.5px]">{s.title}</h3>
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--body)]">{s.text}</p>
+                </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
-        <SampleReport {...SAMPLE_REPORTS.audit} spacing="pb-20 sm:pb-28" />
+        <SampleReport
+          {...SAMPLE_REPORTS.audit}
+          downloadOpensReport
+          copy={{
+            ...SAMPLE_REPORTS.audit.copy,
+            title: "Explore a sample SEO audit report",
+            description:
+              "The grade summarizes the site; open any issue to see the affected URLs behind it. The sample uses a fictional store, Brightpeak Outdoor, filled with example data.",
+            download: "Open report to download PDF",
+          }}
+          spacing="pb-8"
+        />
+        <section aria-label="What the sample report shows" className="pb-20 sm:pb-28">
+          <div className={WRAP}>
+            <div className="ads-card mx-auto max-w-[760px] p-7">
+              <p className="text-[12px] font-semibold tracking-[0.06em] text-[var(--muted)] uppercase">
+                Brightpeak Outdoor · fictional example
+              </p>
+              <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {SAMPLE_FIGURES.map((f) => (
+                  <div key={f.k} className="rounded-[14px] bg-[var(--surface)] p-4">
+                    <dd className="text-[26px] font-semibold tracking-[-0.5px]">{f.v}</dd>
+                    <dt className="text-[13px] text-[var(--muted)]">{f.k}</dt>
+                  </div>
+                ))}
+              </dl>
+              <table className="mt-5 w-full text-left text-[14px]">
+                <caption className="mb-2 text-left text-[15px] font-semibold">Affected pages by issue</caption>
+                <thead className="sr-only">
+                  <tr>
+                    <th scope="col">Issue</th>
+                    <th scope="col">Pages</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SAMPLE_ISSUES.map((r) => (
+                    <tr key={r.issue} className="border-t border-[#46484d14]">
+                      <th scope="row" className="py-2 font-normal">{r.issue}</th>
+                      <td className="w-1/2 py-2">
+                        <span className="flex items-center gap-3">
+                          <span aria-hidden className="h-2 rounded-full bg-[var(--accent)]" style={{ width: `${(r.pages / 6) * 100}%` }} />
+                          <b>{r.pages}</b>
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-4 text-[14px] leading-[1.6] text-[var(--body)]">
+                Open the six pages with missing image text. Describe useful images and leave decorative
+                ones with empty alt text. Check the rendered HTML after the change. Prioritize by
+                severity, business value and reach; a better grade and better search performance are
+                separate outcomes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── which tool fits ─────────────────────────────────────────── */}
+        <section id="compare" className="scroll-mt-24 pb-20 sm:pb-28">
+          <div className={WRAP}>
+            <SectionHead
+              label="Compare"
+              name="Other tools"
+              title="Which SEO audit tool fits your project?"
+              sub={`FreeSERP publishes this comparison. Reviewed ${COMPARE_DATE}. Vendors count factors, issues and pages differently, so the numbers aren't equivalent.`}
+            />
+            <div className="ads-card mt-12 overflow-x-auto">
+              <table className="w-full min-w-[760px] border-collapse text-left text-[14px] leading-[1.5]">
+                <thead>
+                  <tr className="border-b border-[#46484d14] text-[13px] text-[var(--muted)]">
+                    <th scope="col" className="px-5 py-4 font-medium">Product</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Good fit</th>
+                    <th scope="col" className="px-5 py-4 font-medium">What to inspect</th>
+                    <th scope="col" className="px-5 py-4 font-medium">Access or caveat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TOOL_ROWS.map((t) => (
+                    <tr key={t.name} className="border-b border-[#46484d14] align-top last:border-0">
+                      <th scope="row" className="px-5 py-4 font-semibold">
+                        <a
+                          href={t.href}
+                          {...(t.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                          className={LINK}
+                        >
+                          {t.name}
+                        </a>
+                      </th>
+                      <td className="px-5 py-4 text-[var(--body)]">{t.fit}</td>
+                      <td className="px-5 py-4 text-[var(--body)]">{t.inspect}</td>
+                      <td className="px-5 py-4 text-[var(--body)]">{t.access}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
         {/* ── pricing ──────────────────────────────────────────────────────
             Prices come from CREDIT_PLANS. Five credits buy 20 crawled pages, so
@@ -962,14 +1297,14 @@ export default function AuditSuitePage() {
               label="Pricing"
               name="Credits"
               title="Choose the plan that fits"
-              sub="One balance covers every audit, analysis and keyword search — and the rank trackers too. Google rank tracking is free; any paid plan unlocks the rest."
+              sub="One balance covers every audit, analysis and keyword search — and the rank trackers too. Prices below are billed monthly; annual billing and the Lite plan are on the pricing page. Plan eligibility and available credits are checked before any audit runs."
             />
 
             <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <article className="ads-card flex flex-col p-7">
                 <h3 className="text-[15px] font-semibold">Free</h3>
                 <p className="mt-1.5 text-[13.5px] text-[var(--muted)]">
-                  Perfect for one site
+                  Google rank tracking only — no audits
                 </p>
                 <p className="mt-5 text-[40px] leading-none font-semibold tracking-[-1.5px]">
                   $0<span className="ml-1 text-[14px] font-normal text-[var(--muted)]">/mo</span>
@@ -979,7 +1314,7 @@ export default function AuditSuitePage() {
                 </p>
                 <Cta
                   placement="pricing_free"
-                  label="Get started"
+                  label="Try Google rank tracking"
                   size="sm"
                   variant="ghost"
                   arrow={false}
@@ -1014,14 +1349,14 @@ export default function AuditSuitePage() {
                     <span
                       className={`ml-1 text-[14px] font-normal ${plan.popular ? "text-white/55" : "text-[var(--muted)]"}`}
                     >
-                      /mo
+                      /mo billed monthly
                     </span>
                   </p>
                   <p
                     className={`mt-2 text-[12.5px] ${plan.popular ? "text-white/55" : "text-[var(--muted)]"}`}
                   >
                     {plan.credits.toLocaleString()} credits — about{" "}
-                    {(Math.floor(plan.credits / 5) * 20).toLocaleString()} pages crawled
+                    {(Math.floor(plan.credits / 5) * 20).toLocaleString()} pages across multiple crawls, with no other spend
                   </p>
                   <Cta
                     placement={`pricing_${plan.slug}`}
@@ -1052,8 +1387,9 @@ export default function AuditSuitePage() {
                   Do you have specific needs?
                 </p>
                 <p className="mt-1.5 max-w-[62ch] text-[14.5px] leading-[1.55] text-[var(--body)]">
-                  Crawling far more than 1,000 pages, or not sure which balance covers your
-                  client list? Tell us the sites and we will size it for you.
+                  A single crawl stops at your plan&rsquo;s page limit (up to 1,000), so bigger sites need
+                  several runs. Not sure which balance covers your client list? Tell us the sites and we
+                  will size it for you.
                 </p>
               </div>
               <a
@@ -1062,46 +1398,6 @@ export default function AuditSuitePage() {
               >
                 Contact us
               </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ── testimonials ─────────────────────────────────────────────────
-            The same three quotes the home page runs, imported rather than
-            re-written: a landing page that invents its own customers is one
-            whose social proof contradicts the site the moment a visitor clicks
-            through. framerusercontent.com is already in next.config's
-            remotePatterns, so next/image can optimize the avatars. */}
-        <section className="pb-20 sm:pb-28">
-          <div className={WRAP}>
-            <SectionHead label="Use case" name="Customers" title="See why teams switch" />
-
-            <div className="mt-12 grid gap-4 lg:grid-cols-3">
-              {TESTIMONIALS.map((t) => (
-                <figure key={t.name} className="ads-card flex flex-col p-7">
-                  {/* Amber, not the accent — a blue five-star row reads as UI
-                      rather than as a rating. */}
-                  <div className="flex gap-1 text-[#f5a623]" aria-label="Rated 5 out of 5">
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <Star key={s} className="h-3.5 w-3.5" fill="currentColor" strokeWidth={0} />
-                    ))}
-                  </div>
-                  <blockquote className="mt-5 mb-auto text-[15px] leading-[1.6]">{t.text}</blockquote>
-                  <figcaption className="mt-7 flex items-center gap-3">
-                    <Image
-                      src={t.img}
-                      alt=""
-                      width={40}
-                      height={40}
-                      className="h-10 w-10 rounded-full object-cover"
-                    />
-                    <span>
-                      <span className="block text-[14px] font-semibold">{t.name}</span>
-                      <span className="block text-[13px] text-[var(--muted)]">{t.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
             </div>
           </div>
         </section>
@@ -1115,7 +1411,7 @@ export default function AuditSuitePage() {
             <SectionHead
               label="FAQ"
               name="Answers"
-              title="Frequently asked questions"
+              title="SEO audit FAQs"
               sub="Anything not answered here — support@freeserp.com."
             />
 
@@ -1145,15 +1441,23 @@ export default function AuditSuitePage() {
         <div className={WRAP}>
           <div className="ads-on-dark ads-panel bg-[var(--ink)] px-6 py-16 text-center text-white sm:px-12 sm:py-20">
             <LogoMark className="mx-auto h-10 w-10" />
-            <h2 className="ads-h2 mx-auto mt-6 max-w-[15ch]">
-              Audit it before your competitor does
-            </h2>
+            <h2 className="ads-h2 mx-auto mt-6 max-w-[15ch]">Find the first issue to fix</h2>
             <p className="mx-auto mt-5 max-w-[52ch] text-[16px] leading-[1.6] text-white/60">
-              A complete SEO audit workflow on one credit balance. Start free with Google rank
-              tracking, no credit card, and unlock all nine tools from $9/month.
+              Nine SEO audit tools on one credit balance. Explore the sample report, then pick the plan
+              that covers your sites — {STARTER.label} is ${STARTER.price}/month.
             </p>
-            <div className="mt-8 flex justify-center">
-              <Cta placement="final_cta" label="Create my free account" />
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <a
+                href={SAMPLE_REPORTS.audit.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ads-btn ads-btn-lg ads-btn-primary"
+              >
+                View sample report
+              </a>
+              <a href="#pricing" className="ads-btn ads-btn-lg ads-btn-ghost">
+                Compare audit plans
+              </a>
             </div>
           </div>
         </div>

@@ -68,7 +68,13 @@ export function Cta({ c }: { c: RankTrackerCopy }) {
           </p>
           <div style={{ display: "inline-flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
             <a
-              href={appUrl(c.signupPath)}
+              href="#check"
+              onClick={(e) => {
+                // Back to the form with the keyword field focused; entered values stay put.
+                e.preventDefault();
+                document.getElementById("check")?.scrollIntoView({ behavior: "smooth" });
+                document.getElementById("checker-keyword")?.focus({ preventScroll: true });
+              }}
               className="fs-btn"
               style={{
                 display: "inline-block",
@@ -80,10 +86,10 @@ export function Cta({ c }: { c: RankTrackerCopy }) {
                 fontWeight: 600,
               }}
             >
-              {c.cta.signup}
+              {c.cta.check}
             </a>
             <a
-              href={c.checkHref}
+              href={appUrl(c.signupPath)}
               className="fs-btn"
               style={{
                 display: "inline-block",
@@ -96,9 +102,14 @@ export function Cta({ c }: { c: RankTrackerCopy }) {
                 backdropFilter: "blur(8px)",
               }}
             >
-              {c.cta.check}
+              {c.cta.signup}
             </a>
           </div>
+          <p style={{ margin: "18px 0 0", fontSize: 14.5 }}>
+            <a href={appUrl("/dashboard")} style={{ color: "#fff", textDecoration: "underline", textUnderlineOffset: 3, opacity: 0.92 }}>
+              {c.cta.dashboard}
+            </a>
+          </p>
         </Reveal>
       </div>
     </section>

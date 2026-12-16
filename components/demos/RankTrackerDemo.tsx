@@ -108,9 +108,13 @@ function delta(h: Pos[], back: number): number | null {
   return now == null || then == null ? null : then - now;
 }
 
-function Delta({ v }: { v: number | null }) {
+function Delta({ v, words = false }: { v: number | null; words?: boolean }) {
   if (v == null || v === 0)
-    return <span style={{ color: C.muted }}>—</span>;
+    return (
+      <span style={{ color: C.muted }} aria-label={v == null ? "no baseline" : "no change"} title={v == null ? "No baseline" : "No change"}>
+        —
+      </span>
+    );
   const up = v > 0;
   return (
     <span
@@ -118,7 +122,7 @@ function Delta({ v }: { v: number | null }) {
       style={{ color: up ? C.green : C.red, background: up ? "#e8f6ee" : "#fdecec" }}
       aria-label={`${up ? "up" : "down"} ${Math.abs(v)}`}
     >
-      {up ? "▲" : "▼"} {Math.abs(v)}
+      {up ? "▲" : "▼"} {words ? `${up ? "Up" : "Down"} ` : ""}{Math.abs(v)}
     </span>
   );
 }
@@ -156,7 +160,12 @@ function Segmented<T extends string>({
   );
 }
 
-export function RankTrackerDemo() {
+/**
+ * `tracker`: /rank-tracker's redlined version — Bing marked as a paid feature,
+ * a labelled y-axis and date range, "Up 3" wording, a text summary of the
+ * chart and failed checks counted apart from the position bands.
+ */
+export function RankTrackerDemo({ tracker = false }: { tracker?: boolean } = {}) {
   const reduce = useReducedMotion();
   const [engine, setEngine] = useState<Engine>("google");
   const [device, setDevice] = useState<Device>("desktop");
@@ -225,7 +234,7 @@ export function RankTrackerDemo() {
             label="Search engine"
             value={engine}
             onChange={(v) => { setEngine(v); setHover(null); }}
-            options={[{ v: "google", label: "Google" }, { v: "bing", label: "Bing" }]}
+            options={[{ v: "google", label: "Google" }, { v: "bing", label: tracker ? "Bing · Paid feature" : "Bing" }]}
           />
           <Segmented<Device>
             label="Device"
@@ -277,8 +286,8 @@ export function RankTrackerDemo() {
                     <span className="text-right text-[14px] font-semibold tabular-nums" style={{ color: p == null ? C.muted : p <= 3 ? C.green : C.ink }}>
                       {p == null ? "—" : `#${p}`}
                     </span>
-                    <span className="text-right"><Delta v={delta(r.hist, 1)} /></span>
-                    <span className="text-right"><Delta v={delta(r.hist, 7)} /></span>
+                    <span className="text-right"><Delta v={delta(r.hist, 1)} words={tracker} /></span>
+                    <span className="text-right"><Delta v={delta(r.hist, 7)} words={tracker} /></span>
                   </button>
                 </li>
               );
@@ -292,7 +301,7 @@ export function RankTrackerDemo() {
             <div className="min-w-0">
               <div className="truncate text-[15px] font-semibold">{row.kw}</div>
               <div className="text-[12px]" style={{ color: C.muted }}>
-                United States · {deviceLabel} · {engineLabel} · position history, 30 days
+                United States · {deviceLabel} · {engineLabel} · position history, {tracker ? `${DATES[0]} – ${DATES[DAYS - 1]}` : "30 days"}
               </div>
             </div>
             <div className="text-right">
@@ -300,12 +309,23 @@ export function RankTrackerDemo() {
                 {current == null ? "Unranked" : `#${current}`}
               </div>
               <div className="mt-1 text-[12px]" style={{ color: C.muted }}>
-                7-day <Delta v={delta(hist, 7)} />
+                7-day <Delta v={delta(hist, 7)} words={tracker} />
               </div>
             </div>
           </div>
 
-          <div className="mt-4 flex gap-2">
+          {tracker && (
+            <>
+              <div className="mt-3 text-[11px] font-semibold uppercase tracking-wide" style={{ color: C.muted }}>
+                {engineLabel} position (1 = top)
+              </div>
+              {/* Text alternative to the chart. */}
+              <p className="sr-only">
+                {`${row.kw}, ${engineLabel}, ${deviceLabel}: ${hist[0] == null ? "not in the top 100" : `position ${hist[0]}`} on ${DATES[0]}, ${current == null ? "not in the top 100" : `position ${current}`} on ${DATES[DAYS - 1]}.`}
+              </p>
+            </>
+          )}
+          <div className={`${tracker ? "mt-2" : "mt-4"} flex gap-2`}>
             <div className="flex w-8 shrink-0 flex-col justify-between py-0 text-right text-[11px] tabular-nums" style={{ color: C.muted, height: 180 }} aria-hidden>
               <span>#{lo}</span>
               <span>#{Math.round((lo + hi) / 2)}</span>
@@ -408,7 +428,7 @@ export function RankTrackerDemo() {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="text-[13px] font-semibold">Keywords by position band</span>
           <span className="text-[12px]" style={{ color: C.muted }}>
-            {bandCounts.join(" + ")} = {rows.length} keywords
+            {bandCounts.join(" + ")} = {rows.length} {tracker ? "successfully checked keywords · 0 failed checks" : "keywords"}
           </span>
         </div>
         <div className="mt-2 flex h-2.5 w-full overflow-hidden rounded-full" style={{ background: C.soft }} aria-hidden>
@@ -433,6 +453,11 @@ export function RankTrackerDemo() {
             </li>
           ))}
         </ul>
+        {tracker && (
+          <p className="mt-2 text-[12px]" style={{ color: C.muted }}>
+            — means no baseline yet. Unranked means no match in the top 100. Failed checks are counted separately and never charted.
+          </p>
+        )}
       </div>
     </div>
   );

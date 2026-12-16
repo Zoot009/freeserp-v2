@@ -9,6 +9,11 @@
  * the way the prompt board shows it: early < 0.34 <= mid < 0.67 <= late.
  * Rates are per run of 5 answers; share of voice is across that assistant's
  * answers. Brand, rivals, answers and numbers are fixed example data.
+ *
+ * `tracker` (only /ai-rank-tracker) switches to counts out of the 5 answers in
+ * the run (`n` below), so every rate is one a 5-answer run can produce, plus a
+ * reset, the retrieval method and a share of voice built from those counts.
+ * The other pages keep the original example figures.
  */
 
 import { useState } from "react";
@@ -43,6 +48,8 @@ const BRAND_RE = /(northpeak\.com|Northpeak)/gi;
 type Answer = {
   text: string;
   sources: string[];
+  /** Tracker mode: answers out of the run's 5 that named / linked the brand. */
+  n: { mention: number; cited: number };
   /** Rates across this run's 5 answers, 0–1. */
   mention: number;
   cited: number;
@@ -58,21 +65,25 @@ const PROMPTS: { q: string; answers: Record<Platform, Answer> }[] = [
         text: "For wet-weather hiking, three shells stand out. Northpeak's Cascade 3L uses a fully taped three-layer membrane and is the most breathable on long climbs. The Ridgeline Storm Pro is the lightest at 310 g, while Summitwear's Torrent is the budget pick, though its hood adjusts less precisely.",
         sources: ["northpeak.com", "trailtestedgear.com", "ridgeline-outdoor.com"],
         mention: 0.82, cited: 0.6, prominence: 0.14,
+        n: { mention: 4, cited: 3 },
       },
       gemini: {
         text: "Popular choices include the Summitwear Torrent, the Ridgeline Storm Pro and the Alder & Pine Drift. Look for a fully taped membrane, pit zips and a stiffened hood brim. Northpeak also makes a well-reviewed three-layer shell, the Cascade 3L.",
         sources: ["summitwear.com", "hikingreviewhub.com"],
         mention: 0.68, cited: 0.4, prominence: 0.71,
+        n: { mention: 3, cited: 2 },
       },
       perplexity: {
         text: "Reviewers most often recommend the Northpeak Cascade 3L for sustained rain and the Ridgeline Storm Pro for weight-conscious hikers [1][2]. Both use three-layer laminates; the Cascade adds longer pit zips, which testers credit for less condensation on climbs [1].",
         sources: ["northpeak.com", "trailtestedgear.com", "hikingreviewhub.com", "ridgeline-outdoor.com"],
         mention: 0.9, cited: 1, prominence: 0.06,
+        n: { mention: 4, cited: 5 },
       },
       claude: {
         text: "It depends on how you hike. For long, steep days in steady rain, a three-layer shell with good venting matters most — the Ridgeline Storm Pro and Northpeak Cascade 3L both fit. If you mostly walk in showers, a lighter 2.5-layer jacket like the Summitwear Torrent is cheaper and packs smaller.",
         sources: ["ridgeline-outdoor.com", "northpeak.com", "backpackermag-reviews.com"],
         mention: 0.74, cited: 0.8, prominence: 0.42,
+        n: { mention: 4, cited: 4 },
       },
     },
   },
@@ -83,21 +94,25 @@ const PROMPTS: { q: string; answers: Record<Platform, Answer> }[] = [
         text: "Brands known for sustainability include Alder & Pine, which uses recycled nylon across its range; Northpeak, which runs a repair-and-resale programme; and Ridgeline, which has moved its insulation to certified recycled fill.",
         sources: ["alderandpine.com", "northpeak.com", "greenoutdoorreport.org"],
         mention: 0.94, cited: 0.8, prominence: 0.38,
+        n: { mention: 5, cited: 4 },
       },
       gemini: {
         text: "Look for brands with Bluesign-certified fabrics, published supply chains and repair programmes. Alder & Pine and Ridgeline are frequently cited for recycled materials, and Summitwear publishes an annual impact report.",
         sources: ["greenoutdoorreport.org", "alderandpine.com"],
         mention: 0.4, cited: 0.2, prominence: 0.55,
+        n: { mention: 2, cited: 1 },
       },
       perplexity: {
         text: "Northpeak and Alder & Pine score highest in recent sustainability rankings, largely on repair services and recycled content [1]. Northpeak's Worn Again programme has refurbished over 40,000 garments, according to its 2026 impact report [2].",
         sources: ["greenoutdoorreport.org", "northpeak.com", "alderandpine.com"],
         mention: 1, cited: 1, prominence: 0.0,
+        n: { mention: 5, cited: 5 },
       },
       claude: {
         text: "A few brands stand out for credible commitments rather than marketing: Alder & Pine for recycled fabrics, Ridgeline for down traceability, and Northpeak for its repair-and-resale programme. Checking for third-party certifications like Bluesign is a good filter.",
         sources: ["greenoutdoorreport.org", "ridgeline-outdoor.com"],
         mention: 0.8, cited: 0.4, prominence: 0.69,
+        n: { mention: 4, cited: 2 },
       },
     },
   },
@@ -108,21 +123,25 @@ const PROMPTS: { q: string; answers: Record<Platform, Answer> }[] = [
         text: "For cold-weather layering, a 200–260 gsm merino top is the sweet spot. The Ridgeline Thermal 250 is the warmest in its class, the Summitwear Merino Core is the best value, and the Northpeak Ember 200 is a good pick if you run warm and want more breathability.",
         sources: ["trailtestedgear.com", "ridgeline-outdoor.com"],
         mention: 0.62, cited: 0.2, prominence: 0.83,
+        n: { mention: 3, cited: 1 },
       },
       gemini: {
         text: "The Northpeak Ember 200 is often recommended as a midweight merino layer, alongside the Ridgeline Thermal 250. Heavier 250 gsm fabrics suit static activities like ice fishing; lighter weights are better for skiing and winter hiking.",
         sources: ["northpeak.com", "hikingreviewhub.com"],
         mention: 0.55, cited: 0.2, prominence: 0.0,
+        n: { mention: 3, cited: 1 },
       },
       perplexity: {
         text: "Testers rate the Ridgeline Thermal 250 warmest and the Alder & Pine Merino Crew most durable [1][2]. For active use, lighter options such as the Northpeak Ember 200 manage sweat better [3].",
         sources: ["trailtestedgear.com", "hikingreviewhub.com", "northpeak.com"],
         mention: 0.72, cited: 0.8, prominence: 0.6,
+        n: { mention: 4, cited: 4 },
       },
       claude: {
         text: "For winter, start with weight: around 250 gsm for low-output days, 150–200 gsm if you move fast. The Ridgeline Thermal 250 and Alder & Pine Merino Crew are both well regarded; a merino-nylon blend lasts longer than pure merino.",
         sources: ["trailtestedgear.com", "alderandpine.com"],
         mention: 0.2, cited: 0, prominence: 0.88,
+        n: { mention: 1, cited: 0 },
       },
     },
   },
@@ -157,6 +176,37 @@ const SOV: Record<Platform, { name: string; share: number; cited: number }[]> = 
 };
 const RIVAL_RAMP = ["#6d6d6d", "#9aa1ad", "#c3c8d0", "#dfe2e7"];
 
+/** Tracker mode: rival answer matches in the same latest run (example data). */
+const RIVAL_RUN: Record<Platform, { name: string; matches: number; linked: number }[]> = {
+  chatgpt: [
+    { name: "Ridgeline", matches: 10, linked: 4 },
+    { name: "Summitwear", matches: 6, linked: 0 },
+    { name: "Alder & Pine", matches: 5, linked: 3 },
+  ],
+  gemini: [
+    { name: "Ridgeline", matches: 9, linked: 2 },
+    { name: "Summitwear", matches: 8, linked: 3 },
+    { name: "Alder & Pine", matches: 6, linked: 4 },
+  ],
+  perplexity: [
+    { name: "Ridgeline", matches: 8, linked: 6 },
+    { name: "Alder & Pine", matches: 7, linked: 7 },
+    { name: "Summitwear", matches: 3, linked: 1 },
+  ],
+  claude: [
+    { name: "Ridgeline", matches: 11, linked: 5 },
+    { name: "Alder & Pine", matches: 8, linked: 4 },
+    { name: "Summitwear", matches: 5, linked: 0 },
+  ],
+};
+const RUN_DATE = "Dec 15, 2026";
+const METHOD: Record<Platform, string> = {
+  chatgpt: "ChatGPT product output, web search on",
+  gemini: "Gemini product output, global",
+  perplexity: "Perplexity Sonar via API",
+  claude: "Claude API, web search on",
+};
+
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 const promLabel = (v: number) => (v < 0.34 ? "early" : v < 0.67 ? "mid" : "late");
 
@@ -188,7 +238,7 @@ function Prominence({ v }: { v: number | null }) {
   );
 }
 
-export function AiAnswerDemo() {
+export function AiAnswerDemo({ tracker = false }: { tracker?: boolean } = {}) {
   const reduce = useReducedMotion();
   const [prompt, setPrompt] = useState(0);
   const [platform, setPlatform] = useState<Platform>("chatgpt");
@@ -198,7 +248,21 @@ export function AiAnswerDemo() {
   const mentioned = a.text.toLowerCase().includes(BRAND.toLowerCase());
   const cited = a.sources.includes(DOMAIN);
   const label = PLATFORMS.find((x) => x.id === platform)!.label;
-  const sov = SOV[platform];
+  // Tracker mode: your answer matches across the run's 3 prompts × 5 answers, beside the rivals'.
+  const runSize = PROMPTS.length * 5;
+  const sov = tracker
+    ? (() => {
+        const own = {
+          name: BRAND,
+          matches: PROMPTS.reduce((s, x) => s + x.answers[platform].n.mention, 0),
+          linked: PROMPTS.reduce((s, x) => s + x.answers[platform].n.cited, 0),
+        };
+        const all = [own, ...RIVAL_RUN[platform]].sort((x, y) => y.matches - x.matches);
+        const total = all.reduce((s, x) => s + x.matches, 0);
+        return all.map((x) => ({ name: x.name, share: x.matches / total, cited: x.linked, matches: x.matches }));
+      })()
+    : SOV[platform].map((s) => ({ ...s, matches: 0 }));
+  const changed = prompt !== 0 || platform !== "chatgpt";
   let rival = 0;
   const sovColors = sov.map((s) => (s.name === BRAND ? C.blue : RIVAL_RAMP[rival++ % RIVAL_RAMP.length]));
   const t = { duration: reduce ? 0 : 0.22, ease: "easeOut" as const };
@@ -215,10 +279,26 @@ export function AiAnswerDemo() {
           </div>
           <div className="text-[12px]" style={{ color: C.muted }}>
             {DOMAIN} · {PROMPTS.length} prompts across 4 assistants · 5 answers per run
+            {tracker && ` · latest example run, ${RUN_DATE}`}
           </div>
         </div>
-        <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide" style={{ background: "#eef3ff", color: C.blue }}>
-          Example data
+        <span className="flex items-center gap-2">
+          {tracker && changed && (
+            <button
+              type="button"
+              onClick={() => {
+                setPrompt(0);
+                setPlatform("chatgpt");
+              }}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${FOCUS}`}
+              style={{ background: C.soft, color: C.ink }}
+            >
+              Reset
+            </button>
+          )}
+          <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide" style={{ background: "#eef3ff", color: C.blue }}>
+            {tracker ? "Fictional example" : "Example data"}
+          </span>
         </span>
       </div>
 
@@ -283,7 +363,10 @@ export function AiAnswerDemo() {
               transition={t}
             >
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[12px]" style={{ color: C.muted }}>{label} · answer 1 of 5 from the latest run</span>
+                <span className="text-[12px]" style={{ color: C.muted }}>
+                  {label} · answer 1 of 5 from the latest run
+                  {tracker && ` · ${RUN_DATE} · ${METHOD[platform]}`}
+                </span>
                 <span className="ml-auto flex gap-1.5">
                   <span
                     className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
@@ -292,12 +375,19 @@ export function AiAnswerDemo() {
                     {mentioned ? "Mentioned" : "Not mentioned"}
                   </span>
                   {cited && <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: "#e8f6ee", color: C.green }}>Cited</span>}
+                  {tracker && !cited && (
+                    <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: C.soft, color: C.muted }}>
+                      Not linked
+                    </span>
+                  )}
                 </span>
               </div>
               <p className="mt-3 text-[14px] leading-relaxed">
                 <Highlighted text={a.text} />
               </p>
-              <div className="mt-4 text-[11px] font-semibold uppercase tracking-wide" style={{ color: C.muted }}>Sources</div>
+              <div className="mt-4 text-[11px] font-semibold uppercase tracking-wide" style={{ color: C.muted }}>
+                Sources{tracker && " · in the order the answer linked them (example domains, not linked)"}
+              </div>
               <ol className="mt-1.5 space-y-1">
                 {a.sources.map((s, i) => {
                   const own = s === DOMAIN;
@@ -318,10 +408,13 @@ export function AiAnswerDemo() {
         <div className="min-w-0 space-y-4">
           {/* Per-platform scores for this prompt */}
           <div className="overflow-hidden rounded-2xl" style={{ border: `1px solid ${C.border}` }}>
-            <div className="grid grid-cols-[minmax(0,1fr)_64px_48px_80px] gap-2 px-3 py-2 text-[10px] font-semibold uppercase tracking-wide" style={{ background: C.soft, color: C.muted }}>
+            <div
+              className={`grid ${tracker ? "grid-cols-[minmax(0,1fr)_72px_72px_72px]" : "grid-cols-[minmax(0,1fr)_64px_48px_80px]"} gap-2 px-3 py-2 text-[10px] font-semibold uppercase tracking-wide`}
+              style={{ background: C.soft, color: C.muted }}
+            >
               <span>Platform</span>
-              <span className="text-right">Mention rate</span>
-              <span className="text-right">Cited</span>
+              <span className="text-right">{tracker ? "Mentioned" : "Mention rate"}</span>
+              <span className="text-right">{tracker ? "Linked" : "Cited"}</span>
               <span>Prominence</span>
             </div>
             {PLATFORMS.map((x) => {
@@ -330,15 +423,17 @@ export function AiAnswerDemo() {
               return (
                 <div
                   key={x.id}
-                  className="grid grid-cols-[minmax(0,1fr)_64px_48px_80px] items-center gap-2 px-3 py-2 text-[13px] transition-colors"
+                  className={`grid ${tracker ? "grid-cols-[minmax(0,1fr)_72px_72px_72px]" : "grid-cols-[minmax(0,1fr)_64px_48px_80px]"} items-center gap-2 px-3 py-2 text-[13px] transition-colors`}
                   style={{ borderTop: `1px solid ${C.border}`, background: on ? "#eef3ff" : undefined }}
                 >
                   <span className="flex min-w-0 items-center gap-1.5 truncate" style={{ fontWeight: on ? 600 : 400 }}>
                     <i className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: x.color }} aria-hidden />
                     {x.label}
                   </span>
-                  <span className="text-right font-semibold tabular-nums">{pct(r.mention)}</span>
-                  <span className="text-right tabular-nums">{pct(r.cited)}</span>
+                  <span className="text-right font-semibold tabular-nums">
+                    {tracker ? `${r.n.mention}/5 · ${pct(r.n.mention / 5)}` : pct(r.mention)}
+                  </span>
+                  <span className="text-right tabular-nums">{tracker ? `${r.n.cited}/5 · ${pct(r.n.cited / 5)}` : pct(r.cited)}</span>
                   <Prominence v={r.prominence} />
                 </div>
               );
@@ -348,7 +443,11 @@ export function AiAnswerDemo() {
           {/* Share of voice */}
           <div className="rounded-2xl p-4" style={{ border: `1px solid ${C.border}` }}>
             <div className="text-[13px] font-semibold">Who gets named instead of you</div>
-            <div className="text-[12px]" style={{ color: C.muted }}>Share of voice across completed {label} answers</div>
+            <div className="text-[12px]" style={{ color: C.muted }}>
+              {tracker
+                ? `Share of voice: each brand's answer matches ÷ all tracked brands' matches, across the latest run's ${runSize} completed ${label} answers (${PROMPTS.length} prompts × 5).`
+                : `Share of voice across completed ${label} answers`}
+            </div>
             <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full" style={{ background: C.soft }} aria-hidden>
               {sov.map((s, i) => (
                 <motion.span
@@ -367,13 +466,22 @@ export function AiAnswerDemo() {
                   <span style={{ fontWeight: s.name === BRAND ? 600 : 400 }}>{s.name}</span>
                   {s.name === BRAND && <span className="rounded px-1 text-[10px] font-semibold" style={{ background: "#eef3ff", color: C.blue }}>You</span>}
                   <b className="ml-auto tabular-nums">{pct(s.share)}</b>
-                  <span className="w-[72px] text-right text-[12px]" style={{ color: C.muted }}>{s.cited ? `cited in ${s.cited}` : ""}</span>
+                  <span className={`${tracker ? "w-[104px]" : "w-[72px]"} text-right text-[12px]`} style={{ color: C.muted }}>
+                    {tracker ? `linked in ${s.cited} of ${runSize}` : s.cited ? `cited in ${s.cited}` : ""}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
       </div>
+      {tracker && (
+        <p className="mt-4 text-[12px] leading-relaxed" style={{ color: C.muted }}>
+          A brand can be named without a link, linked without being named, both or neither, so the two rates are
+          counted separately. With 5 answers a run, a rate can only be 0, 20, 40, 60, 80 or 100%. This is a fictional
+          example, not evidence of typical results.
+        </p>
+      )}
     </div>
   );
 }

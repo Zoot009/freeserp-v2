@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { Reveal } from "@/components/site/Reveal";
-import { AppCtaLink } from "@/components/site/AppCtaLink";
-import { COLORS } from "@/components/site/constants";
 import { SerpForm } from "@/components/serp-checker/SerpForm";
 import { HeroReportButton } from "@/components/site/HeroReportButton";
 import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
 import { LANGS, LANG_NAMES, PATHS, type Lang, type RankTrackerCopy } from "./copy";
+
+const linkOnBlue: React.CSSProperties = { color: "#fff", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 };
 
 export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
   return (
@@ -22,6 +23,7 @@ export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
         backgroundSize: "cover",
         backgroundPosition: "center",
         position: "relative",
+        scrollMarginTop: 60,
       }}
     >
       <div
@@ -29,6 +31,12 @@ export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
         style={{ maxWidth: 1280, width: "100%", margin: "0 auto", padding: "80px 40px", position: "relative", zIndex: 1 }}
       >
         <Reveal>
+          {/* Visible breadcrumb, matching the BreadcrumbList markup. */}
+          <nav aria-label="Breadcrumb" style={{ marginBottom: 16, fontSize: 14, color: "#fff", opacity: 0.9 }}>
+            <Link href="/" style={{ color: "#fff" }}>{c.hero.breadcrumbHome}</Link>
+            <span aria-hidden> › </span>
+            <span aria-current="page">{c.hero.breadcrumb}</span>
+          </nav>
           <h1
             style={{
               color: "#fff",
@@ -44,8 +52,8 @@ export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
           <p
             style={{
               color: "#fff",
-              maxWidth: 640,
-              margin: "20px auto 40px",
+              maxWidth: 680,
+              margin: "20px auto 36px",
               fontSize: 17,
               lineHeight: 1.5,
               fontWeight: 400,
@@ -58,38 +66,44 @@ export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          {/* The main action is to start tracking; the form is a secondary quick try. */}
-          <AppCtaLink
-            path={c.signupPath}
-            className="fs-btn"
+          {/* The free check is the first action; saving comes after a result. */}
+          <SerpForm labels={c.form} submitLabel={c.submitLabel} variant="tracker" trackerText={c.result} />
+
+          {/* Facts strip directly below the form. */}
+          <ul
             style={{
-              display: "inline-block",
-              background: "#fff",
-              color: COLORS.blue,
-              boxShadow: "0 8px 24px rgba(0,0,0,.15)",
-              padding: "16px 36px",
-              borderRadius: 100,
-              textDecoration: "none",
-              fontWeight: 600,
-              fontSize: 17,
+              listStyle: "none",
+              padding: 0,
+              margin: "24px auto 0",
+              maxWidth: 920,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              gap: 10,
             }}
           >
-            {c.hero.cta}
-          </AppCtaLink>
-          <p style={{ color: "#fff", fontSize: 15, fontWeight: 600, margin: "36px 0 14px", opacity: 0.92 }}>
-            {c.hero.tryLabel}
+            {c.facts.map((f) => (
+              <li key={f.value} style={{ background: "rgba(255,255,255,.94)", borderRadius: 12, padding: "12px 14px", textAlign: "left" }}>
+                <div style={{ fontSize: 17, fontWeight: 700, color: "#0454ff" }}>{f.value}</div>
+                <div style={{ fontSize: 13, color: "#3d3d3d" }}>{f.label}</div>
+              </li>
+            ))}
+          </ul>
+
+          <p style={{ margin: "18px 0 0", color: "#fff", fontSize: 14.5, display: "flex", gap: 18, flexWrap: "wrap", justifyContent: "center" }}>
+            <a href="#plans" style={linkOnBlue}>{c.hero.plansLink}</a>
+            <a href="#compare" style={linkOnBlue}>{c.hero.compareLink}</a>
+            <a href="/serp-checker" style={linkOnBlue}>{c.hero.serpLink}</a>
           </p>
-          <SerpForm labels={c.form} submitLabel={c.submitLabel} />
-          <div style={{ marginTop: 24 }}>
+          <div style={{ marginTop: 20 }}>
             <HeroReportButton href={SAMPLE_REPORTS.rank.href} label={c.hero.reportButton} />
           </div>
           {/* The other languages of this page (hreflang points Google at them too). */}
-          <p style={{ marginTop: 20, color: "#fff", opacity: 0.85, fontSize: 14 }}>
+          <p style={{ marginTop: 18, color: "#fff", fontSize: 14.5 }}>
             {c.hero.languages}{" "}
             {LANGS.filter((l) => l !== lang).map((l, i) => (
               <span key={l}>
                 {i > 0 && " · "}
-                <a href={PATHS[l]} hrefLang={l === "pt" ? "pt-BR" : l} lang={l} style={{ color: "#fff", fontWeight: 600 }}>
+                <a href={PATHS[l]} hrefLang={l} lang={l} style={linkOnBlue}>
                   {LANG_NAMES[l]}
                 </a>
               </span>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/SectionHead";
 import { COLORS } from "@/components/site/constants";
@@ -59,6 +60,8 @@ export function Steps({
   const [hovered, setHovered] = useState(false);
   const [cooling, setCooling] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
+  // Keyboard focus inside the tour stops auto-advance (WCAG 2.2.2).
+  const [focused, setFocused] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -67,7 +70,9 @@ export function Steps({
   // loop calling setState 60 times a second, forever, on screen or not: a full
   // re-render per frame on cheap phones, and thousands of DOM writes in every
   // session replay. Off-screen, hovered or just clicked, the bar is paused.
-  const running = autoPlay && onScreen && !hovered && !cooling;
+  // No automatic motion for visitors who asked for reduced motion.
+  const reduceMotion = useReducedMotion();
+  const running = autoPlay && !reduceMotion && onScreen && !hovered && !cooling && !focused;
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -126,6 +131,10 @@ export function Steps({
   return (
     <section
       ref={sectionRef}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      }}
       id="how-it-works"
       className="fs-steps-section"
       style={{
@@ -291,7 +300,19 @@ export function Steps({
             </div>
 
             {/* ─── step strip ─── */}
-            <div className="fs-tour-strip" style={{ position: "relative", zIndex: 1, marginTop: 22 }}>
+            <div
+              className="fs-tour-strip"
+              role="group"
+              aria-label="Steps"
+              onKeyDown={(e) => {
+                if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                e.preventDefault();
+                const i = (active + (e.key === "ArrowRight" ? 1 : -1) + steps.length) % steps.length;
+                goTo(i);
+                (e.currentTarget.children[i] as HTMLElement | undefined)?.focus();
+              }}
+              style={{ position: "relative", zIndex: 1, marginTop: 22 }}
+            >
               {steps.map((s, i) => {
                 const isActive = i === active;
                 return (
@@ -351,6 +372,19 @@ export function Steps({
             </div>
           </div>
         </Reveal>
+
+        {/* Every step stays readable outside the carousel; #step-N anchors match the HowTo markup. */}
+        {steps.some((s) => s.text) && (
+          <ol className="fs-grid-3" style={{ listStyle: "none", padding: "0 40px", margin: "32px auto 0", maxWidth: 1360 }}>
+            {steps.map((s, i) => (
+              <li key={s.n} id={`step-${i + 1}`} style={{ background: "#fff", border: `1px solid ${COLORS.border}`, borderRadius: 14, padding: 20, scrollMarginTop: 90 }}>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".08em", color: COLORS.blue }}>{s.n}</span>
+                <h3 style={{ fontSize: 17, fontWeight: 600, margin: "6px 0 0", letterSpacing: "-0.02em" }}>{s.title}</h3>
+                <p style={{ fontSize: 14.5, lineHeight: 1.55, color: COLORS.gray, margin: "6px 0 0" }}>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        )}
     </section>
   );
 }

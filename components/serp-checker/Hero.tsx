@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/site/Reveal";
 import { SerpForm } from "./SerpForm";
+import { COUNTRY_COUNT, GUEST_RESULTS } from "./data";
 
 export function Hero() {
   return (
@@ -38,12 +39,23 @@ export function Hero() {
               opacity: 0.92,
             }}
           >
-            Check your real SERP ranking for any keyword, in any country, on any device for free. No signup, no credit card: 2 free checks a day.
+            See the top {GUEST_RESULTS} organic Google results for a keyword in any of {COUNTRY_COUNT} countries. Choose desktop
+            or mobile, then add your website to highlight where it ranks.
           </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <SerpForm />
+          <SerpForm
+            variant="checker"
+            submitLabel="Check Google SERP"
+            labels={{
+              website: "Your website (optional)",
+              keywordPlaceholder: "e.g. running shoes",
+              keywordHint: "The search you want to see on Google.",
+              keywordIsUrl: "That's a website. Put it under Your website, and here type what people search for, e.g. “running shoes”.",
+              keywordRequired: "Enter a keyword to check, e.g. “running shoes”.",
+            }}
+          />
         </Reveal>
       </div>
     </header>

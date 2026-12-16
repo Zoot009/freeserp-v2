@@ -40,6 +40,7 @@ export function SampleReport({
   reportName,
   id = "report",
   spacing = "py-16 sm:py-24",
+  downloadOpensReport = false,
 }: {
   copy: SampleReportCopy;
   /** Path under public/, e.g. "/reports/rank-tracking-report.html". */
@@ -51,6 +52,11 @@ export function SampleReport({
   id?: string;
   /** Vertical padding, so the section matches the rhythm of the page it sits in. */
   spacing?: string;
+  /**
+   * The second button opens the report (whose own "Download PDF" prints it)
+   * instead of downloading the HTML file. For pages that label it as a PDF.
+   */
+  downloadOpensReport?: boolean;
 }) {
   return (
     <section id={id} className={`scroll-mt-24 ${spacing}`}>
@@ -92,7 +98,7 @@ export function SampleReport({
               </a>
               <a
                 href={href}
-                download={fileName}
+                {...(downloadOpensReport ? { target: "_blank", rel: "noopener" } : { download: fileName })}
                 className="inline-flex items-center gap-2 rounded-[10px] border border-[#eaeaea] bg-white px-5 py-3 text-[15px] font-medium text-black transition-colors hover:border-[#d1d5db]"
               >
                 <Download className="h-4 w-4" strokeWidth={2} aria-hidden />

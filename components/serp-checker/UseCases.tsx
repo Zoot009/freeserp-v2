@@ -13,9 +13,8 @@ export function UseCases() {
       style={{ maxWidth: 1280, margin: "0 auto", padding: "100px 40px 0", scrollMarginTop: 80 }}
     >
       <SectionHead
-        tag="Built For"
-        title="Who uses this free SERP checker"
-        sub="FreeSERP is built for people who need accurate Google rankings without paying for enterprise tools they won't fully use."
+        tag="Use Cases"
+        title="What can you learn from a Google SERP check?"
       />
       <div className="fs-grid-3" style={{ marginTop: 56 }}>
         {USE_CASES.map((u, i) => (

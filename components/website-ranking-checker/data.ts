@@ -1,145 +1,169 @@
-import { FREE_PLAN_FACTS } from "@/components/site/freePlan";
-import { plainText } from "@/components/site/RichText";
-export type FeatureBlock = {
-  title: string;
-  paras: readonly string[];
-  img: string;
-  alt: string;
+// Every word on /website-ranking-checker (redlined 15 Dec 2026). Numbers come
+// from the same constants the form and /pricing use: the guest allowance and
+// lookup depth (serp-checker/data) and the supported-country list.
+import { COUNTRY_COUNT, GUEST_CHECKS_PER_DAY, GUEST_RESULTS } from "@/components/serp-checker/data";
+
+const PAGE_URL = "https://freeserp.com/website-ranking-checker";
+
+/** Inline links are written [text](/path) and rendered by RichText. */
+export type Block = { id: string; title: string; img: string; alt: string; paras: string[]; list?: string[] };
+
+export const SPEC_STRIP = [
+  { value: `Top ${GUEST_RESULTS}`, label: "Organic positions searched" },
+  { value: `${COUNTRY_COUNT} countries`, label: "Select one per check" },
+  { value: "Mobile or desktop", label: "Separate results" },
+  { value: "No sign-up", label: "One-off Google check" },
+];
+
+/** "Website ranking checker specifications" */
+export const SPECS = [
+  ["Search context", "A live Google lookup for the domain, keyword, country and device you select. Each result shows when it ran."],
+  ["Result depth", `Searches the top ${GUEST_RESULTS} organic positions on a free check. You see the ranking URL and the pages above it. If fewer results come back, the result says how many were checked.`],
+  ["Supported countries", `${COUNTRY_COUNT} countries, one per check. Results are country-level, not city-level.`],
+  ["Mobile and desktop", "One device per check. Run a second check to compare the other device."],
+  ["Free allowance", `No account or card. ${GUEST_CHECKS_PER_DAY} free checks a day; the form shows how many are left and when they reset.`],
+  ["Keywords per check", "One keyword per check."],
+];
+
+/** The three steps of a one-off check (visible cards and HowTo markup). */
+export const CHECK_STEPS = [
+  { id: "enter-website", title: "Enter your website or a competitor’s domain", text: "Type the domain whose ranking you want to check: yours, a client’s or a competitor’s." },
+  { id: "keyword-country-device", title: "Enter a keyword and select a country and device", text: "Type the search term, choose one of the supported countries and pick desktop or mobile." },
+  { id: "check-ranking", title: "Click “Check my website ranking” and open the URL that ranks", text: "Read your position, open the page Google ranked and look at the results above it." },
+];
+
+/** "Why does my ranking look different on Google?" — page 13 troubleshooting. */
+export const TROUBLESHOOT = {
+  intro:
+    "Search results depend on when, where and how you search. Your own browser adds personalization from your history and account, so a manual search and a checker can disagree without either being wrong.",
+  steps: [
+    "Match the keyword, country, device and time. Verify which domain and URL the checker actually found.",
+    "Compare in a private window, and use Google’s option to see results without personalization if it is shown. An optional test is to add &pws=0 to an existing Google search URL. Location, timing and device can still change the result.",
+    "Count organic results separately from ads, local packs and AI answers. Compare the same filters in [Search Console](/search-console), remembering that its position is [averaged across impressions](https://support.google.com/webmasters/answer/7042828).",
+  ],
 };
 
-export const FEATURE_BLOCKS: FeatureBlock[] = [
+/** "What does website ranking mean?" — three different measurements. */
+export const RANK_MEANINGS = [
+  { title: "Keyword position", text: "“Where does my page rank for this query?” A specific URL may appear at #7 for one search and be absent for another.", link: "Check a keyword position", href: "#check" },
+  { title: "Global popularity", text: "“How popular is this domain overall?” Lists such as Tranco compare domains across several traffic sources. Search Console measures traffic from Google to your own site.", link: "Tranco domain list (external)", href: "https://tranco-list.eu/" },
+  { title: "Domain authority", text: "“How strong is this domain relative to a rival?” Compare third-party authority and link metrics. These scores are separate from Google positions.", link: "Competitor analysis", href: "/competitor-analysis" },
+];
+
+/** Historical mobile CTR by organic position (SISTRIX, 2020). A benchmark, not a forecast. */
+export const CTR_BENCHMARK = {
+  rows: [
+    { pos: "#1", pct: 28.5 },
+    { pos: "#2", pct: 15.7 },
+    { pos: "#3", pct: 11 },
+    { pos: "#10", pct: 2.5 },
+  ],
+  note: "Higher listings often earn more clicks. These figures come from a 2020 mobile study. Your own click rate depends on the query, brand, ads, search features and page layout. Compare similar searches in Search Console.",
+  source: { text: "SISTRIX mobile CTR study, 2020", href: "https://www.sistrix.com/ask-sistrix/data-studies/these-are-the-ctrs-for-various-types-of-google-search-result/" },
+};
+
+/** The explanation blocks, in the redlined page order after "What does website ranking mean?". */
+export const FEATURE_BLOCKS: Block[] = [
   {
-    title: "What Your Website Ranking Really Means",
-    paras: [
-      "Your website ranking is the organic position one of your pages holds in Google for a specific search. It is not a single score for the whole site: the same domain can be first for one keyword, on page 4 for another, and nowhere for a third. The position also changes with the searcher's country, city and device, and with how many ads, maps and other SERP features sit above the organic results.",
-      "Rankings still matter in 2026 because most search clicks go to the first handful of results, and AI-generated answers tend to draw on pages that already rank well. Climbing from page 2 to the top of page 1 is usually the single biggest step for traffic — and it also improves your chances of being cited when people ask an AI assistant instead of searching.",
-    ],
-    img: "/serp-image/question.png",
-    alt: "website-ranking-checker — what a website ranking position means",
-  },
-  {
-    title: "Check Your Website Ranking Free",
-    paras: [
-      "Most ranking tools lock your data behind expensive monthly plans, charging $29 to $99 per month for the same basic rank check you needed in the first place. FreeSERP gives you 100 free credits a month for your first 3 months — no credit card required — and paid plans start at $9 per month, with credits that also cover site audits, local grid scans and keyword research.",
-      `Your free checks work on any domain, for any keyword, in any country. ${FREE_PLAN_FACTS} When one check is not enough, [track these keywords every day with the free rank tracker](/rank-tracker).`,
-    ],
+    id: "free",
+    title: "Is this website ranking checker free?",
     img: "/serp-image/sparkles.png",
-    alt: "website-ranking-checker — check your website ranking free",
+    alt: "website-ranking-checker — free website ranking check",
+    paras: [
+      `Yes. You can run ${GUEST_CHECKS_PER_DAY} checks a day without an account or a card, and the form shows how many are left.`,
+      "Account terms are separate: saving keywords starts a free trial, and automatic daily checks need a paid plan. See [pricing](/pricing) for the details. To keep results, [save keywords and compare rankings over time](/rank-tracker). Automatic daily checks are paid.",
+    ],
   },
   {
-    title: "Check Your Ranking in Any Country, on Any Device",
-    paras: [
-      "Your website does not rank the same way everywhere. A keyword you hold position 3 for in the United States may sit at position 22 in the United Kingdom, and your mobile position can differ from desktop for the very same search. If you judge your rankings from one location on one device, you are missing most of the picture.",
-      "FreeSERP checks Google in 69 countries. You choose the country and device before every check, and the tool returns the live ranking for that exact market. Compare positions country by country, see where you are strong and where you are losing ground, and plan your next move for each region.",
-    ],
+    id: "country-device",
+    title: "Compare Google rankings by country and device",
     img: "/serp-image/globes.png",
-    alt: "website-ranking-checker — check website ranking by country and device",
+    alt: "website-ranking-checker — compare rankings by country and device",
+    paras: [
+      "A page can rank differently in the US and the UK. Keep the keyword and device the same to compare countries, or keep the country fixed to compare devices.",
+      `Choose one of ${COUNTRY_COUNT} supported countries and desktop or mobile before each check. Each rerun with a different country or device is a new check and uses another one of your free checks.`,
+    ],
   },
   {
-    title: "Find the Ranking of Any Domain — Including Competitors",
-    paras: [
-      "A website rank checker is most useful when it works on any domain, not just your own. Enter any site and see its exact position for any keyword in any country. Check your own pages, audit a competitor, or confirm a client's position before a pitch meeting.",
-      "Results cover the top 100 positions, not just the first 10. If you are at position 34, you need to know that to plan the climb. FreeSERP also shows the specific URL holding each position, so you can see which page on a competitor's site is winning and what kind of content Google is rewarding for that search. To compare every result, [see the full Google results page for that keyword](/serp-checker).",
-    ],
+    id: "competitor",
+    title: "Check a competitor’s website ranking",
     img: "/serp-image/bullseye-arrow.png",
-    alt: "website-ranking-checker — find rankings for any domain including competitors",
+    alt: "website-ranking-checker — check a competitor's ranking",
+    paras: [
+      "Enter the competitor’s domain and use the same keyword, country and device as your own check, so the two results are comparable.",
+      `The checker looks for that one domain within the results it checks (the top ${GUEST_RESULTS} on a free check) and shows the best matching URL. It doesn’t list every result: [view the full results](/serp-checker) in the SERP checker, or [compare competing pages](/competitor-analysis) in Competitor Analysis.`,
+    ],
   },
   {
-    title: "How to Read a Change in Your Ranking",
-    paras: [
-      "Small day-to-day movement is normal, so look at the trend rather than a single check. When many keywords drop at once across the site, the usual suspects are a Google algorithm update or a technical problem such as pages being blocked, removed or slowed down. When one page drops, look at what changed on that page and at the competitors who moved above it.",
-      "Also check whether the ranking URL changed — if Google swaps one of your pages for another, two pages may be competing for the same keyword. And look at the results page itself: a new featured snippet, video block or local pack can push you down the screen even when your position barely moves.",
-    ],
+    id: "drop",
+    title: "Why did my website ranking drop?",
     img: "/serp-image/bars-sort.png",
-    alt: "website-ranking-checker — how to interpret ranking gains and drops",
+    alt: "website-ranking-checker — investigate a ranking drop",
+    paras: ["Compare equivalent checks (same keyword, country, device and similar time) before diagnosing a loss. Then work through the case that fits:"],
+    list: [
+      "One page fell: inspect changes to its content or whether the ranking URL changed.",
+      "Many pages fell: check indexing, redirects and recent releases.",
+      "Only one market changed: confirm the country, device and dates.",
+      "Review the results for new competitors and search features above you.",
+    ],
   },
   {
-    title: "How to Improve Your Website Ranking",
-    paras: [
-      "Start with search intent: study the pages that rank today and make sure your page answers the same need in the format searchers expect, whether that is a guide, a product page, a comparison or a local listing. Then make it genuinely better — more complete, more current and backed by real experience. Refresh important pages on a regular schedule so facts, examples and dates stay accurate.",
-      "Authority and technical health do the rest. Earn links from relevant, trusted sites with content worth citing, and keep the site fast, mobile-friendly, secure on HTTPS and marked up with structured data where it fits. After you check your ranking, run the recommendation plan or a site audit to see which of these is holding your page back the most.",
-    ],
+    id: "improve",
+    title: "How to improve your website ranking",
     img: "/serp-image/trophy.png",
-    alt: "website-ranking-checker — ways to improve your website ranking",
+    alt: "website-ranking-checker — improve your website ranking",
+    paras: ["There is no guaranteed ranking gain, but these steps address the usual causes:"],
+    list: [
+      "Match search intent: compare your page with the format of the pages that rank.",
+      "Verify the page that ranks is the one you want Google to show.",
+      "Review the competing pages above yours for depth, freshness and usefulness.",
+      "Fix crawl and internal-link issues; a [site audit](/site-audit) lists them.",
+    ],
+  },
+  {
+    id: "ai-overviews",
+    title: "Does Google cite your site in AI Overviews?",
+    img: "/serp-image/question.png",
+    alt: "website-ranking-checker — AI Overview citations",
+    paras: [
+      "An organic position and an AI Overview citation are different signals: a page can rank #3 and not be cited, or be cited without ranking on page one. This checker reports the organic position only.",
+      "To follow AI answers over time, [monitor AI answers](/ai-rank-tracker). To find what limits your visibility in AI search, [audit AI visibility](/aeo-geo-audit).",
+    ],
   },
 ];
 
-export type WhoUsesItem = {
-  title: string;
-  desc: string;
-  img: string;
-  alt: string;
-};
+export const WHO_USES = [
+  { title: "Freelancers", desc: "Show a client which page ranks for a target query.", img: "/serp-image/user.png", alt: "website-ranking-checker — freelancers showing a client which page ranks" },
+  { title: "Business owners", desc: "Check which service page appears on mobile in your market.", img: "/serp-image/home.png", alt: "website-ranking-checker — business owners checking mobile results" },
+  { title: "Agencies", desc: "Compare a prospect’s ranking URL with the pages above it before an audit.", img: "/serp-image/briefcase.png", alt: "website-ranking-checker — agencies comparing a prospect's ranking URL" },
+];
 
-export const WHO_USES: WhoUsesItem[] = [
-  {
-    title: "Solo & Freelancers",
-    desc: "Check where every client's site ranks — 5 clients or 50 — without a $99+ tool eating into your margins. From $9/month, so you can walk into every client call with live data. Export rankings as a PDF or CSV and attach them to your monthly reports.",
-    img: "/serp-image/user.png",
-    alt: "website-ranking-checker — for solo SEOs and freelancers checking client rankings",
-  },
-  {
-    title: "Small Business Owners",
-    desc: "Enter your domain and keyword, pick your country, and see where your site stands in seconds. No credit card, no setup — start with 100 free credits a month for your first 3 months. Check again after you change a page and you see straight away whether it moved.",
-    img: "/serp-image/home.png",
-    alt: "website-ranking-checker — for small business owners checking keyword positions",
-  },
-  {
-    title: "Companies Running Audits",
-    desc: "FreeSERP delivers a live ranking snapshot in under 10 seconds — fast enough to run during a discovery call. Five credits check one keyword, so the Agency plan's 12,500 credits a month cover about 83 keyword checks a day without slowing your team down. The data is live every time.",
-    img: "/serp-image/briefcase.png",
-    alt: "website-ranking-checker — for companies and agencies running SEO audits",
-  },
+export const GUIDES = [
+  { title: "Search intent changes", href: "/blog/search-intent-drift-freeserp-analysis" },
+  { title: "Ranking momentum", href: "/blog/ranking-momentum-freeserp-guide" },
+  { title: "Local ranking factors", href: "/blog/google-maps-ranking-factors-freeserp" },
 ];
 
 export const FAQ_ITEMS = [
-  {
-    q: "How do I check where my website ranks on Google?",
-    a: "There are three common ways. Searching yourself in a private window is quick but still shaped by your location and device, and you only see one keyword and one page at a time. Google Search Console shows an average position for your own site, blended across every location and device. A website ranking checker like this one gives you the exact, live position for one keyword in the country and on the device you choose — for any domain.",
-  },
-  {
-    q: "Is the website ranking checker really free?",
-    a: `Yes. Check any domain, any keyword and any country. ${FREE_PLAN_FACTS} Paid plans start at $9/month and add more projects, unlimited keywords and scheduled daily checks.`,
-  },
-  {
-    q: "Why does my ranking look different when I search for myself?",
-    a: "Google personalizes results using your location, browsing history, account and device, which often makes your own site look higher than it really ranks — browser-personalized results can skew 5–15 positions high. The checker pulls live, depersonalized results from a clean IP in the country you select. There are no estimates: every position is a real query we ran the moment you clicked.",
-  },
-  {
-    q: "Is Search Console's average position the same as my ranking?",
-    a: "Not quite. Search Console averages your position across every search, location and device where your page appeared, so a page that is first in one city and twentieth in another can show an average of around ten. It is useful for spotting trends on your own site. A ranking check tells you the exact position for one keyword, in one market, on one device — and it works on competitors too.",
-  },
-  {
-    q: "Can I check my website ranking for any country or on mobile?",
-    a: "Yes — pick from the 69 supported countries in the location dropdown and toggle the Device button before you run the check. Rankings can differ a lot between countries and between mobile and desktop, so check each target market and both devices separately.",
-  },
-  {
-    q: "Why did my website ranking drop?",
-    a: "If many keywords fell at once, look for a Google algorithm update or a technical issue such as blocked, removed or slow pages. If one page fell, look at what changed on it and at the pages that moved above you. Also check whether Google switched to a different URL from your site, or whether a new SERP feature pushed the organic results down.",
-  },
-  {
-    q: "What affects how my website ranks?",
-    a: "The biggest factors are how well the page matches search intent, the quality and depth of the content compared with what already ranks, links from relevant and trusted sites, technical health such as speed, mobile usability and crawlability, and on-page basics like titles, headings and internal links. Run the recommendation plan after a check to see which of these is hurting your position most.",
-  },
-  {
-    q: "How long does it take to rank on Google?",
-    a: "There is no fixed timeline. Established sites with existing authority can see a new page move within weeks, while newer sites and competitive keywords often take several months. Less competitive, more specific long-tail keywords are usually the fastest wins — check your position regularly to see what is working.",
-  },
-  {
-    q: "What mistakes hurt website rankings?",
-    a: "The common ones are stuffing keywords into the text, buying or trading low-quality links, publishing thin pages that do not answer the search, targeting the same keyword with several pages, and ignoring technical problems like broken pages, slow loading or poor mobile layouts.",
-  },
-  {
-    q: "Can I check a competitor's website ranking?",
-    a: "Yes. Enter any domain — yours or a competitor's — and check its ranking for any keyword in any country. The checker works the same way for every URL and shows which page is ranking, so you can see exactly where competitors stand and what content is earning their position.",
-  },
-  {
-    q: "Do you store my data?",
-    a: "We store only the keywords and domains you save to tracked projects. We do not sell data, run ads against your usage, or share with third parties. Anonymous one-off checks are not logged to your account; delete any project at any time to clear it from our system.",
-  },
+  { q: "How do I check where my website ranks on Google?", a: "Enter your website and a keyword, choose a country and device, then select [Check my website ranking](#check). Look for your position and the URL Google ranked." },
+  { q: "Is this website ranking checker free?", a: "Yes. Check a keyword without signing up or adding a card. The form shows your remaining free checks. Saved tracking has separate plan limits: see [pricing](/pricing)." },
+  { q: "Why doesn’t my ranking match my own search?", a: "Time, location, device and personalization can affect results. Match the settings and compare the same URL. See the [troubleshooting steps](#troubleshooting) above." },
+  { q: "Is Search Console average position the same?", a: "No. Search Console averages positions across impressions in the selected period. This checker shows one snapshot for the settings you picked." },
+  { q: "Can I check another country or use mobile?", a: `Yes. Select one of the ${COUNTRY_COUNT} supported countries and choose Mobile or Desktop. Run a separate check to compare another market or device.` },
+  { q: "Why did my website ranking drop?", a: "Compare the ranking URL and competing pages first. If many terms dropped, check indexing, redirects and recent site changes. Confirm the same search settings were used. See [why rankings drop](#drop)." },
+  { q: "What affects my website ranking?", a: "Relevance, accessible pages, useful content and links can all matter. Compare the pages above yours to see what searchers may be looking for." },
+  { q: "How long does it take to rank on Google?", a: "There is no fixed timeline. Check whether Google has indexed the page, then compare similar searches over time as content and competition change." },
+  { q: "What mistakes hurt rankings?", a: "Common issues include blocking crawlers, splitting the same topic across similar pages and writing content that misses the reason for the search." },
+  { q: "Can I check a competitor’s website?", a: "Yes. Enter the competitor’s domain and use the same keyword, country and device. Compare the URL and position with your result." },
+  { q: "Do you store my data?", a: "You can run a check without creating a project. If you save keywords, they become part of your project. See the [privacy policy](/privacy) for data handling and retention." },
+  { q: "What page of Google am I on?", a: "Position 14 means 13 organic listings appear above you. A rough ten-results-per-page estimate puts you on page two. Actual layouts and pagination vary." },
+  { q: "How often should I check my ranking?", a: "Check after an important change or during a regular review. Use [Rank Tracker](/rank-tracker) to save a history. Automated daily checks require a paid plan." },
+  { q: "Can I check keyword rankings in Google Analytics?", a: "Link Search Console to GA4 and open the Google Organic Search Queries report for Search Console metrics. Use this checker for a live position in one location." },
+  { q: "Can I check several keywords at once?", a: "For now, check one keyword per search." },
+  { q: "Is this a website global ranking checker?", a: "This tool checks your Google position for a specific keyword. Global popularity rankings compare domains across a separate dataset, such as Tranco." },
 ];
 
-const PAGE_URL = "https://freeserp.com/website-ranking-checker";
+const plain = (t: string) => t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
 
 export const BREADCRUMB_SCHEMA = {
   "@context": "https://schema.org",
@@ -153,28 +177,26 @@ export const BREADCRUMB_SCHEMA = {
 export const SOFTWARE_APP_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "FreeSERP — Website Ranking Checker",
-  description:
-    "Free website ranking checker. See where any website ranks on Google for any keyword, in any country and on desktop or mobile — exact position in the top 100, ranking URL and competitors. 100 free credits, no credit card.",
-  applicationCategory: "BrowserApplication",
-  operatingSystem: "Any",
+  name: "Free Website Ranking Checker",
+  description: "Find a website’s Google position for a keyword, the page that ranks and the sites above it. Choose a country and mobile or desktop. No sign-up.",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web browser",
   url: PAGE_URL,
+  // The public checker only.
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
-
-/** The three steps of a one-off check (shown on the page and in the HowTo markup). */
-export const CHECK_STEPS = [
-  { title: "Enter your domain", text: "Type the website whose ranking you want to check — yours or a competitor's." },
-  { title: "Enter a keyword and pick country + device", text: "Type the search term, then choose one of 69 countries and desktop or mobile." },
-  { title: "Read your position", text: "See your position in the top 100, the URL that ranks and the sites above you, from a live, depersonalized Google query." },
-];
 
 export const HOWTO_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   name: "How to check your website ranking on Google",
-  description: "Check the live Google ranking of any website for any keyword in under 10 seconds.",
-  step: CHECK_STEPS.map((st, n) => ({ "@type": "HowToStep", position: n + 1, name: st.title, text: st.text })),
+  step: CHECK_STEPS.map((st, n) => ({
+    "@type": "HowToStep",
+    position: n + 1,
+    name: st.title,
+    text: st.text,
+    url: `${PAGE_URL}#${st.id}`,
+  })),
 };
 
 export const FAQ_SCHEMA = {
@@ -183,6 +205,6 @@ export const FAQ_SCHEMA = {
   mainEntity: FAQ_ITEMS.map((f) => ({
     "@type": "Question",
     name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
+    acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
   })),
 };

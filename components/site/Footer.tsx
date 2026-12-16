@@ -89,7 +89,8 @@ const SOCIAL = [
   },
 ];
 
-export function Footer() {
+/** `languages`: this page in other languages, shown above the bottom bar (only pages that pass it). */
+export function Footer({ languages }: { languages?: { label: string; links: { name: string; href: string; lang: string }[] } } = {}) {
   return (
     <footer className="fs-site-footer" style={{ background: "#0a0a14", color: "#fff" }}>
       <div className="fs-footer-inner" style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 40px 40px" }}>
@@ -163,6 +164,18 @@ export function Footer() {
             </div>
           ))}
         </div>
+
+        {languages && (
+          <p style={{ marginTop: 40, fontSize: 14, color: "rgba(255,255,255,.7)" }}>
+            {languages.label}{" "}
+            {languages.links.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 && " · "}
+                <a href={l.href} hrefLang={l.lang} lang={l.lang} className="fs-footer-link">{l.name}</a>
+              </span>
+            ))}
+          </p>
+        )}
 
         <div
           className="fs-footer-bottom"

@@ -13,7 +13,7 @@ export function WhyChecker() {
     >
       <SectionHead
         tag="Why It Matters"
-        title="Why use a free SERP checker?"
+        title="Why do Google rankings differ by country and device?"
       />
       <div
         className="fs-row fs-why-grid"
@@ -27,15 +27,15 @@ export function WhyChecker() {
       >
         <Reveal>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: COLORS.gray, margin: 0 }}>
-            Searching for your own keyword in Google does not show your real rank. Google
-            personalizes results by your location, browser history, account, and device. The
-            position you see is not the position your customers see.
+            Google builds each results page for the searcher. Location, device, search history and
+            the time of the search all change which pages appear and in what order, and the layout
+            itself changes too: mobile and desktop can show different features above the first
+            organic link.
           </p>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: COLORS.gray, margin: "16px 0 0" }}>
-            A SERP checker fixes this by running an unbiased query from a clean server, with
-            no personalization, from the country and device you specify. It also pulls the
-            full top 100, not just page 1, so you can see exactly how far from page 1 you
-            are and which competitors are between you and the top.
+            There is no single position that every searcher sees. A SERP checker gives you a
+            consistent snapshot instead: one keyword, one country, one device, at a recorded time.
+            Compare checks taken with the same settings to see what actually changed.
           </p>
           <div
             style={{
@@ -49,8 +49,8 @@ export function WhyChecker() {
               lineHeight: 1.5,
             }}
           >
-            Run a check above to see your actual position — not the one Google shows logged-in
-            to your own browser.
+            Each check is a snapshot for the settings you chose. Keep the country and device the
+            same when you compare.
           </div>
         </Reveal>
 
@@ -98,6 +98,15 @@ export function WhyChecker() {
                   <p style={{ color: COLORS.gray, fontSize: 15, lineHeight: 1.55, margin: "6px 0 0" }}>
                     {c.desc}
                   </p>
+                  {c.links && (
+                    <p style={{ fontSize: 14, lineHeight: 1.55, margin: "8px 0 0", display: "flex", gap: 16, flexWrap: "wrap" }}>
+                      {c.links.map((l) => (
+                        <a key={l.href} href={l.href} style={{ color: COLORS.blue, fontWeight: 600 }}>
+                          {l.text} →
+                        </a>
+                      ))}
+                    </p>
+                  )}
                 </div>
               </div>
             </Reveal>

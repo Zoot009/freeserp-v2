@@ -254,6 +254,9 @@
   .gma-bento { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Full row at every width: the citations tile. */
+.gma-span-6 { grid-column: 1 / -1; }
+
 @media (min-width: 1024px) {
   .gma-bento { grid-template-columns: repeat(6, 1fr); }
   .gma-span-3 { grid-column: span 3; }

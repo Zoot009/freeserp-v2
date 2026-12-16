@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/site/Reveal";
 import { Tag } from "@/components/site/Tag";
+import { RichText } from "@/components/site/RichText";
 import { COLORS } from "@/components/site/constants";
 import { FAQ_ITEMS } from "./data";
 
@@ -26,7 +27,7 @@ export function Faq() {
             </h2>
             <p style={{ color: COLORS.gray, fontSize: 16, lineHeight: 1.5 }}>
               How to check your website ranking, why it changes, and how to improve it. Still stuck? Email{" "}
-              support@freeserp.com.
+              <a href="mailto:support@freeserp.com" style={{ color: COLORS.blue }}>support@freeserp.com</a>.
             </p>
           </Reveal>
         </div>
@@ -34,15 +35,18 @@ export function Faq() {
         <div style={{ flex: 1, minWidth: 0 }}>
           {FAQ_ITEMS.map((f, i) => (
             <Reveal key={f.q} delay={i * 0.04}>
-              <div
+              <details
+                open={i === 0}
                 style={{
                   padding: "16px 0 24px",
                   borderBottom: `1px solid ${COLORS.border}`,
                 }}
               >
-                <h3 style={{ fontSize: 20, fontWeight: 500, letterSpacing: "-0.4px", margin: 0 }}>
-                  {f.q}
-                </h3>
+                <summary style={{ cursor: "pointer" }}>
+                  <h3 style={{ display: "inline", fontSize: 20, fontWeight: 500, letterSpacing: "-0.4px", margin: 0 }}>
+                    {f.q}
+                  </h3>
+                </summary>
                 <p
                   style={{
                     margin: "12px 0 0",
@@ -52,9 +56,9 @@ export function Faq() {
                     maxWidth: 720,
                   }}
                 >
-                  {f.a}
+                  <RichText text={f.a} />
                 </p>
-              </div>
+              </details>
             </Reveal>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Inter } from "next/font/google";
 import {
   ArrowRight,
@@ -15,12 +16,10 @@ import {
   MessageSquareText,
   Quote,
   Search,
-  Star,
   Target,
   Wallet,
 } from "lucide-react";
 import { LogoMark } from "@/components/landing/ui/Logo";
-import { TESTIMONIALS } from "@/components/home/data";
 import { CREDIT_PLANS } from "@/app/pricing/PricingPlans";
 import { Cta } from "./Cta";
 import { PlatformMark, type PlatformId } from "./PlatformMarks";
@@ -47,9 +46,9 @@ import { withSeoMeta } from "@/lib/seoMeta";
  * freeserp-backend-v2/src/modules/llm-tracker/llmPlatform.adapter.ts, where each
  * capability was measured against the live API — ChatGPT and Gemini are read
  * from the products' own output, Claude and Perplexity are answered through
- * their APIs on a pinned model, Gemini refuses country targeting outright, and
- * Claude costs about six times an answer, which is why it is 35 credits,
- * Perplexity 10 and the rest 5. A landing page that flattened all that into "we track four AI
+ * their APIs on a requested model with the answering version recorded, Gemini
+ * takes no country, and an answer costs 35 credits on Claude, 10 on Perplexity
+ * and 5 on the rest (credits/catalog.ts). A landing page that flattened all that into "we track four AI
  * platforms" would be selling something the product does not do.
  *
  * The whole page lives in this one file: copy and layout together, so a change
@@ -75,19 +74,24 @@ const inter = Inter({
   display: "swap",
 });
 
+// Starter is the lowest *monthly* plan; Lite ($12/year) is cheaper, so the
+// title names Starter rather than claiming "from $9/mo".
+const TITLE = "AI Rank Tracker & AI Visibility Tracker | Starter $9/mo";
+const DESCRIPTION =
+  "Track brand mentions and citations in ChatGPT, Claude, Gemini and Perplexity. Read saved answers and research the searches behind them. Starter is $9/mo.";
+
 const baseMetadata: Metadata = {
-  title: "AI Rank Tracker & AI Visibility Tracker from $9/mo | FreeSERP",
-  description:
-    "AI rank tracker for ChatGPT, Claude, Gemini and Perplexity. See mention rate, citations, share of voice and the fan-out queries behind each answer. From $9/month.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "AI rank tracker",
     "AI visibility tracker",
-    "LLM rank tracking",
+    "AI visibility tracking",
+    "AI visibility tools",
+    "LLM rank tracker",
     "ChatGPT rank tracker",
-    "generative engine optimization",
-    "GEO",
-    "answer engine optimization",
-    "AEO",
+    "track brand mentions in AI",
+    "AI search monitoring",
     "AI brand mentions",
     "AI citation tracking",
     "AI share of voice",
@@ -97,18 +101,16 @@ const baseMetadata: Metadata = {
   ],
   alternates: { canonical: "/ai-rank-tracker" },
   openGraph: {
-    title: "AI Rank Tracker & AI Visibility Tracker from $9/mo | FreeSERP",
-    description:
-      "AI rank tracker for ChatGPT, Claude, Gemini and Perplexity. See mention rate, citations, share of voice and the fan-out queries behind each answer. From $9/month.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "/ai-rank-tracker",
     siteName: "FreeSERP",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Rank Tracker & AI Visibility Tracker from $9/mo | FreeSERP",
-    description:
-      "AI rank tracker for ChatGPT, Claude, Gemini and Perplexity. See mention rate, citations, share of voice and the fan-out queries behind each answer. From $9/month.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
@@ -142,15 +144,15 @@ const HERO_SHOT: Shot = {
   src: "/shots/ai-tracker.png",
   width: 3200,
   height: 2000,
-  alt: "FreeSERP AI Prompt Tracker: the brand Patagonia with multiple prompts tracked across ChatGPT, Claude, Gemini and Perplexity, an 83% average mention rate and 70% cited as a source, and a mention rate, cited rate, prominence and schedule on every prompt and platform",
+  alt: "Example AI visibility dashboard from a demo workspace with invented data: one brand's prompts tracked across ChatGPT, Claude, Gemini and Perplexity, with mention rate, cited rate, prominence and schedule on every prompt and platform",
 };
 
-/** What the hero screenshot is actually showing, said in four lines. */
+/** The four things the tracker gives you, each linking to where the page explains it. */
 const HERO_POINTS = [
-  "ChatGPT, Claude, Gemini and Perplexity",
-  "Mention rate, citations and prominence",
-  "Up to 5 answers a prompt, so it is a rate",
-  "5 credits an answer, 10 on Perplexity, 35 on Claude",
+  { text: "4 AI assistants", href: "#platforms" },
+  { text: "Mentions, links and first mention", href: "#metrics" },
+  { text: "1–5 samples per prompt and engine", href: "#setup" },
+  { text: "5–35 credits per answer", href: "#cost" },
 ];
 
 interface Platform {
@@ -179,13 +181,13 @@ const PLATFORMS: Platform[] = [
     dot: "#0d0d0d",
     name: "ChatGPT",
     kicker: "The one they ask first",
-    title: "The answer the product actually gave",
-    body: "FreeSERP reads ChatGPT's own output rather than re-creating an answer through a raw model call. What gets scored is what a person asking that question would have been shown — with web search forced on, so you are measuring AI search rather than the model's memory of its training data.",
+    title: "Track brand mentions in ChatGPT answers",
+    body: "Open each saved response to see the first mention, linked domains and which competitors appeared. FreeSERP reads ChatGPT's product output with web search turned on, and records the run date, market and the model ChatGPT reports when it reports one. A signed-in person may still see a different answer, so a saved answer is a sample, not a replay.",
     points: [
-      "Real product output, not an API re-creation",
-      "Web search forced on, so answers are retrieved and not remembered",
+      "Product output with web search on, not an API re-creation",
       "Country targeting on any prompt",
-      "Answers keep a link back, so you can reproduce what it said",
+      "Answer text, sources and searches saved, when ChatGPT exposes them",
+      "5 credits an answer — one question sampled three times costs 15",
     ],
     spec: [
       { k: "Answer comes from", v: "The ChatGPT product" },
@@ -200,17 +202,17 @@ const PLATFORMS: Platform[] = [
     dot: "#d97757",
     name: "Claude",
     kicker: "The considered second opinion",
-    title: "Pinned to one model, so history means something",
-    body: "Claude answers through its API with web search turned on, on a version we pin deliberately. A bare model name auto-selects whatever is latest, which silently moves your numbers mid-history — this way a change in the chart is a change in your visibility, not a model that moved underneath it.",
+    title: "Saved answers, with the model version recorded",
+    body: "Claude answers through Anthropic's API with web search turned on. FreeSERP requests claude-haiku-4-5 and records the exact version that answered, so a model change shows up in your history instead of hiding in it. A steady model still can't make two answers identical — that's why each run takes several samples.",
     points: [
-      "Pinned model version, so runs stay comparable over time",
-      "Web search forced on, and country targeting supported",
+      "Requested model and answering version recorded separately",
+      "Web search on, and country targeting supported",
       "Linked sources parsed out of every answer",
-      "35 credits an answer — priced on what it really costs",
+      "35 credits an answer — 105 for three samples",
     ],
     spec: [
       { k: "Answer comes from", v: "Claude API, web search on" },
-      { k: "Model", v: "claude-haiku-4-5, pinned" },
+      { k: "Model", v: "claude-haiku-4-5 requested; version recorded" },
       { k: "Country targeting", v: "Yes" },
       { k: "Cost", v: "35 credits an answer" },
     ],
@@ -221,13 +223,13 @@ const PLATFORMS: Platform[] = [
     dot: "#4a7dfc",
     name: "Gemini",
     kicker: "The one sitting next to Google",
-    title: "Read straight from the product, same as ChatGPT",
-    body: "Gemini is where a Google search increasingly ends, and FreeSERP reads its product output the same way it reads ChatGPT's. One honest limit, measured against the live API rather than assumed: Gemini rejects country targeting outright, so its answers are global — every other platform here can be pinned to a market.",
+    title: "Read from the product, with global results",
+    body: "FreeSERP reads Gemini's product output the same way it reads ChatGPT's, with the model recorded per run. One limit: Gemini results are global in FreeSERP — a country can't be set — so keep that in mind before comparing it with a market-specific result on another assistant. Gemini is not Google AI Overviews or AI Mode.",
     points: [
-      "Real product output on Gemini 2.5 Flash",
-      "Global answers — Gemini will not accept a country",
-      "Scored on exactly the same metrics as every other platform",
-      "5 credits an answer",
+      "Product output, model recorded per run",
+      "Gemini results are global in FreeSERP",
+      "Scored on the same metrics as every other platform",
+      "5 credits an answer — 15 for three samples",
     ],
     spec: [
       { k: "Answer comes from", v: "The Gemini product" },
@@ -241,18 +243,18 @@ const PLATFORMS: Platform[] = [
     tint: "#e4f0f1",
     dot: "#20808d",
     name: "Perplexity",
-    kicker: "The one that always cites",
-    title: "A search product, so every answer arrives with sources",
-    body: "Perplexity retrieves before it answers, every single time — there is no web search to switch on, because it is the whole product. That makes it the cleanest read you have on whether your pages are being used as a source rather than merely recalled, which is a different problem with a different fix.",
+    kicker: "The source-first one",
+    title: "Sonar retrieves sources before it answers",
+    body: "FreeSERP asks Perplexity's Sonar model through its API, which searches the web before answering. The sources it returns are kept in order with their full URLs. When an answer comes back without a usable source, it's saved with that status — a missing link is not the same as a failed measurement.",
     points: [
-      "Retrieves on every answer — there is nothing to force",
-      "Sources on every answer, resolved down to the domain",
+      "Sonar retrieval through the API",
+      "Full source URLs kept in order; each domain counted once per answer",
       "Country targeting on any prompt",
-      "10 credits an answer",
+      "10 credits an answer — 30 for three samples",
     ],
     spec: [
-      { k: "Answer comes from", v: "Perplexity Sonar, live retrieval" },
-      { k: "Model", v: "sonar, pinned" },
+      { k: "Answer comes from", v: "Perplexity Sonar via API" },
+      { k: "Model", v: "sonar requested; version recorded" },
       { k: "Country targeting", v: "Yes" },
       { k: "Cost", v: "10 credits an answer" },
     ],
@@ -282,7 +284,7 @@ const COMPARISON: {
     id: "claude",
     name: "Claude",
     source: "API, web search on",
-    model: "claude-haiku-4-5",
+    model: "claude-haiku-4-5 requested",
     geo: true,
     geoNote: "Yes",
     credits: "35 credits",
@@ -299,97 +301,91 @@ const COMPARISON: {
   {
     id: "perplexity",
     name: "Perplexity",
-    source: "Sonar, always retrieves",
-    model: "sonar",
+    source: "Sonar retrieval via API",
+    model: "sonar requested",
     geo: true,
     geoNote: "Yes",
     credits: "10 credits",
   },
 ];
 
-/** What a run measures, once the answers are in. */
+/** What a run measures — llmMetrics.ts, with the denominator stated for each. */
 const METRICS = [
   {
     icon: Target,
     title: "Mention rate",
-    text: "How many of the run's answers named you. A rate, not a tick — these platforms answer with temperature, so a single answer flips run to run and only a rate is a measurement.",
+    text: "Completed answers that name your brand or an approved alias ÷ completed answers, counted once per answer. Example: 3 of 5 = 60%. A failed or timed-out answer is left out and shown separately, never counted as zero visibility.",
   },
   {
     icon: Link2,
     title: "Citation rate",
-    text: "How often you were used as a linked source. Tracked apart from a mention and never merged into it: being named is awareness, being cited is a link, and the two take different work.",
+    text: "Completed answers that link to your domain ÷ completed answers; a repeated link still counts once. Example: 2 of 5 = 40%. It's kept independent of mention rate: an answer can name you without a link, or link without naming you.",
   },
   {
     icon: BarChart3,
     title: "Prominence",
-    text: "How early in the answer your first mention lands, as a percentage of the way through. It is the closest thing AI search has to a rank position, and it works on every platform.",
+    text: "Where your first mention lands: its character position ÷ the answer's length, from 0 to 1. Early is under 0.34, mid under 0.67, late after; answers that don't mention you are left out. It's not a Google-style rank, and not the same as list order.",
   },
   {
     icon: Quote,
     title: "Share of voice",
-    text: "Which of the competitors you listed turned up in the same answer, and how often. Not a leaderboard you cannot verify — your rivals, counted in the answers you paid for.",
+    text: "How many answers named each competitor you listed, beside your own count, in the same answers. Your rivals, counted in the answers you paid for — not an outside leaderboard.",
   },
   {
     icon: Search,
     title: "Fan-out queries",
-    text: "The searches the assistant actually ran to build its answer. Almost nobody surfaces these, and they are the most directly actionable thing on the page: those are the terms to go and rank for, and the questions your next page should answer.",
+    text: "The searches the assistant ran to build its answer, when the provider exposes them; otherwise they're marked unavailable. Take one into keyword research to see the demand behind it.",
   },
   {
     icon: MessageSquareText,
     title: "The answer itself",
-    text: "Every answer is stored, with your brand highlighted in the text, the sources it linked listed out, and the model that produced it recorded beside it.",
+    text: "Every answer is stored in full, with your brand highlighted, the sources it linked listed in order, and the time, engine and model recorded beside it.",
   },
 ];
 
-/** The shapes of prompt that AI visibility is actually won and lost on. */
-const CHIPS = [
-  "best waterproof rain jacket",
-  "patagonia vs arc'teryx",
-  "alternatives to [competitor]",
-  "cheapest CRM for a small team",
-  "is [brand] any good",
-  "who should I use for [service]",
-  "top 5 [category] in 2026",
-  "[category] for beginners",
-  "what do people say about [brand]",
-  "recommend a [product] under $100",
+/** Buyer questions by stage. Branded ones are kept apart: naming the brand changes the answer. */
+const PROMPT_GROUPS = [
+  { name: "Discovery", chips: ["best waterproof rain jacket for hiking", "[category] for beginners", "top 5 [category] in 2026"] },
+  { name: "Comparison", chips: ["alternatives to [competitor]", "[brand A] vs [brand B]", "who should I use for [service]"] },
+  { name: "Purchase", chips: ["cheapest CRM for a small team", "recommend a [product] under $100"] },
+  { name: "Branded — track separately", chips: ["is [brand] any good", "what do people say about [brand]"] },
 ];
 
 const STEPS = [
   {
     n: "01",
     title: "Add your brand",
-    text: "Name, domain, and up to 25 aliases and 25 competitors. Terms too generic to prove anything are reported back and left out of the score, so an ordinary word your name is spelled with never counts as a mention.",
+    text: "Name, one domain, and up to 25 aliases and 25 competitors. Terms too generic to prove anything are reported back and left out of the score, so an ordinary word your name is spelled with never counts as a mention.",
   },
   {
     n: "02",
     title: "Write the prompts",
-    text: "The questions your buyers actually type, up to 500 characters each and up to 250 per brand. Paste a whole list at once rather than adding them one at a time.",
+    text: "The questions your buyers actually ask, up to 500 characters each and up to 250 per brand. Paste a whole list at once rather than adding them one at a time.",
   },
   {
     n: "03",
-    title: "Pick platforms and samples",
-    text: "Any of the platforms, per prompt, and 1 to 5 answers each run — three by default. More samples is a steadier rate; fewer is a cheaper one.",
+    title: "Pick assistants and samples",
+    text: "Any of the four assistants, per prompt, and 1 to 5 answers each run — three by default. More samples give a steadier rate; fewer cost less. Use the cost table above to price it.",
   },
   {
     n: "04",
     title: "Set a cadence",
-    text: "Daily, every three days, weekly or monthly — or leave it manual and run it yourself. Weekly is what we recommend, because AI answers drift slowly enough that daily mostly buys noise.",
+    text: "Manual, daily, every three days, weekly or monthly. Weekly suits most prompts, because AI answers drift slowly enough that daily mostly buys noise. Every scheduled run costs its credits again.",
   },
 ];
 
 const STATS = [
-  { value: "All", label: "AI platforms, one dashboard" },
-  { value: "5", label: "answers a prompt, every run" },
+  { value: "4", label: "AI assistants, one dashboard" },
+  { value: "1–5", label: "samples per prompt and engine" },
   { value: "250", label: "prompts per brand" },
-  { value: "$9", label: "a month for 500 credits" },
+  { value: "$9", label: "Starter, billed monthly: 500 credits — e.g. 33 runs of one ChatGPT prompt at three samples" },
 ];
 
 const BENEFITS = [
   {
     icon: Layers,
-    title: "A page per platform",
-    text: "The brand view answers 'how is this brand doing'. The platform view answers the other one — how am I doing on Claude — across every brand you track, in one table.",
+    title: "A dashboard view per assistant",
+    text: "Inside the dashboard, the brand view answers 'how is this brand doing'. The assistant view answers the other one — how am I doing on Claude — across every brand you track, in one table.",
   },
   {
     icon: Clock,
@@ -408,8 +404,8 @@ const BENEFITS = [
   },
   {
     icon: Download,
-    title: "Export anything",
-    text: "CSV export on the tables, so the numbers live in your reporting stack rather than behind our login.",
+    title: "CSV export",
+    text: "Export the tables as CSV, so the numbers live in your reporting stack rather than behind our login.",
   },
   {
     icon: Wallet,
@@ -425,47 +421,55 @@ const BENEFITS = [
 const FIX_STEPS = [
   {
     n: "01",
-    title: "Find the searches you are missing",
-    text: "Open the fan-out queries behind the answers you were left out of. Those are the searches the assistant ran, so research them for volume, difficulty and intent.",
+    title: "Inspect the gap",
+    text: "Open the saved answer for the prompt. If the assistant exposed the searches behind it, research one for demand and intent; if it didn't, enter the query yourself.",
     href: "/keyword-research",
     cta: "Keyword research",
   },
   {
     n: "02",
-    title: "Audit the pages that should be cited",
-    text: "Put the pages that ought to be the source through the AEO & GEO audit: whether AI crawlers can reach them, whether the schema is there, and whether AI answers cite you.",
+    title: "Compare the sources",
+    text: "Check whether your own page answers the same question as the pages that were linked. The AEO & GEO audit checks crawler access and answer readiness; its cost is shown before it runs.",
     href: "/aeo-geo-audit",
     cta: "AEO & GEO audit",
   },
   {
     n: "03",
-    title: "Fix the page",
-    text: "Run the page through the on-page audit and work down the list: title, headings, schema, speed and mobile, each failure explained with what to fix first.",
+    title: "Improve the page",
+    text: "Run the specific URL through the on-page audit and fix what it finds. Add original tests, methods and limits only if you really have them — never invent product evidence.",
     href: "/page-audit",
     cta: "On-page audit",
   },
   {
     n: "04",
-    title: "Re-run the prompts and compare",
-    text: "Run the same prompts again, or let the cadence do it, and compare mention rate, citation rate and prominence with the run before the change.",
-    href: "#how",
+    title: "Re-run and compare",
+    text: "Run the same prompt with the same engine, market, aliases and samples, then compare the dated runs. One run moving isn't proof that a change worked.",
+    href: "#setup",
     cta: "How runs work",
   },
+];
+
+/** What kind of low visibility it is decides the next step. */
+const DIAGNOSE = [
+  { k: "Not mentioned", v: "Check the aliases and whether the prompt fits what you sell, then work through the steps below." },
+  { k: "Named, but not linked", v: "Compare the sources the answer linked with your own page (step 2)." },
+  { k: "Mentioned late", v: "Read the competing recommendations that came before you." },
+  { k: "No answer or failed", v: "Retry — a failed measurement isn't a loss." },
 ];
 
 /** Who the tracker is for. White-label reporting is deliberately not claimed. */
 const AUDIENCES = [
   {
     title: "Brands",
-    text: "See whether you make the shortlist when buyers ask an assistant, and whether PR, reviews and new pages move your mention and citation rates.",
+    text: "See whether you make the product shortlist when buyers ask an assistant, and which competitors are named instead.",
   },
   {
     title: "SEO teams",
-    text: "AI visibility next to Google, Maps and YouTube rank tracking, site audits and keyword research, all on one credit balance.",
+    text: "See the searches an assistant ran, the page to improve and the comparison after a re-run — next to Google, Maps and YouTube rank tracking on one credit balance.",
   },
   {
     title: "Agencies",
-    text: "A brand per client with its own prompts and competitors, the platform view across every brand you track, and CSV export for client reporting.",
+    text: "A brand per client with its own prompts and competitors, and CSV export for client reporting.",
   },
 ];
 
@@ -477,77 +481,169 @@ const FREE_POINTS = [
 ];
 
 const PAID_POINTS = [
-  "All four AI platforms",
+  "All four AI assistants",
   "Mentions, citations, prominence",
   "Recurring runs on a cadence",
   "CSV export",
   "Cancel anytime",
 ];
 
+/** Credits an answer — backend credits/catalog.ts. */
+const ENGINE_COST = { chatgpt: 5, gemini: 5, perplexity: 10, claude: 35 };
+const STARTER = CREDIT_PLANS[0];
+/** One prompt, priced per engine mix, and how many three-sample runs Starter's credits cover. */
+const COST_ROWS = [
+  { name: "ChatGPT or Gemini alone", one: ENGINE_COST.chatgpt },
+  { name: "Perplexity alone", one: ENGINE_COST.perplexity },
+  { name: "Claude alone", one: ENGINE_COST.claude },
+  { name: "All four assistants", one: ENGINE_COST.chatgpt + ENGINE_COST.gemini + ENGINE_COST.perplexity + ENGINE_COST.claude },
+  { name: "All except Claude", one: ENGINE_COST.chatgpt + ENGINE_COST.gemini + ENGINE_COST.perplexity },
+].map((r) => ({ ...r, three: r.one * 3, runs: Math.floor(STARTER.credits / (r.one * 3)), left: STARTER.credits % (r.one * 3) }));
+
+/**
+ * A vendor-authored price snapshot. Each row was checked on PRICES_CHECKED
+ * against the vendor's page or a public software listing; rows that couldn't
+ * be confirmed say "Check current price". Recheck before each update.
+ */
+const PRICES_CHECKED = "December 15, 2026";
+const TOOLS: { name: string; href?: string; price: string; unit: string; caveat: string }[] = [
+  {
+    name: "FreeSERP",
+    href: "/pricing",
+    price: `$${STARTER.price}/mo billed monthly`,
+    unit: `${STARTER.label} · ${STARTER.credits} credits`,
+    caveat: `Also $${STARTER.annual * 12}/year billed annually. An AI answer uses 5–35 credits, so 500 credits is up to 100 answers.`,
+  },
+  {
+    name: "ZipTie",
+    href: "https://ziptie.dev/pricing",
+    price: "Check current price",
+    unit: "Plans by AI search checks",
+    caveat: "Published figures conflict; price varies by engines, prompts, check frequency and billing.",
+  },
+  { name: "Otterly", href: "https://otterly.ai/pricing", price: "$29/mo", unit: "Lite", caveat: "Prompt count depends on how many engines you choose." },
+  {
+    name: "LLMrefs",
+    href: "https://llmrefs.com",
+    price: "Check current price",
+    unit: "All in One",
+    caveat: "Only secondary listings found; confirm with the vendor.",
+  },
+  {
+    name: "RankMonster",
+    href: "https://www.capterra.com/p/10042277/RankMonster/",
+    price: "$87/mo",
+    unit: "Foundation Monster",
+    caveat: "50 tracked ChatGPT searches; broader engine coverage on other plans (public listing).",
+  },
+  {
+    name: "SE Visible",
+    href: "https://visible.seranking.com/pricing/",
+    price: "From $99/mo",
+    unit: "Basic · 200 prompts",
+    caveat: "Distinguish any annual discount from the monthly price.",
+  },
+  {
+    name: "Peec AI",
+    href: "https://www.peec.ai/pricing",
+    price: "$95/mo",
+    unit: "Starter · 50 prompts",
+    caveat: "Three AI models included; extra models cost more.",
+  },
+  {
+    name: "Semrush",
+    href: "https://www.semrush.com/kb/1493-ai-visibility-toolkit",
+    price: "$99/mo per domain",
+    unit: "AI Visibility Toolkit",
+    caveat: "Count your domains and any extra prompts before comparing with a shared credit plan.",
+  },
+  {
+    name: "Ahrefs",
+    href: "https://ahrefs.com/pricing",
+    price: "$199/mo per index",
+    unit: "Brand Radar AI",
+    caveat: "Priced per AI platform index; check what else your setup needs.",
+  },
+  {
+    name: "Pagelens",
+    price: "$299/mo",
+    unit: "Launch",
+    caveat: "100 prompts and a content package (public listings); confirm with the vendor.",
+  },
+];
+
 const FAQS = [
   {
     q: "What does the AI Rank Tracker actually do?",
-    a: "It measures your AI visibility. It asks the AI assistants the questions your buyers ask, on a schedule, and scores what comes back. For every prompt you get the share of answers that named your brand, the share that linked to you as a source, how early in the answer you appeared, which competitors were named alongside you, and the full text of every answer it collected.",
+    a: "It asks AI assistants the questions your buyers ask, on a schedule, and records what comes back. For every prompt you get the share of completed answers that named your brand, the share that linked to your site, where your first mention appeared, which competitors were named alongside you, and the full text of every answer it collected.",
   },
   {
-    q: "What are GEO and AEO, and why do they matter in 2026?",
-    a: "Generative engine optimization (GEO) and answer engine optimization (AEO) are two names for the same job: getting your brand named, and ideally linked, inside the answers AI assistants write. They matter because more and more research that used to happen across a page of search results now happens inside a single answer. If that answer recommends a handful of brands and you are not one of them, you were never on the shortlist. You cannot improve that without measuring it first, which is what this tracker is for.",
+    q: "Is there a ChatGPT tracker?",
+    a: "Yes. FreeSERP records ChatGPT answers to the questions you choose. You can see how often an answer names your brand, links to your domain or mentions a competitor.",
   },
   {
-    q: "How do AI assistants decide which brands to mention?",
-    a: "Broadly in three steps. They retrieve: the assistant searches the web and can only use pages it is able to reach and read. They weigh trust: whether what your site says about you matches what other sources say, and whether those sources look credible. Then they name: only a few brands make it into the final answer. The tracker shows you the outside of that process — the searches the assistant ran, the sources it linked and whether you made the list — so you can tell which step you are dropping out at.",
+    q: "How do I check my ChatGPT stats?",
+    a: "For brand visibility, open your tracked brand, select ChatGPT and choose a prompt and date range. Review mentions and citations, then open the answers. FreeSERP does not show personal ChatGPT account usage.",
   },
   {
-    q: "Why these platforms?",
-    a: "ChatGPT, Claude, Gemini and Perplexity are where AI answers are actually being read, and each is reached in the way that gives the truest result: ChatGPT and Gemini are read from their own product output, while Claude and Perplexity are answered through their APIs on a pinned model version with web search on.",
-  },
-  {
-    q: "Can you track rankings in ChatGPT?",
-    a: "Yes. Add the prompts your buyers type, pick ChatGPT, and each run collects up to five answers read from the ChatGPT product itself, with web search on and a country if you set one. You get the share of answers that named you, the share that cited your site, how early you appeared, which competitors were named instead, and the searches ChatGPT ran to build the answer.",
-  },
-  {
-    q: "Do you track Google AI Overviews or AI Mode?",
-    a: "Not in this tracker, and AI Mode not at all yet. The AI Rank Tracker covers ChatGPT, Claude, Gemini and Perplexity. For AI Overviews there are two other places in FreeSERP: the Google rank tracker records, for each tracked keyword, whether an AI Overview appeared and whether your site was cited in it, and the AEO & GEO audit puts real questions to AI Overviews alongside the other engines. Both run on the same credit balance.",
-  },
-  {
-    q: "How do I get my brand into AI answers?",
-    a: "The tracker tells you where to aim; the work happens on your own site and around the web. A low mention rate on a prompt usually means no page of yours answers that question directly, so write one that does, in clear, quotable sentences. Fan-out queries show the exact searches the assistant ran, which tells you what that page needs to rank for. Cited sources show which sites the assistants trust in your category — that is where reviews, listings and mentions are worth earning. And keep the basics right: the same brand facts everywhere, structured data on key pages, and AI crawlers allowed in. The AEO & GEO audit checks crawler access and schema for you.",
-  },
-  {
-    q: "How will I know it's working?",
-    a: "Put your prompts on a weekly cadence and watch mention rate, citation rate and prominence move, platform by platform. Each run collects several answers per prompt, so a change in the chart is a change in the rate rather than one lucky answer, and Claude and Perplexity run on pinned models, so a shift there reflects your visibility rather than a model swap. Share of voice tells you whether you gained on the competitors you listed or the whole category moved.",
-  },
-  {
-    q: "How much does AI rank tracking cost?",
-    a: "Plans start at $9/month for 500 credits. An answer costs 5 credits on ChatGPT and Gemini, 10 on Perplexity and 35 on Claude — Claude costs us about six times as much an answer, and pricing it apart stops the cheap platforms subsidising it. A run is one prompt × the platforms you picked × your samples per run, so one prompt on every platform at three samples each is 165 credits.",
-  },
-  {
-    q: "How often should I check AI rankings?",
-    a: "Weekly, for most prompts. That is the cadence we recommend because AI answers drift slowly enough that daily checks mostly buy noise. You can also run a prompt daily, every three days or monthly, or leave it manual and run it yourself — after you ship a change, for example.",
-  },
-  {
-    q: "Why does my AI rank change when I check again?",
-    a: "Because the assistants do not answer the same question the same way twice: they sample with temperature, and the sources they retrieve shift. A single answer is one roll of the dice. That is why every run collects up to five answers per prompt and platform and reports a rate, and why Claude and Perplexity run on a pinned model, so a model update does not move your numbers on its own.",
-  },
-  {
-    q: "What's the difference between a mention and a citation?",
-    a: "A mention is the assistant naming your brand in the text of its answer. A citation is the assistant linking to your site as a source. They are tracked separately and never merged: being named is awareness, being cited means your page was used to build the answer, and the two take different work to win.",
-  },
-  {
-    q: "Why use a tracker instead of asking ChatGPT myself?",
-    a: "Because these models do not answer identically twice. Ask once by hand and you learn what one roll of the dice said, on one platform, with no history behind it. The tracker asks each prompt up to five times per platform, on a schedule, stores every answer, and turns them into a mention rate you can compare with last week's and with your competitors'.",
-  },
-  {
-    q: "Can I track a specific country?",
-    a: "On ChatGPT, Claude and Perplexity, yes — set a country on the prompt and the answer is retrieved for that market. Gemini rejects country targeting at the API level, so Gemini answers are global. We would rather say that than quietly return a global answer labelled as a local one.",
-  },
-  {
-    q: "How is AI rank tracking different from Google rank tracking?",
-    a: "No, and it does not replace it. There is no position 1 to 10 in an AI answer — there is being named or not, being cited or not, and how early you turn up. FreeSERP tracks both worlds on one account and one balance: Google, Maps and YouTube positions beside AI visibility.",
+    q: "How much does AI visibility tracking cost?",
+    a: "ChatGPT and Gemini use 5 credits per answer, Perplexity uses 10 and Claude uses 35. Running one question three times on all four costs 165 credits. Compare current plans and billing periods in the pricing table.",
   },
   {
     q: "Is there a free AI rank tracker?",
-    a: "Not on the Free plan: AI tracking is on paid plans, from $9/month, which needs a card. The Free plan needs no card and covers Google rank tracking with 100 credits a month for your first 3 months. Plans can be cancelled at any time — email support@freeserp.com if you want a hand sizing one.",
+    a: "You can explore the interactive demo and sample report at no cost. Scheduled AI tracking requires paid access. The free Google rank tracking trial does not include scheduled AI answers.",
+  },
+  {
+    q: "Do you track Google AI Overviews or AI Mode?",
+    a: "This tracker covers four assistants. Use the Google rank tracker for AI Overview presence and links or the AEO and GEO audit for a snapshot. AI Mode tracking is not currently available here.",
+  },
+  {
+    q: "Can I track a particular country?",
+    a: "FreeSERP supports market selection for ChatGPT, Claude and Perplexity. Gemini tracking is global. Keep that difference in mind when comparing platforms.",
+  },
+  {
+    q: "How do I track brand mentions in AI?",
+    a: "Add your brand name, domain, aliases and competitors. Enter questions your buyers ask, choose the assistants and set a schedule. Compare the completed answers for each question over time.",
+  },
+  {
+    q: "How is AI rank tracking different from Google rankings?",
+    a: "A search rank is a result’s position for a query. AI monitoring checks whether an answer mentions your brand, links to your site and where the first mention appears. There is no single permanent AI position.",
+  },
+  {
+    q: "What’s the difference between a mention and a citation?",
+    a: "A mention names your brand. A citation links to your website. An answer can do both, either one or neither. Open the response to see the words and the source links behind each count.",
+  },
+  {
+    q: "How often should I run a prompt?",
+    a: "Weekly is a useful starting point. Keep the same questions and settings. Use multiple samples when you need a steadier view. Review the estimated credits before increasing frequency.",
+  },
+  {
+    q: "What are GEO and AEO, and what does this tracker measure?",
+    a: "Answer engine optimization (AEO) is about making answers easier to extract from your pages. Generative engine optimization (GEO) studies how your brand is represented and cited in generative answers. This tracker reports what it observes: mentions, links, where the first mention appears, which competitors are named, and the searches behind an answer when the assistant exposes them.",
+  },
+  {
+    q: "How do AI assistants decide which brands to mention?",
+    a: "No one outside can see a model's reasoning, and the tracker doesn't claim to. What it shows is the observable outside: the searches the assistant ran when they're exposed, the sources it linked and whether your brand was named — so you can see where you dropped out of an answer.",
+  },
+  {
+    q: "Why these platforms?",
+    a: "ChatGPT, Claude, Gemini and Perplexity are four widely used assistants, each reached in a documented way: ChatGPT and Gemini are read from their product output, while Claude and Perplexity are answered through their APIs with web search, with the answering model version recorded. The platform table lists each method's limits.",
+  },
+  {
+    q: "How do I get my brand into AI answers?",
+    a: "Start from a saved answer. If the assistant names you but links to someone else's page — say, a competitor's rain-jacket test — compare that page with yours, cover the same question with evidence you really have, and re-run the prompt. If you're not named at all, check your aliases and whether the prompt fits what you sell. Keep the basics right too: the same brand facts everywhere, structured data on key pages and AI crawlers allowed in. The AEO & GEO audit checks crawler access and schema.",
+  },
+  {
+    q: "How will I know it's working?",
+    a: "Compare like with like: the same prompts, engines, market, aliases and number of samples, across dated runs. Each run collects several answers per prompt, so a change is a change in a rate rather than one answer — but the next answer can still differ, and a single run moving isn't proof that a change worked. The answering model is recorded, so a model change shows up in the history.",
+  },
+  {
+    q: "Why does my AI rank change when I check again?",
+    a: "Because the assistants do not answer the same question the same way twice: they sample with temperature, and the sources they retrieve shift. A single answer is one roll of the dice. That is why every run collects up to five answers per prompt and platform and reports a rate, and why the answering model is recorded with each answer.",
+  },
+  {
+    q: "Why use a tracker instead of asking ChatGPT myself?",
+    a: "Because these models do not answer identically twice, and your own account and history can shape what you see. Ask once by hand and you learn what one answer said, on one platform, with no history behind it. The tracker asks each prompt up to five times per platform, on a schedule, stores every answer, and turns them into a mention rate you can compare with last week's and with your competitors'.",
   },
 ];
 
@@ -561,52 +657,64 @@ const WRAP = "mx-auto w-full max-w-[1139px] px-5 sm:px-8";
    ══════════════════════════════════════════════════════════════════════════ */
 
 export default function AiRankTrackerPage() {
-  const faqSchema = {
+  const url = `${SITE}/ai-rank-tracker`;
+  const schema = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-  // Pattern: components/rank-tracker/copy.ts. Offers come from CREDIT_PLANS
-  // (paid only: the Free plan does not include AI tracking). No aggregateRating.
-  const appSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "FreeSERP AI Rank Tracker",
-    description: baseMetadata.description,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: `${SITE}/ai-rank-tracker`,
-    offers: CREDIT_PLANS.map((plan) => ({
-      "@type": "Offer",
-      name: plan.label,
-      price: String(plan.price),
-      priceCurrency: "USD",
-      description: `${plan.credits.toLocaleString("en-US")} credits a month, billed monthly`,
-    })),
-  };
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-      { "@type": "ListItem", position: 2, name: "Tracking Suite", item: `${SITE}/tracking-suite` },
-      { "@type": "ListItem", position: 3, name: "AI Rank Tracker", item: `${SITE}/ai-rank-tracker` },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: TITLE,
+        description: DESCRIPTION,
+        isPartOf: { "@id": `${SITE}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#app` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Rank Tracking Tools", item: `${SITE}/rank-tracking-tools` },
+          { "@type": "ListItem", position: 3, name: "AI Rank Tracker", item: url },
+        ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${url}#app`,
+        name: "FreeSERP AI Rank Tracker",
+        description: DESCRIPTION,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url,
+        publisher: { "@id": `${SITE}/#organization` },
+        // Monthly prices from CREDIT_PLANS, labelled as monthly. No $0 offer: the
+        // Free plan doesn't include AI tracking, and the demo isn't the product.
+        offers: CREDIT_PLANS.map((plan) => ({
+          "@type": "Offer",
+          name: `${plan.label} (monthly)`,
+          url: `${SITE}/pricing`,
+          price: String(plan.price),
+          priceCurrency: "USD",
+          description: `${plan.credits.toLocaleString("en-US")} credits a month, billed monthly`,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
     ],
   };
 
   return (
     <div className={`airt-scope ${inter.className} w-full overflow-x-hidden`}>
-      {[faqSchema, appSchema, breadcrumbSchema].map((s) => (
-        <script
-          key={s["@type"]}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
-        />
-      ))}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <Nav />
 
@@ -622,14 +730,33 @@ export default function AiRankTrackerPage() {
           className="airt-band airt-on-dark pt-28 pb-[190px] sm:pt-36 sm:pb-[240px]"
         >
           <div className={`${WRAP} text-center`}>
+            <nav aria-label="Breadcrumb" className="mb-6 text-[13px] text-white/70">
+              <ol className="flex flex-wrap items-center justify-center gap-1.5">
+                <li>
+                  <Link href="/" className="hover:text-white hover:underline">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden>›</li>
+                <li>
+                  <Link href="/rank-tracking-tools" className="hover:text-white hover:underline">
+                    Rank Tracking Tools
+                  </Link>
+                </li>
+                <li aria-hidden>›</li>
+                <li aria-current="page" className="text-white">
+                  AI Rank Tracker
+                </li>
+              </ol>
+            </nav>
             <a
-              href="#platforms"
+              href="#coverage"
               className="inline-flex items-center gap-2.5 rounded-full border border-white/16 bg-white/8 py-1.5 pr-4 pl-1.5 text-[13px] font-medium text-white/72 transition-colors hover:border-white/30"
             >
               <span className="rounded-full bg-[var(--accent)] px-2.5 py-1 text-[11px] font-semibold tracking-[0.04em] text-white uppercase">
                 New
               </span>
-              A page for every assistant you track
+              Compare the four assistants
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
             </a>
 
@@ -638,16 +765,15 @@ export default function AiRankTrackerPage() {
             </h1>
 
             <p className="airt-lead mx-auto mt-6 max-w-[62ch]">
-              An AI rank tracker asks ChatGPT, Claude, Gemini and Perplexity the questions your
-              buyers ask and measures how often your brand is named, cited, and how early it
-              appears. FreeSERP does it on a schedule, stores every answer, and shows which
-              competitors are named instead.
+              See which AI answers mention your brand, link to your site or recommend a
+              competitor. Open saved answers and explore the searches behind them when
+              available.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Cta placement="hero" label="Get started" />
-              <a href="#platforms" className="airt-btn airt-btn-lg airt-btn-ghost">
-                See the platforms
+              <Cta placement="hero" label="Set up paid tracking" />
+              <a href="#demo" className="airt-btn airt-btn-lg airt-btn-ghost">
+                Try the demo
               </a>
               <a
                 href={SAMPLE_REPORTS.ai.href}
@@ -694,22 +820,29 @@ export default function AiRankTrackerPage() {
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {HERO_POINTS.map((p) => (
-              <div
-                key={p}
-                className="flex items-start gap-2.5 rounded-[14px] border border-[#eaeaea] bg-white px-4 py-3.5 text-[14px] leading-[1.4] font-medium"
+              <a
+                key={p.text}
+                href={p.href}
+                className="flex items-start gap-2.5 rounded-[14px] border border-[#eaeaea] bg-white px-4 py-3.5 text-[14px] leading-[1.4] font-medium hover:border-[var(--accent)]"
               >
                 <Check className="mt-px h-4 w-4 shrink-0 text-[var(--accent)]" strokeWidth={2.6} />
-                {p}
-              </div>
+                {p.text}
+              </a>
             ))}
           </div>
-          <p className="mt-4 text-center text-[13px] text-[var(--muted)]">
-            Above: one brand&rsquo;s prompts, scored on every platform
+          <p className="mx-auto mt-4 max-w-[70ch] text-center text-[13px] text-[var(--muted)]">
+            Example AI visibility dashboard from a demo workspace with invented data — not a customer
+            account. Open a prompt to inspect saved answers, linked sources and competing brands.
+            Several samples per prompt show how often you&rsquo;re named: a frequency, not a fixed
+            position.
           </p>
         </div>
 
-        <DemoSection title="AI rank tracking demo: who ChatGPT names instead of you">
-          <AiAnswerDemo />
+        <DemoSection
+          title="AI rank tracking demo: see who gets mentioned and cited"
+          sub="Illustrative data. Use the tabs to inspect a sample answer."
+        >
+          <AiAnswerDemo tracker />
         </DemoSection>
 
         {/* ── the four platforms ────────────────────────────────────────────
@@ -722,8 +855,8 @@ export default function AiRankTrackerPage() {
             <SectionHead
               label="Platforms"
               name="The platforms"
-              title="What FreeSERP does on each assistant"
-              sub="Reached in whichever way gives the truest answer, and scored the same way once the answer is in."
+              title="Compare AI rank tracking across four assistants"
+              sub="Each assistant is reached a different way — product output or API — with its own country support and cost per answer. Once an answer is in, all four are scored the same way."
             />
           </div>
 
@@ -744,7 +877,7 @@ export default function AiRankTrackerPage() {
                         <PlatformMark id={p.id} size={26} />
                       </span>
                       <div>
-                        <h3 className="text-[21px] font-semibold tracking-[-0.6px]">{p.name}</h3>
+                        <h3 className="text-[21px] font-semibold tracking-[-0.6px]">{p.name} rank tracker</h3>
                         <p className="text-[13.5px] text-[var(--muted)]">{p.kicker}</p>
                       </div>
                     </div>
@@ -779,24 +912,24 @@ export default function AiRankTrackerPage() {
             Four panels can each be honest and still leave the comparison
             unmade. This is the answer to "so which one do I turn on", on one
             screen. */}
-        <section className="py-20 sm:py-28">
+        <section id="coverage" className="scroll-mt-24 py-20 sm:py-28">
           <div className={WRAP}>
             <SectionHead
               label="Compare"
               name="Side by side"
-              title="Where they actually differ"
-              sub="Measured against the live APIs, not assumed — including the one limitation we would rather state than paper over."
+              title="AI assistant coverage and cost per answer"
+              sub="Collection method, model record, country targeting and price for each assistant in FreeSERP."
             />
 
             <div className="airt-table-scroll mt-12">
               <table className="airt-table">
                 <thead>
                   <tr>
-                    <th scope="col">Platform</th>
-                    <th scope="col">Answer comes from</th>
+                    <th scope="col">Assistant</th>
+                    <th scope="col">Collection method</th>
                     <th scope="col">Model</th>
-                    <th scope="col">Country targeting</th>
-                    <th scope="col">Credits an answer</th>
+                    <th scope="col">Country</th>
+                    <th scope="col">Price per answer</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -819,8 +952,63 @@ export default function AiRankTrackerPage() {
             </div>
 
             <p className="mt-4 text-center text-[13px] text-[var(--muted)]">
-              Web search is forced on wherever the platform allows it — Perplexity always
-              retrieves, so there is nothing to force.
+              Web search is turned on where the integration allows it; Perplexity&rsquo;s Sonar
+              retrieves by design.
+            </p>
+            <div className="mx-auto mt-6 grid max-w-[900px] gap-3 md:grid-cols-2">
+              <div className="airt-soft p-5 text-[14px] leading-[1.6] text-[var(--body)]">
+                <b className="font-semibold text-[var(--ink)]">Google AI Overviews, today:</b> not a
+                selectable engine here. Use the <Link href="/rank-tracker" className="font-medium text-[var(--accent)] underline-offset-2 hover:underline">Google rank tracker</Link>{" "}
+                for AI Overview presence and links per keyword, or the{" "}
+                <Link href="/aeo-geo-audit" className="font-medium text-[var(--accent)] underline-offset-2 hover:underline">AEO &amp; GEO audit</Link>{" "}
+                for a one-time sample of answers.
+              </div>
+              <div className="airt-soft p-5 text-[14px] leading-[1.6] text-[var(--body)]">
+                <b className="font-semibold text-[var(--ink)]">AI Mode, today:</b> AI Mode tracking is
+                unavailable. A Gemini answer, a search result or an AI Overview is never reported as an
+                AI Mode result.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── what a run costs ─────────────────────────────────────────── */}
+        <section id="cost" className="scroll-mt-24 pb-20 sm:pb-28">
+          <div className={WRAP}>
+            <SectionHead
+              label="Cost"
+              name="Per run"
+              title="What a run costs"
+              sub="Credits per run = each prompt's selected assistant costs × its samples. One question on all four assistants at three samples is (5 + 5 + 10 + 35) × 3 = 165 credits for 12 answers."
+            />
+            <div className="airt-table-scroll mt-12">
+              <table className="airt-table">
+                <thead>
+                  <tr>
+                    <th scope="col">One prompt</th>
+                    <th scope="col">One sample each</th>
+                    <th scope="col">Three samples each</th>
+                    <th scope="col">Runs on {STARTER.credits} credits, three samples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COST_ROWS.map((r) => (
+                    <tr key={r.name}>
+                      <th scope="row">{r.name}</th>
+                      <td>{r.one} credits</td>
+                      <td>{r.three} credits</td>
+                      <td>
+                        {r.runs} runs · {r.left} left
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mx-auto mt-4 max-w-[72ch] text-center text-[13.5px] leading-[1.6] text-[var(--muted)]">
+              Weekly example: one prompt on all four assistants at three samples uses 660 credits over four
+              runs, or 825 over five — more than a 500-credit balance. Fewer samples or fewer assistants
+              bring it down; your selections are never changed for you.
             </p>
           </div>
         </section>
@@ -832,7 +1020,7 @@ export default function AiRankTrackerPage() {
               label="Metrics"
               name="What you get back"
               title="AI visibility metrics: mentions, citations, prominence, share of voice"
-              sub="Brand mentions, citations, prominence and share of voice — the same metrics on every platform, so a number from ChatGPT and a number from Claude can sit in the same column."
+              sub="The same metrics on every assistant, each with its own denominator. Rates use completed answers only, so a failed response is never counted as zero visibility. Five answers can only give 0, 20, 40, 60, 80 or 100%; longer windows pool more answers."
             />
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -850,31 +1038,38 @@ export default function AiRankTrackerPage() {
         </section>
 
         {/* ── prompt shapes ────────────────────────────────────────────── */}
-        <section className="pb-20 sm:pb-28">
+        <section id="prompts" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
             <SectionHead
               label="Prompts"
               name="What to track"
               title="Which prompts to track"
-              sub="Not keywords — questions. These are the shapes that decide a shortlist before anyone opens a search engine."
+              sub="Not keywords — buyer questions, at each stage of a purchase. Keep branded prompts separate: naming your brand in the question changes the answer."
             />
-            <div className="mx-auto mt-11 flex max-w-[900px] flex-wrap justify-center gap-2.5">
-              {CHIPS.map((c) => (
-                <span key={c} className="airt-chip">
-                  {c}
-                </span>
+            <div className="mx-auto mt-11 grid max-w-[900px] gap-6 sm:grid-cols-2">
+              {PROMPT_GROUPS.map((g) => (
+                <div key={g.name}>
+                  <p className="text-[13px] font-semibold text-[var(--muted)]">{g.name}</p>
+                  <div className="mt-2.5 flex flex-wrap gap-2.5">
+                    {g.chips.map((c) => (
+                      <span key={c} className="airt-chip">
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         {/* ── how it works ─────────────────────────────────────────────── */}
-        <section id="how" className="scroll-mt-24 pb-20 sm:pb-28">
+        <section id="setup" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
             <SectionHead
               label="Setup"
               name="How it works"
-              title="How to track your brand in AI search"
+              title="How to track brand mentions in AI"
             />
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -890,14 +1085,23 @@ export default function AiRankTrackerPage() {
         </section>
 
         {/* ── the fix loop ─────────────────────────────────────────────── */}
-        <section id="fix" className="scroll-mt-24 pb-20 sm:pb-28">
+        <section id="improve" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
             <SectionHead
               label="Next"
               name="After a low score"
-              title="What to do when assistants don't name you"
-              sub="A low mention rate is a to-do list, not a verdict. Four steps, each one a FreeSERP tool on the same credit balance."
+              title="How to improve low AI visibility"
+              sub="First work out which problem you have, then follow the matching step. Each step is a FreeSERP tool on the same credit balance; any extra cost is shown before it runs."
             />
+
+            <dl className="mx-auto mt-10 grid max-w-[900px] gap-3 sm:grid-cols-2">
+              {DIAGNOSE.map((x) => (
+                <div key={x.k} className="airt-soft p-5">
+                  <dt className="text-[14.5px] font-semibold">{x.k}</dt>
+                  <dd className="mt-1 text-[14px] leading-[1.55] text-[var(--body)]">{x.v}</dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {FIX_STEPS.map((s) => (
@@ -915,6 +1119,11 @@ export default function AiRankTrackerPage() {
                 </div>
               ))}
             </div>
+            <p className="mx-auto mt-6 max-w-[72ch] text-center text-[14px] leading-[1.6] text-[var(--muted)]">
+              Worked example (hypothetical): a buyer asks &ldquo;Which waterproof jackets work for a week of
+              hiking?&rdquo; The assistant names Northpeak but links to a competitor&rsquo;s rain test. That&rsquo;s
+              a mention and no citation — so compare the linked page with yours, then re-run the same prompt.
+            </p>
           </div>
         </section>
 
@@ -927,12 +1136,17 @@ export default function AiRankTrackerPage() {
                   <div className="text-[40px] leading-none font-semibold tracking-[-1.5px] sm:text-[52px]">
                     {s.value}
                   </div>
-                  <div className="mx-auto mt-3 max-w-[20ch] text-[13.5px] leading-[1.45] text-white/60">
+                  <div className="mx-auto mt-3 max-w-[24ch] text-[13.5px] leading-[1.45] text-white/60">
                     {s.label}
                   </div>
                 </div>
               ))}
             </div>
+            <p className="mt-4 text-center text-[14px]">
+              <a href="#cost" className="font-semibold text-[var(--accent)]">
+                Estimate my cost →
+              </a>
+            </p>
           </div>
         </section>
 
@@ -943,7 +1157,7 @@ export default function AiRankTrackerPage() {
               label="Why"
               name="One platform"
               title="AI visibility tracking features"
-              sub="An AI visibility number is only worth having if you can see the answer behind it, turn the gap into a fix, and get it out of the tool when the report is due."
+              sub="Automated monitoring re-asks the same questions on a schedule. A one-off AEO & GEO audit samples answers once, and Google rank tracking measures positions in search results. This is the monitoring."
             />
 
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -980,13 +1194,62 @@ export default function AiRankTrackerPage() {
             Prices come from CREDIT_PLANS. An answer is 5 credits on two of the
             four platforms, so a balance ÷ 5 is roughly that many answers — the same
             arithmetic the credit catalog uses. */}
+        <section id="compare" className="scroll-mt-24 pb-20 sm:pb-28">
+          <div className={WRAP}>
+            <SectionHead
+              label="Compare"
+              name="Other tools"
+              title="AI visibility tools compared"
+              sub={`A vendor-authored price snapshot, checked ${PRICES_CHECKED}, in USD. These are different bundles — compare the unit, not just the price — and check each source before you buy.`}
+            />
+            <div className="airt-table-scroll mt-12">
+              <table className="airt-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Listed price</th>
+                    <th scope="col">Offer or unit</th>
+                    <th scope="col">Buyer caveat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TOOLS.map((t) => (
+                    <tr key={t.name}>
+                      <th scope="row">
+                        {t.href ? (
+                          <a
+                            href={t.href}
+                            {...(t.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                            className="font-medium text-[var(--accent)] underline-offset-2 hover:underline"
+                          >
+                            {t.name}
+                          </a>
+                        ) : (
+                          t.name
+                        )}
+                      </th>
+                      <td>{t.price}</td>
+                      <td>{t.unit}</td>
+                      <td>{t.caveat}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mx-auto mt-4 max-w-[72ch] text-center text-[13px] leading-[1.6] text-[var(--muted)]">
+              FreeSERP publishes this table and is one of the tools in it. No tool is &ldquo;cheapest&rdquo;
+              for every workload.
+            </p>
+          </div>
+        </section>
+
         <section id="pricing" className="scroll-mt-24 pb-20 sm:pb-28">
           <div className={WRAP}>
             <SectionHead
               label="Pricing"
               name="Credits"
               title="Choose the plan that fits"
-              sub="AI visibility is on every paid plan, with rank tracking, audits and keyword research on the same balance. Free covers Google rank tracking."
+              sub="AI visibility tracking is on paid plans, billed monthly below, with rank tracking, audits and keyword research on the same balance. Free covers Google rank tracking only; annual billing is on the pricing page."
             />
 
             <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -1001,7 +1264,7 @@ export default function AiRankTrackerPage() {
                 </p>
                 <Cta
                   placement="pricing_free"
-                  label="Get started"
+                  label="Try Google rank tracking"
                   size="sm"
                   variant="ghost"
                   arrow={false}
@@ -1042,8 +1305,8 @@ export default function AiRankTrackerPage() {
                   <p
                     className={`mt-2 text-[12.5px] ${plan.popular ? "text-white/55" : "text-[var(--muted)]"}`}
                   >
-                    {plan.credits.toLocaleString()} credits — about{" "}
-                    {Math.floor(plan.credits / 5).toLocaleString()} AI answers
+                    {plan.credits.toLocaleString()} credits — up to{" "}
+                    {Math.floor(plan.credits / 5).toLocaleString()} answers at 5 credits (ChatGPT or Gemini)
                   </p>
                   <Cta
                     placement={`pricing_${plan.slug}`}
@@ -1074,58 +1337,19 @@ export default function AiRankTrackerPage() {
                   Not sure how many answers you need?
                 </p>
                 <p className="mt-1.5 max-w-[62ch] text-[14.5px] leading-[1.55] text-[var(--body)]">
-                  A run is prompts × platforms × samples. Tell us how many prompts you want to
-                  watch, on which assistants and how often, and we will size the balance for you.
+                  A run is each prompt&rsquo;s assistant costs × its samples. Price yours with the cost
+                  table, or tell us how many prompts you want to watch, on which assistants and how
+                  often, and we will size the balance for you.
                 </p>
               </div>
-              <a
-                href="mailto:support@freeserp.com"
-                className="airt-btn airt-btn-sm airt-btn-ink shrink-0"
-              >
-                Contact us
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ── testimonials ─────────────────────────────────────────────────
-            The same three quotes the home page runs, imported rather than
-            re-written: a landing page that invents its own customers is one
-            whose social proof contradicts the site the moment a visitor clicks
-            through. framerusercontent.com is already in next.config's
-            remotePatterns, so next/image can optimize the avatars. */}
-        <section className="pb-20 sm:pb-28">
-          <div className={WRAP}>
-            <SectionHead label="Use case" name="Customers" title="See why teams switch" />
-
-            <div className="mt-12 grid gap-4 lg:grid-cols-3">
-              {TESTIMONIALS.map((t) => (
-                <figure key={t.name} className="airt-card flex flex-col p-7">
-                  {/* Amber, not the accent — a blue five-star row reads as UI
-                      rather than as a rating. */}
-                  <div className="flex gap-1 text-[#f5a623]" aria-label="Rated 5 out of 5">
-                    {[0, 1, 2, 3, 4].map((s) => (
-                      <Star key={s} className="h-3.5 w-3.5" fill="currentColor" strokeWidth={0} />
-                    ))}
-                  </div>
-                  <blockquote className="mt-5 mb-auto text-[15px] leading-[1.6]">
-                    {t.text}
-                  </blockquote>
-                  <figcaption className="mt-7 flex items-center gap-3">
-                    <Image
-                      src={t.img}
-                      alt=""
-                      width={40}
-                      height={40}
-                      className="h-10 w-10 rounded-full object-cover"
-                    />
-                    <span>
-                      <span className="block text-[14px] font-semibold">{t.name}</span>
-                      <span className="block text-[13px] text-[var(--muted)]">{t.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
+              <span className="flex shrink-0 flex-wrap gap-2.5">
+                <a href="#cost" className="airt-btn airt-btn-sm airt-btn-ghost">
+                  Estimate my cost
+                </a>
+                <a href="mailto:support@freeserp.com" className="airt-btn airt-btn-sm airt-btn-ink">
+                  Contact us
+                </a>
+              </span>
             </div>
           </div>
         </section>
@@ -1170,14 +1394,14 @@ export default function AiRankTrackerPage() {
           <div className="airt-on-dark airt-panel airt-ink px-6 py-16 text-center text-white sm:px-12 sm:py-20">
             <LogoMark className="mx-auto h-10 w-10" />
             <h2 className="airt-h2 mx-auto mt-6 max-w-[17ch]">
-              Find out what the assistants say about you
+              See how AI answers describe your brand
             </h2>
             <p className="mx-auto mt-5 max-w-[54ch] text-[16px] leading-[1.6] text-white/60">
-              ChatGPT, Claude, Gemini and Perplexity on one credit balance, from $9/month — and
-              every answer stored so you can read it for yourself.
+              ChatGPT, Claude, Gemini and Perplexity on one credit balance — Starter is $9/month,
+              billed monthly — and every answer stored so you can read it for yourself.
             </p>
             <div className="mt-8 flex justify-center">
-              <Cta placement="final_cta" label="Get started" />
+              <Cta placement="final_cta" label="Set up paid tracking" />
             </div>
           </div>
         </div>

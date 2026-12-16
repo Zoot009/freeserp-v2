@@ -1,16 +1,20 @@
 "use client";
 
 /**
- * Interactive Google Maps (Business Profile) audit demo.
+ * Interactive Google Business Profile audit demo.
  *
- * Mirrors freeserp-backend-v2/src/modules/gbp-audit/report.ts: the five
- * categories and their weights (30/25/20/15/10), each check's own weight and
- * priority, pass 1 / warn ½ / fail 0, "Not verified" checks left out of the
- * score, the overall score as the weighted mean of the rounded category scores,
- * and buildPlan()'s three phases. Check labels, values, details and fixes are the
- * strings report.ts emits. Verdict bands, status labels, rank colours and grid
- * point names come from the dashboard (lib/gbp-audit.ts, maps-tracker/grid.ts).
- * The business and every number are invented example data.
+ * Mirrors freeserp-backend-v2/src/modules/gbp-audit/report.ts: the eight
+ * categories and their weights (CATEGORY_WEIGHTS 30/14/14/11/11/9/6/5, the
+ * same rubric the page publishes), each check's own weight and priority, pass 1
+ * / warn ½ / fail 0, "Not verified" checks left out of the score, the overall
+ * score as the weighted mean of the rounded category scores, and buildPlan()'s
+ * three phases. The checks are a subset of report.ts's. "Preview this fix"
+ * only changes this preview. The business and every number are invented
+ * example data (a different example from the sample report).
+ *
+ * ponytail: report.ts currently forces the citations category to 0 for every
+ * live audit (comment there, 2026-11-09); this demo scores it as the published
+ * rubric describes. Reconcile here if that override stays.
  */
 
 import { useEffect, useState } from "react";
@@ -19,7 +23,7 @@ import { CircleCheck, CircleHelp, CircleX, MapPin, TriangleAlert } from "lucide-
 
 type Status = "pass" | "warn" | "fail" | "unknown";
 type Priority = "high" | "medium" | "low";
-type Cat = "profile" | "reviews" | "content" | "website" | "visibility";
+type Cat = "citations" | "profile" | "reviews" | "visibility" | "keywords" | "website" | "engagement" | "content";
 
 interface Check {
   id: string;
@@ -33,47 +37,65 @@ interface Check {
   fix: string | null;
 }
 
+/** CATEGORY_WEIGHTS in report.ts — the same eight areas and weights as the score rubric on the page. */
 const CATS: { key: Cat; label: string; weight: number }[] = [
-  { key: "profile", label: "Profile information", weight: 30 },
-  { key: "reviews", label: "Reviews & reputation", weight: 25 },
-  { key: "visibility", label: "Local ranking visibility", weight: 20 },
-  { key: "content", label: "Photos & content", weight: 15 },
-  { key: "website", label: "Website & conversion", weight: 10 },
+  { key: "citations", label: "Local citations", weight: 30 },
+  { key: "profile", label: "Profile information", weight: 14 },
+  { key: "reviews", label: "Reviews & reputation", weight: 14 },
+  { key: "visibility", label: "Local ranking visibility", weight: 11 },
+  { key: "keywords", label: "Keyword optimization", weight: 11 },
+  { key: "website", label: "Website SEO health", weight: 9 },
+  { key: "engagement", label: "Engagement & activity", weight: 6 },
+  { key: "content", label: "Photos & visual content", weight: 5 },
 ];
 
 const KEYWORD = "dentist";
+const SCAN_DATE = "Dec 15, 2026";
 
 const CHECKS: Check[] = [
+  // Local citations
+  { id: "partner_citations", category: "citations", label: "Listed on local citation directories", weight: 2, priority: "medium", status: "warn", value: "4 of 10 listed", detail: "Presence on the directories checked. This is a presence check, not a full name, address and phone audit.", fix: "Add the business to the relevant missing directories with the same name, address and phone as the profile." },
+  { id: "competitor_directories", category: "citations", label: "Listed where competitors are", weight: 2, priority: "high", status: "fail", value: "Missing from 3", detail: "3 directories used by the competitors measured don't list this business.", fix: "Check which of the 3 directories suit your business and correct or add your details there." },
   // Profile information
   { id: "claimed", category: "profile", label: "Claimed by the owner", weight: 3, priority: "high", status: "unknown", value: "Not verified", detail: "Google did not say whether this profile is claimed.", fix: null },
   { id: "primary_category", category: "profile", label: "Primary category", weight: 3, priority: "high", status: "pass", value: "Dentist", detail: "The primary category is the strongest relevance signal a profile has.", fix: null },
-  { id: "additional_categories", category: "profile", label: "Additional categories", weight: 1.5, priority: "medium", status: "warn", value: "None", detail: "Secondary categories let the profile show for the other services you offer.", fix: "Add the secondary categories that match services you actually provide (up to 9)." },
-  { id: "description", category: "profile", label: "Business description", weight: 2, priority: "medium", status: "warn", value: "142 characters", detail: "Short descriptions under 250 characters leave out services and the areas you serve.", fix: "Expand the description towards 750 characters: services, specialities, and the neighbourhoods you serve." },
+  { id: "additional_categories", category: "profile", label: "Additional categories", weight: 1.5, priority: "medium", status: "warn", value: "None", detail: "Secondary categories let the profile show for other services you offer. Having none can be correct.", fix: "Add only the secondary categories that describe services you actually provide." },
+  { id: "description", category: "profile", label: "Business description", weight: 2, priority: "medium", status: "warn", value: "142 characters", detail: "Shorter than FreeSERP's 250-character benchmark (not a Google requirement), so services and areas may be missing.", fix: "Describe your actual services and the area you serve in plain language." },
   { id: "phone", category: "profile", label: "Phone number", weight: 3, priority: "high", status: "pass", value: "(555) 014-2290", detail: "Searchers can call straight from the listing.", fix: null },
   { id: "hours", category: "profile", label: "Opening hours", weight: 2.5, priority: "high", status: "pass", value: "Open 6 days a week", detail: "Hours are listed, so Google can show you as open.", fix: null },
-  { id: "address", category: "profile", label: "Address", weight: 1.5, priority: "low", status: "pass", value: "214 Harbor St", detail: "A visible address helps Google and customers place the business.", fix: null },
+  { id: "address", category: "profile", label: "Address", weight: 1.5, priority: "low", status: "pass", value: "214 Harbor St", detail: "A storefront address is shown. Service-area businesses can hide theirs.", fix: null },
   { id: "name", category: "profile", label: "Business name", weight: 1, priority: "medium", status: "pass", value: "Harbor Street Dental", detail: "The name reads like a real-world business name.", fix: null },
-  { id: "attributes", category: "profile", label: "Attributes", weight: 1, priority: "low", status: "warn", value: "3 set", detail: "Attributes such as accessibility, amenities and payment options show on the profile and in filters.", fix: "Fill in every attribute that applies (accessibility, amenities, payments, highlights)." },
+  { id: "attributes", category: "profile", label: "Attributes", weight: 1, priority: "low", status: "warn", value: "3 set", detail: "Attributes such as accessibility, amenities and payment options show on the profile and in filters.", fix: "Fill in the attributes that genuinely apply (accessibility, amenities, payments)." },
   // Reviews & reputation
-  { id: "rating", category: "reviews", label: "Average rating", weight: 3, priority: "high", status: "warn", value: "4.3 ★", detail: "Good, but competitors above 4.5 stand out more.", fix: "Reply to critical reviews and ask more of your happy customers to leave one." },
-  { id: "review_count", category: "reviews", label: "Review volume", weight: 3, priority: "high", status: "fail", value: "38 reviews", detail: "Competitors ranking nearby have 112 reviews (median).", fix: "Close the gap to 112: ask every customer for a review with a short link, without incentives." },
-  { id: "review_recency", category: "reviews", label: "Recent reviews", weight: 2, priority: "medium", status: "pass", value: "12 days ago", detail: "Fresh reviews show searchers the business is active.", fix: null },
-  { id: "response_rate", category: "reviews", label: "Owner responses", weight: 2, priority: "medium", status: "warn", value: "55% answered", detail: "The owner replied to 11 of the latest 20 reviews.", fix: "Reply to every review within a few days, personally and by name." },
-  { id: "negative_reviews", category: "reviews", label: "Low ratings answered", weight: 2, priority: "high", status: "fail", value: "2 unanswered", detail: "2 of the latest 20 reviews are 3★ or lower with no reply.", fix: "Reply to every low rating calmly: acknowledge, explain what changed, and offer to continue offline." },
-  // Photos & content
-  { id: "photos", category: "content", label: "Photos", weight: 2.5, priority: "medium", status: "warn", value: "24 photos", detail: "Profiles with more photos get more requests for directions and website clicks.", fix: "Add recent photos of the exterior, interior, team and work. Aim for 50+ and add a few every month." },
+  { id: "rating", category: "reviews", label: "Average rating", weight: 3, priority: "high", status: "warn", value: "4.3 ★", detail: "Below FreeSERP's 4.5★ benchmark.", fix: "Answer unresolved concerns, and invite every genuine customer to leave an honest review." },
+  { id: "review_count", category: "reviews", label: "Review volume", weight: 3, priority: "high", status: "fail", value: "38 reviews", detail: `Median of the 10 competitors ranking for “${KEYWORD}” at the business location (example scan, ${SCAN_DATE}): 112 reviews. The median is a benchmark, not a quota.`, fix: "Invite every genuine customer to leave an honest review — no incentives, no filtering, no scripts." },
+  { id: "review_velocity", category: "reviews", label: "Reviews in the last 30 / 90 days", weight: 2, priority: "medium", status: "pass", value: "3 / 8", detail: "Fresh reviews show searchers the business is active.", fix: null },
+  { id: "response_rate", category: "reviews", label: "Owner responses", weight: 2, priority: "medium", status: "warn", value: "11 of 20 (55%)", detail: "Based on the 20 most recent reviews examined in this preview. The full report reads the newest 50.", fix: "Reply to reviews within a few days, personally and by name." },
+  { id: "negative_reviews", category: "reviews", label: "Low ratings answered", weight: 2, priority: "high", status: "fail", value: "2 unanswered", detail: "Two recent reviews rated three stars or lower still need a response (of the 20 examined).", fix: "Acknowledge the concern, explain the next step and offer a private way to continue. Keep personal details out of the public reply." },
+  // Local ranking visibility
+  { id: "local_rank", category: "visibility", label: "Rank at the business", weight: 3, priority: "high", status: "warn", value: `#5 for “${KEYWORD}”`, detail: "Ranked on Google Maps, but below the top 3 shown in the local pack.", fix: "Check that categories, description and services match this search, then re-run the same scan to compare." },
+  { id: "grid_coverage", category: "visibility", label: "Top 3 across the area", weight: 2.5, priority: "high", status: "fail", value: "Top 3 at 2 of 9 points", detail: "Outside the top 20 at 1 of the grid's points. One missing point is not proof of a penalty.", fix: "After changes, compare the same keyword and grid, and track this area in Google Maps Tracker." },
+  { id: "rating_vs_competitors", category: "visibility", label: "Rating vs. competitors", weight: 1.5, priority: "medium", status: "warn", value: "4.3 vs 4.5", detail: "Below the average rating of the 10 businesses measured around you.", fix: "Work through the themes in your lower ratings and fix what customers raise." },
+  { id: "category_alignment", category: "visibility", label: "Category vs. top competitors", weight: 1.5, priority: "medium", status: "pass", value: "Dentist", detail: "You share the category most of the top competitors use (7 of 10).", fix: null },
+  // Keyword optimization
+  { id: "keyword_description", category: "keywords", label: "Main keyword in the description", weight: 2, priority: "high", status: "warn", value: "Partly", detail: "The description mentions dental care but not the service people search for.", fix: "Name the main service naturally in the first sentence of the description." },
+  { id: "category_relevance", category: "keywords", label: "Category matches the keyword", weight: 2, priority: "high", status: "pass", value: "Dentist", detail: "The primary category matches the search.", fix: null },
+  { id: "service_coverage", category: "keywords", label: "Service keyword coverage", weight: 1.5, priority: "medium", status: "pass", value: "6 services", detail: "Services are listed on the profile.", fix: null },
+  { id: "location_keyword", category: "keywords", label: "Location keyword", weight: 1.5, priority: "medium", status: "warn", value: "Town not named", detail: "The description doesn't say where you are.", fix: "Say which town or area you serve in the description." },
+  // Website SEO health
+  { id: "website", category: "website", label: "Website link", weight: 3, priority: "high", status: "pass", value: "harborstreetdental.example", detail: "Searchers can go from the profile to your site.", fix: null },
+  { id: "website_https", category: "website", label: "HTTPS & SSL", weight: 1.5, priority: "medium", status: "pass", value: "HTTPS", detail: "The linked site loads over a secure connection.", fix: null },
+  { id: "indexing", category: "website", label: "Homepage open to Google", weight: 2, priority: "high", status: "pass", value: "Indexable", detail: "Nothing blocks Google from the homepage.", fix: null },
+  { id: "site_speed", category: "website", label: "Website loading speed (mobile)", weight: 2, priority: "high", status: "warn", value: "PageSpeed 58", detail: "Slower than FreeSERP's PageSpeed 70 benchmark on mobile.", fix: "Fix the slowest parts of the mobile page and check the booking or contact journey on a phone." },
+  { id: "website_tracking", category: "website", label: "Trackable website link", weight: 1, priority: "low", status: "warn", value: "No UTM tags", detail: "Clicks from the profile show up as generic organic traffic in analytics.", fix: "Add UTM parameters to the website link (e.g. ?utm_source=google&utm_medium=gbp)." },
+  // Engagement & activity
+  { id: "booking_contact", category: "engagement", label: "Booking & contact options", weight: 1.5, priority: "medium", status: "warn", value: "None", detail: "No booking, appointment, order or menu link on the profile.", fix: "If you take bookings, add a working booking link so searchers can act from the profile." },
+  { id: "recent_posts", category: "engagement", label: "Recent Google Posts", weight: 2, priority: "medium", status: "fail", value: "None in 90 days", detail: "No post in the last 90 days.", fix: "Publish timely updates: offers, news or recent work." },
+  { id: "posting_frequency", category: "engagement", label: "Posting frequency", weight: 1.5, priority: "medium", status: "fail", value: "0 in 90 days", detail: "Profiles with no recent updates look less active than the competitors beside them.", fix: "Publish timely updates: offers, news or recent work." },
+  // Photos & visual content
+  { id: "photos", category: "content", label: "Photos", weight: 2.5, priority: "medium", status: "warn", value: "24 photos", detail: "Between FreeSERP's 10 and 50 photo benchmarks (not a Google requirement).", fix: "Add useful, current photos of the premises, team and work." },
   { id: "logo", category: "content", label: "Logo", weight: 1, priority: "low", status: "pass", value: "Set", detail: "A logo makes the profile recognisable.", fix: null },
   { id: "cover_photo", category: "content", label: "Cover photo", weight: 1, priority: "low", status: "pass", value: "Set", detail: "There is a main image for the profile.", fix: null },
-  // Website & conversion
-  { id: "website", category: "website", label: "Website link", weight: 3, priority: "high", status: "pass", value: "harborstreetdental.com", detail: "Searchers can go from the profile to your site.", fix: null },
-  { id: "website_https", category: "website", label: "Secure website (HTTPS)", weight: 1.5, priority: "medium", status: "pass", value: "HTTPS", detail: "The linked site loads over a secure connection.", fix: null },
-  { id: "website_tracking", category: "website", label: "Trackable website link", weight: 1, priority: "low", status: "warn", value: "No UTM tags", detail: "Clicks from the profile show up as generic organic traffic in analytics.", fix: "Add UTM parameters to the website link (e.g. ?utm_source=google&utm_medium=gbp)." },
-  { id: "action_links", category: "website", label: "Booking / action links", weight: 1, priority: "low", status: "warn", value: "None", detail: "No booking, appointment, order or menu link on the profile.", fix: "If you take bookings or orders, add the link so searchers can act straight from the profile." },
-  // Local ranking visibility
-  { id: "local_rank", category: "visibility", label: "Rank at the business", weight: 3, priority: "high", status: "warn", value: `#5 for “${KEYWORD}”`, detail: "Ranked on Google Maps, but below the top 3 shown in the local pack.", fix: "Strengthen relevance (categories, description, services) and prominence (reviews, photos), then track it with Google Maps Tracker." },
-  { id: "grid_coverage", category: "visibility", label: "Top 3 across the area", weight: 2.5, priority: "high", status: "fail", value: "Top 3 at 2 of 9 points", detail: "Not in the top 20 at 1 of the grid's points: searchers a short distance away don't see this profile.", fix: "Build prominence beyond the doorstep: more reviews that mention the area, location pages on the website, and local citations. Then track the wider area with Google Maps Tracker." },
-  { id: "rating_vs_competitors", category: "visibility", label: "Rating vs. competitors", weight: 1.5, priority: "medium", status: "warn", value: "4.3 vs 4.5", detail: "Below the average rating of the businesses ranking around you.", fix: "Work through the themes in your lower ratings and keep asking satisfied customers to review." },
-  { id: "category_alignment", category: "visibility", label: "Category vs. top competitors", weight: 1.5, priority: "medium", status: "pass", value: "Dentist", detail: "You share the category most of the top competitors use (7 of 10).", fix: null },
 ];
 
 const STATUS_VALUE = { pass: 1, warn: 0.5, fail: 0 } as const;
@@ -112,7 +134,17 @@ function verdict(score: number): string {
 
 const scoreColor = (s: number) => (s >= 80 ? "#16a34a" : s >= 60 ? "#f5a623" : "#dc2626");
 
-/** buildPlan() in report.ts. */
+interface Task {
+  text: string;
+  /** The finding the task comes from, with its current evidence. */
+  from: string;
+  priority: Priority;
+}
+
+/**
+ * buildPlan() in report.ts, plus the finding behind each task. Tasks that two
+ * findings share are listed once, under the higher-priority finding.
+ */
 function buildPlan(checks: Check[]) {
   const findings = checks
     .filter((c) => c.status === "fail" || c.status === "warn")
@@ -122,14 +154,20 @@ function buildPlan(checks: Check[]) {
         (a.status === "fail" ? 0 : 1) - (z.status === "fail" ? 0 : 1) ||
         z.weight - a.weight,
     );
-  const fixes = (pred: (c: Check) => boolean) => findings.filter(pred).map((c) => c.fix!);
-  const essentials = fixes((c) => (c.category === "profile" || c.category === "website") && c.priority !== "low");
-  const trust = fixes((c) => c.category === "reviews" || c.category === "content" || ((c.category === "profile" || c.category === "website") && c.priority === "low"));
-  const reach = fixes((c) => c.category === "visibility");
+  const seen = new Set<string>();
+  const tasks = (pred: (c: Check) => boolean): Task[] =>
+    findings
+      .filter((c) => pred(c) && c.fix && !seen.has(c.fix) && seen.add(c.fix))
+      .map((c) => ({ text: c.fix!, from: `${c.label}: ${c.value}`, priority: c.priority }));
+  const basics = (c: Check) => c.category === "profile" || c.category === "website";
+  const essentials = tasks((c) => basics(c) && c.priority !== "low");
+  const trust = tasks((c) => c.category === "reviews" || c.category === "content" || c.category === "engagement" || (basics(c) && c.priority === "low"));
+  const reach = tasks((c) => c.category === "visibility" || c.category === "keywords" || c.category === "citations");
+  const none = (text: string): Task[] => [{ text, from: "", priority: "low" }];
   return [
-    { window: "Days 1–7", title: "Fix the essentials", items: essentials.length ? essentials : ["Profile basics are in place — re-check them after any change of hours, phone or address."] },
-    { window: "Days 8–14", title: "Build trust and content", items: trust.length ? trust : ["Keep replying to every review and add fresh photos each month."] },
-    { window: "Days 15–30", title: "Grow local visibility", items: [...reach, "Track the wider area with a bigger grid (7×7 or more) in Google Maps Tracker, then re-run this audit to measure progress."] },
+    { window: "Days 1–7", title: "Accurate information", items: essentials.length ? essentials : none("Profile basics are in place — re-check them after any change of hours, phone or address.") },
+    { window: "Days 8–14", title: "Reviews and photos", items: trust.length ? trust : none("Keep replying to reviews and keep photos current.") },
+    { window: "Days 15–30", title: "Measure again", items: reach.length ? reach : none("Re-run the same keyword and grid to compare.") },
   ];
 }
 
@@ -152,7 +190,8 @@ const BANDS = [
   { label: "8–10", color: "#EAB308" },
   { label: "11–15", color: "#F97316" },
   { label: "16–20", color: "#DC2626" },
-  { label: "Not found", color: "#7F1D1D" },
+  { label: "Outside top 20", color: "#7F1D1D" },
+  { label: "Point failed to load (none here)", color: "#c9ced8" },
 ];
 
 /** pointPlace() in the dashboard's lib/gbp-audit.ts, for a 3×3 grid. */
@@ -206,12 +245,24 @@ export function GbpAuditDemo() {
       style={{ background: "#fff", border: "1px solid #eaeaea", borderRadius: 20, padding: "clamp(16px, 3vw, 28px)", width: "100%", boxSizing: "border-box", color: "#0b0d12", minWidth: 0, fontSize: 14 }}
     >
       {/* Top row */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="flex items-center gap-2" style={{ fontSize: 13, fontWeight: 600 }}>
-          <MapPin size={16} color="#0454ff" aria-hidden /> Google Maps Audit
+          <MapPin size={16} color="#0454ff" aria-hidden /> Google Business Profile audit
         </span>
-        <span style={{ fontSize: 11, fontWeight: 600, color: "#6d6d6d", background: "#f5f6f8", border: "1px solid #eaeaea", borderRadius: 999, padding: "3px 10px", whiteSpace: "nowrap" }}>
-          Example data
+        <span className="flex items-center gap-2">
+          {fixedCount > 0 && (
+            <button
+              type="button"
+              onClick={() => setFixed({})}
+              className={`rounded-full bg-[#f5f6f8] text-[#0b0d12] hover:bg-[#eceef2] ${FOCUS}`}
+              style={{ padding: "3px 10px", fontSize: 11, fontWeight: 600 }}
+            >
+              Reset preview
+            </button>
+          )}
+          <span style={{ fontSize: 11, fontWeight: 600, color: "#6d6d6d", background: "#f5f6f8", border: "1px solid #eaeaea", borderRadius: 999, padding: "3px 10px", whiteSpace: "nowrap" }}>
+            Sample listing · example data
+          </span>
         </span>
       </div>
       <div className="mt-3" style={{ fontSize: 12, color: "#6d6d6d" }}>
@@ -246,12 +297,14 @@ export function GbpAuditDemo() {
               </span>
             </div>
             <div className="min-w-0">
-              <div style={{ fontSize: 12, color: "#6d6d6d" }}>Profile score</div>
+              <div style={{ fontSize: 12, color: "#6d6d6d" }}>{fixedCount ? "Projected score (preview)" : "Example score"}</div>
               <div aria-live="polite" style={{ fontSize: 18, fontWeight: 600 }}>
                 {verdict(score)}
               </div>
               <div style={{ fontSize: 12, color: "#6d6d6d", marginTop: 4 }}>
-                {fixedCount ? `${fixedCount} fix${fixedCount === 1 ? "" : "es"} previewed` : "Mark a finding fixed to see the score move"}
+                {fixedCount
+                  ? `${fixedCount} fix${fixedCount === 1 ? "" : "es"} previewed. A real fix only counts after a re-audit.`
+                  : "Preview a fix to see the projected score. 1 check is not verified and left out."}
               </div>
             </div>
           </div>
@@ -285,6 +338,9 @@ export function GbpAuditDemo() {
             <b style={{ fontSize: 13, fontWeight: 600 }}>Local rank grid</b>
             <span style={{ fontSize: 12, color: "#6d6d6d" }}>“{KEYWORD}” · 3×3</span>
           </div>
+          <div style={{ fontSize: 11, color: "#6d6d6d", marginTop: 2 }}>
+            1 km between points · top 20 Maps results per point · example scan, {SCAN_DATE}
+          </div>
           <div
             className="mx-auto mt-3 grid grid-cols-3"
             style={{
@@ -306,7 +362,7 @@ export function GbpAuditDemo() {
                   type="button"
                   onClick={() => setPoint(i)}
                   aria-pressed={on}
-                  aria-label={`${pointPlace(i)}: ${rank ? `rank ${rank}` : "not in the top 20"}`}
+                  aria-label={`${pointPlace(i)}: ${rank ? `rank ${rank}` : "outside the top 20"}`}
                   className={`mx-auto grid place-items-center rounded-full transition-transform hover:scale-110 ${FOCUS}`}
                   style={{
                     ...NUM,
@@ -327,7 +383,7 @@ export function GbpAuditDemo() {
           <div className="mt-3 flex items-center justify-between gap-2" style={{ background: "#fff", borderRadius: 10, padding: "8px 10px" }}>
             <span style={{ fontSize: 12, fontWeight: 600 }}>{pointPlace(point)}</span>
             <span style={{ ...NUM, fontSize: 11, fontWeight: 700, borderRadius: 999, padding: "2px 8px", background: pointColor.bg, color: pointColor.fg }}>
-              {pointRank ? `You: #${pointRank}` : "You: 20+"}
+              {pointRank ? `You: #${pointRank}` : "You: outside top 20"}
             </span>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center" style={{ fontSize: 11, color: "#6d6d6d" }}>
@@ -351,8 +407,29 @@ export function GbpAuditDemo() {
                 {b.label}
               </span>
             ))}
-            <span style={{ fontSize: 11, color: "#6d6d6d" }}>· 1 km between points</span>
           </div>
+          <details className="mt-3" style={{ fontSize: 12 }}>
+            <summary className={`cursor-pointer ${FOCUS}`} style={{ color: "#0454ff", fontWeight: 500 }}>
+              Show the grid as a table
+            </summary>
+            <table className="mt-2 w-full" style={{ borderCollapse: "collapse", background: "#fff", borderRadius: 8 }}>
+              <caption className="sr-only">Rank for “{KEYWORD}” at each of the nine grid points</caption>
+              <thead>
+                <tr style={{ textAlign: "left", color: "#6d6d6d" }}>
+                  <th scope="col" style={{ padding: "4px 8px", fontWeight: 500 }}>Point</th>
+                  <th scope="col" style={{ padding: "4px 8px", fontWeight: 500 }}>Rank</th>
+                </tr>
+              </thead>
+              <tbody>
+                {GRID.map((rank, i) => (
+                  <tr key={i} style={{ borderTop: "1px solid #eaeaea" }}>
+                    <th scope="row" style={{ padding: "4px 8px", fontWeight: 500, textAlign: "left" }}>{pointPlace(i)}</th>
+                    <td style={{ ...NUM, padding: "4px 8px" }}>{rank ? `#${rank}` : "Outside top 20"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
         </div>
       </div>
 
@@ -408,7 +485,7 @@ export function GbpAuditDemo() {
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                         <b style={{ fontSize: 13, fontWeight: 500 }}>{c.label}</b>
                         <span className="flex items-center gap-2">
-                          <span style={{ fontSize: 12, color: isFixed ? "#16a34a" : "#6d6d6d" }}>{isFixed ? "Fixed (preview)" : c.value}</span>
+                          <span style={{ fontSize: 12, color: isFixed ? "#16a34a" : "#6d6d6d" }}>{isFixed ? "Fix previewed" : c.value}</span>
                           {fixable && !isFixed && (
                             <span style={{ fontSize: 11, fontWeight: 500, borderRadius: 4, padding: "1px 6px", background: orig.priority === "high" ? "#fde8e8" : orig.priority === "medium" ? "#fef3dc" : "#eef0f3", color: orig.priority === "high" ? "#b91c1c" : orig.priority === "medium" ? "#92400e" : "#6d6d6d" }}>
                               {PRIORITY_LABEL[orig.priority]}
@@ -425,12 +502,12 @@ export function GbpAuditDemo() {
                           <button
                             type="button"
                             aria-pressed={isFixed}
-                            aria-label={`${isFixed ? "Undo fix for" : "Mark fixed:"} ${c.label}`}
+                            aria-label={`${isFixed ? "Undo preview for" : "Preview this fix:"} ${c.label}`}
                             onClick={() => setFixed((f) => ({ ...f, [c.id]: !f[c.id] }))}
                             className={`shrink-0 rounded-full transition-colors ${FOCUS} ${isFixed ? "bg-[#e8f6ee] text-[#16a34a] hover:bg-[#d7efe1]" : "bg-[#f5f6f8] text-[#0b0d12] hover:bg-[#eceef2]"}`}
                             style={{ padding: "5px 12px", fontSize: 12, fontWeight: 500 }}
                           >
-                            {isFixed ? "Undo" : "Mark fixed"}
+                            {isFixed ? "Undo" : "Preview this fix"}
                           </button>
                         </div>
                       )}
@@ -444,8 +521,11 @@ export function GbpAuditDemo() {
 
       {/* 30-day plan */}
       <div className="mt-5" style={{ fontSize: 13, fontWeight: 600 }}>
-        30-day action plan
+        Your 30-day GBP audit action plan
       </div>
+      <p style={{ fontSize: 12, color: "#6d6d6d", marginTop: 2 }}>
+        Each task comes from a finding above, ordered by priority. It shows what to check next, not a ranking promise.
+      </p>
       <div className="mt-2 grid grid-cols-1 gap-3 @3xl:grid-cols-3">
         {plan.map((p, i) => (
           <div key={p.window} style={{ ...PANEL, padding: 14 }}>
@@ -462,7 +542,7 @@ export function GbpAuditDemo() {
               <AnimatePresence initial={false}>
                 {p.items.map((item) => (
                   <motion.li
-                    key={item}
+                    key={item.text}
                     layout={!reduce}
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
@@ -472,7 +552,14 @@ export function GbpAuditDemo() {
                     style={{ fontSize: 12.5, lineHeight: 1.5, color: "#6d6d6d" }}
                   >
                     <span aria-hidden style={{ marginTop: 8, width: 4, height: 4, borderRadius: 999, background: "#6d6d6d", flexShrink: 0 }} />
-                    {item}
+                    <span>
+                      <span style={{ color: "#0b0d12" }}>{item.text}</span>
+                      {item.from && (
+                        <span className="block" style={{ fontSize: 11.5 }}>
+                          From: {item.from} · {PRIORITY_LABEL[item.priority]} priority
+                        </span>
+                      )}
+                    </span>
                   </motion.li>
                 ))}
               </AnimatePresence>
@@ -480,6 +567,13 @@ export function GbpAuditDemo() {
           </div>
         ))}
       </div>
+      <p className="mt-3" style={{ fontSize: 12, color: "#6d6d6d", lineHeight: 1.5 }}>
+        Then run the same keyword and grid again to compare, or{" "}
+        <a href="/google-maps-rank-tracker" className={`underline ${FOCUS}`} style={{ color: "#0454ff" }}>
+          track this area in Maps Tracker
+        </a>
+        . A re-run within 10 days reuses the stored listing and reviews, so changes made since then show once fresh data is fetched.
+      </p>
     </div>
   );
 }

@@ -91,7 +91,8 @@ const PAGE_ROWS = [
 
 type Phase = "idle" | "crawling" | "done";
 
-export function SiteAuditDemo() {
+/** `runLabel` lets a page say the button runs the example (only /audit-suite passes it). */
+export function SiteAuditDemo({ runLabel = "Run crawl" }: { runLabel?: string } = {}) {
   const reduced = useReducedMotion() ?? false;
   const [phase, setPhase] = useState<Phase>("idle");
   const [count, setCount] = useState(0);
@@ -185,7 +186,7 @@ export function SiteAuditDemo() {
             className={`mt-1 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold text-white transition-transform hover:-translate-y-px ${FOCUS}`}
             style={{ background: C.blue }}
           >
-            <Search size={15} aria-hidden /> Run crawl
+            <Search size={15} aria-hidden /> {runLabel}
           </button>
         </div>
       )}

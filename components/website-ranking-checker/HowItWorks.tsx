@@ -8,7 +8,7 @@ import { CHECK_STEPS } from "./data";
 export function HowItWorks() {
   return (
     <section id="how" style={{ maxWidth: 1080, margin: "0 auto", padding: "80px 20px 0", scrollMarginTop: 80 }}>
-      <SectionHead tag="How It Works" title="How the Free Website Ranking Checker Works" />
+      <SectionHead tag="How It Works" title="How to check your website ranking on Google" />
       <div
         style={{
           display: "grid",
@@ -19,7 +19,7 @@ export function HowItWorks() {
       >
         {CHECK_STEPS.map((s, i) => (
           <Reveal key={s.title} delay={i * 0.06}>
-            <div style={{ border: `1px solid ${COLORS.border}`, borderRadius: 14, padding: 24, height: "100%" }}>
+            <div id={s.id} style={{ scrollMarginTop: 90, border: `1px solid ${COLORS.border}`, borderRadius: 14, padding: 24, height: "100%" }}>
               <div
                 style={{
                   width: 32,
@@ -43,10 +43,11 @@ export function HowItWorks() {
       </div>
       <Reveal>
         <p style={{ textAlign: "center", fontSize: 16, margin: "28px 0 0", color: COLORS.black }}>
-          Want this checked every day?{" "}
+          Want to save your results?{" "}
           <Link href="/rank-tracker" style={{ color: COLORS.blue, fontWeight: 600 }}>
-            Use the free rank tracker →
-          </Link>
+            Explore Rank Tracker →
+          </Link>{" "}
+          Automatic daily checks require a paid plan.
         </p>
       </Reveal>
     </section>

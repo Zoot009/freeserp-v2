@@ -53,11 +53,17 @@ export function TrackKeyword({
   keyword,
   country,
   device,
+  label,
+  note,
 }: {
   domain: string;
   keyword: string;
   country: string;
   device: Device;
+  /** Button text; defaults to "Track this keyword free →". */
+  label?: string;
+  /** Line under the button; defaults to the One Tap note. */
+  note?: string;
 }) {
   const appUrl = useAppUrl();
 
@@ -143,10 +149,14 @@ export function TrackKeyword({
           boxShadow: "0 8px 22px rgba(4,84,255,.25)",
         }}
       >
-        Track this keyword free →
+        {label ?? "Track this keyword free →"}
       </a>
       <p style={{ margin: "6px 0 0", fontSize: 12.5, color: COLORS.subtle, display: "flex", gap: 6, alignItems: "center" }}>
-        <GoogleLogo size={14} /> One tap with Google — we&apos;ll set up {domain} and start tracking it daily.
+        {note ?? (
+          <>
+            <GoogleLogo size={14} /> One tap with Google — we&apos;ll set up {domain} and start tracking it daily.
+          </>
+        )}
       </p>
     </div>
   );
