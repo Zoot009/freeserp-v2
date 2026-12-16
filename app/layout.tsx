@@ -6,6 +6,8 @@ import { UtmCapture } from "@/components/site/UtmCapture";
 import { SessionReplay } from "@/components/site/SessionReplay";
 import { CookieNotice } from "@/components/site/CookieNotice";
 import { GoogleOneTap } from "@/components/site/GoogleOneTap";
+import { AeoJsonLd } from "@/components/site/AeoJsonLd";
+import { getAeoPublished } from "@/lib/aeo";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -27,11 +29,13 @@ export const metadata: Metadata = {
     "Free SERP checker instantly checks your website's keyword ranking position and graph search engine keyword ranking positions.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Structured data published from the admin (AEO & GEO Optimizer), cached 60s like the published titles.
+  const { schema } = await getAeoPublished();
   return (
     <html
       lang="en"
@@ -131,6 +135,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        <AeoJsonLd schema={schema} />
         {children}
         {/* First-party UTM/attribution capture (useSearchParams ⇒ Suspense). */}
         <Suspense fallback={null}>
