@@ -30,11 +30,7 @@ export function CheckerComparison() {
             <tbody>
               {CHECKER_COMPARISON.map((r) => (
                 <tr key={r.tool}>
-                  <th scope="row" style={{ ...td, fontWeight: 600, color: COLORS.black }}>
-                    <a href={r.href} rel={r.href.startsWith("https://freeserp.com") ? undefined : "noopener"} style={{ color: COLORS.blue }}>
-                      {r.tool}
-                    </a>
-                  </th>
+                  <th scope="row" style={{ ...td, fontWeight: 600, color: COLORS.black }}>{r.tool}</th>
                   <td style={td}>{r.result}</td>
                   <td style={td}>{r.useful}</td>
                   <td style={td}>{r.limit}</td>

@@ -149,8 +149,8 @@ export function Steps({
         <SectionHead
           title={title ?? "How The Free Rank Tracker Works"}
           sub={sub ?? `From sign-up to a shareable AI-powered SEO plan in ${steps.length} steps. No credit card. No setup time.`}
-          titleColor="#fff"
-          subColor="#fff"
+          titleColor={COLORS.black}
+          subColor={COLORS.black}
         />
       </div>
 

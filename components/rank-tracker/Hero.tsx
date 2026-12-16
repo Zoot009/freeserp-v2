@@ -5,7 +5,7 @@ import { HeroReportButton } from "@/components/site/HeroReportButton";
 import { SAMPLE_REPORTS } from "@/components/landing/sample-reports";
 import { LANGS, LANG_NAMES, PATHS, type Lang, type RankTrackerCopy } from "./copy";
 
-const linkOnBlue: React.CSSProperties = { color: "#fff", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 };
+const linkOnBlue: React.CSSProperties = { color: "#0b0d12", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 };
 
 export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
   return (
@@ -89,16 +89,16 @@ export function Hero({ c, lang }: { c: RankTrackerCopy; lang: Lang }) {
             ))}
           </ul>
 
-          <p style={{ margin: "18px 0 0", color: "#fff", fontSize: 14.5, display: "flex", gap: 18, flexWrap: "wrap", justifyContent: "center" }}>
+          <p style={{ margin: "18px 0 0", color: "#0b0d12", fontSize: 14.5, display: "flex", gap: 18, flexWrap: "wrap", justifyContent: "center" }}>
             <a href="#plans" style={linkOnBlue}>{c.hero.plansLink}</a>
             <a href="#compare" style={linkOnBlue}>{c.hero.compareLink}</a>
             <a href="/serp-checker" style={linkOnBlue}>{c.hero.serpLink}</a>
           </p>
           <div style={{ marginTop: 20 }}>
-            <HeroReportButton href={SAMPLE_REPORTS.rank.href} label={c.hero.reportButton} />
+            <HeroReportButton href={SAMPLE_REPORTS.rank.href} label={c.hero.reportButton} variant="onLight" />
           </div>
           {/* The other languages of this page (hreflang points Google at them too). */}
-          <p style={{ marginTop: 18, color: "#fff", fontSize: 14.5 }}>
+          <p style={{ marginTop: 18, color: "#0b0d12", fontSize: 14.5 }}>
             {c.hero.languages}{" "}
             {LANGS.filter((l) => l !== lang).map((l, i) => (
               <span key={l}>

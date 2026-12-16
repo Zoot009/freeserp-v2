@@ -21,11 +21,6 @@ export function WhatIsChecker() {
             A SERP is a search engine results page. A SERP checker shows which pages rank for a keyword in a chosen
             country and on a chosen device. Add your website to find its highest organic position and ranking URL.
           </p>
-          <p style={p}>
-            See what a check returns in the <a href="#sample" style={a}>sample report</a>, or{" "}
-            <a href="#compare" style={a}>compare free SERP checkers</a>. Only need one site&apos;s position?{" "}
-            <a href="/website-ranking-checker" style={a}>Check one website</a>.
-          </p>
 
           <h3 id="how-to-read" style={{ ...h3, scrollMarginTop: 90 }}>How to read your SERP position</h3>
           <p style={p}>

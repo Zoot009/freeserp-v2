@@ -49,10 +49,9 @@ export function Hero() {
             variant="checker"
             submitLabel="Check Google SERP"
             labels={{
-              website: "Your website (optional)",
               keywordPlaceholder: "e.g. running shoes",
               keywordHint: "The search you want to see on Google.",
-              keywordIsUrl: "That's a website. Put it under Your website, and here type what people search for, e.g. “running shoes”.",
+              keywordIsUrl: "That's a website. Type what people search for instead, e.g. “running shoes”.",
               keywordRequired: "Enter a keyword to check, e.g. “running shoes”.",
             }}
           />

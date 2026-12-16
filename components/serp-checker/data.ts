@@ -190,13 +190,13 @@ export const CHECK_STEPS = [
 /** "Free SERP checkers compared" — public facts from each tool's own page, reviewed on REVIEW_DATE. Recheck quarterly. */
 export const COMPARISON_REVIEW_DATE = "15 Dec 2026";
 export const CHECKER_COMPARISON = [
-  { tool: "FreeSERP", href: "https://freeserp.com/serp-checker", result: `Top ${GUEST_RESULTS} organic results. Choose from ${COUNTRY_COUNT} countries and desktop or mobile.`, useful: "Finding your URL and the pages that outrank it.", limit: `${GUEST_CHECKS_PER_DAY} free checks a day without sign-up, one keyword per check.` },
-  { tool: "Ahrefs SERP Checker", href: "https://ahrefs.com/serp-checker", result: "Top 10 results with SEO metrics.", useful: "Reviewing links, traffic estimates and difficulty.", limit: "Free top 10 check. Site Explorer reports are a separate paid product." },
-  { tool: "Semrush SERP Checker", href: "https://www.semrush.com/free-tools/serp-checker/", result: "Top 10 organic Google results for the selected search.", useful: "Inspecting ranking pages and opening Google results.", limit: "The free SERP checker is separate from paid tracking." },
-  { tool: "WhatsMySerp", href: "https://whatsmyserp.com/serp-check", result: "Top 100 Google results and multiple keywords.", useful: "Checking multiple terms and comparing locations.", limit: "Advertises 10 free checks per day." },
-  { tool: "SerpRobot", href: "https://www.serprobot.com/", result: "Up to 10 keywords plus a domain and competitor inputs.", useful: "Comparing domains for the same search terms.", limit: "Ten keywords per submission, which is a per-check limit, not a daily one." },
-  { tool: "SE Ranking", href: "https://seranking.com/serp-checker.html", result: "The public form offers top 3 or top 5 analysis.", useful: "Previewing a short list of competing pages.", limit: "Advanced analyzer metrics are part of the paid tool, not the public form." },
-  { tool: "SerpWatch", href: "https://serpwatch.io/serp-checker/", result: "Multiple keyword fields and location and device controls.", useful: "Running several searches with a visible daily counter.", limit: "The public form displays five searches for the day." },
+  { tool: "FreeSERP", result: `Top ${GUEST_RESULTS} organic results. Choose from ${COUNTRY_COUNT} countries and desktop or mobile.`, useful: "Finding your URL and the pages that outrank it.", limit: `${GUEST_CHECKS_PER_DAY} free checks a day without sign-up, one keyword per check.` },
+  { tool: "Ahrefs SERP Checker", result: "Top 10 results with SEO metrics.", useful: "Reviewing links, traffic estimates and difficulty.", limit: "Free top 10 check. Site Explorer reports are a separate paid product." },
+  { tool: "Semrush SERP Checker", result: "Top 10 organic Google results for the selected search.", useful: "Inspecting ranking pages and opening Google results.", limit: "The free SERP checker is separate from paid tracking." },
+  { tool: "WhatsMySerp", result: "Top 100 Google results and multiple keywords.", useful: "Checking multiple terms and comparing locations.", limit: "Advertises 10 free checks per day." },
+  { tool: "SerpRobot", result: "Up to 10 keywords plus a domain and competitor inputs.", useful: "Comparing domains for the same search terms.", limit: "Ten keywords per submission, which is a per-check limit, not a daily one." },
+  { tool: "SE Ranking", result: "The public form offers top 3 or top 5 analysis.", useful: "Previewing a short list of competing pages.", limit: "Advanced analyzer metrics are part of the paid tool, not the public form." },
+  { tool: "SerpWatch", result: "Multiple keyword fields and location and device controls.", useful: "Running several searches with a visible daily counter.", limit: "The public form displays five searches for the day." },
 ];
 
 /** "SERP checker vs rank tracker" decision table. */

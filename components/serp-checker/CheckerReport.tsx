@@ -135,13 +135,7 @@ export function CheckerReport({
       )}
 
       <div role={sample ? undefined : "status"}>
-        {own ? (
-          <MatchBox label="Your best position" matches={ownMatches} empty={noMatch} tone="own" />
-        ) : (
-          <p style={{ margin: "0 0 12px", fontSize: 13.5, color: COLORS.gray }}>
-            Add your website above to highlight where it ranks.
-          </p>
-        )}
+        {own && <MatchBox label="Your best position" matches={ownMatches} empty={noMatch} tone="own" />}
         {rival && <MatchBox label="Competitor’s best position" matches={rivalMatches} empty={noMatch} tone="rival" />}
       </div>
 

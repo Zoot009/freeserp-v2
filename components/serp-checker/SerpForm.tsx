@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BACKEND_URL, COLORS } from "@/components/site/constants";
 import { useAppUrl } from "@/lib/useAppUrl";
 import { POPULAR_LOCATIONS, OTHER_LOCATIONS, flagFor, countryName } from "@/components/site/locations";
@@ -247,7 +247,6 @@ export function SerpForm({
   };
   const appUrl = useAppUrl();
   const [domain, setDomain] = useState("");
-  const [competitor, setCompetitor] = useState("");
   const [quota, setQuota] = useState<Quota | null>(null);
   const [keyword, setKeyword] = useState("");
   // Preselected to the visitor's own country once it is known (India until then,
@@ -412,6 +411,11 @@ export function SerpForm({
   };
 
   const isChecking = phase.kind === "loading";
+  // /serp-checker: the report renders below the fold, so bring it into view when it lands.
+  const resultsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (checker && phase.kind === "done") resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [checker, phase.kind]);
   // A URL as the keyword checks nothing useful (and costs a check), so it is
   // refused with an explanation under the field instead.
   const keywordIsUrl = looksLikeUrl(keyword.trim());
@@ -475,9 +479,9 @@ export function SerpForm({
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
                 onPaste={(e) => {
-                  // A URL pasted here belongs in "Your website".
+                  // A URL pasted here belongs in "Your website" (the checker has none).
                   const pasted = e.clipboardData.getData("text").trim();
-                  if (!looksLikeUrl(pasted)) return;
+                  if (checker || !looksLikeUrl(pasted)) return;
                   e.preventDefault();
                   setDomain(pasted);
                 }}
@@ -514,31 +518,8 @@ export function SerpForm({
                 </div>
               );
             }
-            // Checker: keyword first; website and competitor only highlight matches.
-            return (
-              <>
-                <div style={{ marginBottom: 16 }}>{keywordField}</div>
-                <div
-                  className="fs-form-grid"
-                  style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}
-                >
-                  {websiteField}
-                  <label style={{ display: "block" }}>
-                    <span style={labelStyle}>Competitor (optional)</span>
-                    <input
-                      type="text"
-                      value={competitor}
-                      onChange={(e) => setCompetitor(e.target.value)}
-                      placeholder="e.g. competitor.com"
-                      disabled={isChecking}
-                      className="fs-serp-input"
-                      style={inputStyle}
-                    />
-                    <span style={hintStyle}>Highlighted in the same results. Costs nothing extra.</span>
-                  </label>
-                </div>
-              </>
-            );
+            // Checker: keyword only.
+            return <div style={{ marginBottom: 16 }}>{keywordField}</div>;
           })()}
 
           <div
@@ -644,11 +625,13 @@ export function SerpForm({
               cursor: submitDisabled ? "default" : "pointer",
               letterSpacing: "-.1px",
               boxShadow: "0 8px 22px rgba(4,84,255,.25)",
-              opacity: submitDisabled ? 0.65 : 1,
+              opacity: submitDisabled && !checker && !tracker ? 0.65 : 1,
               transition: "opacity .2s ease",
             }}
           >
-            {isChecking ? L.checking : submitLabel}
+            {/* No real progress from the API: the bar eases toward 92% and the report replaces it. */}
+            {(checker || tracker) && isChecking && <span className="fs-serp-progress" aria-hidden="true" />}
+            <span style={{ position: "relative" }}>{isChecking ? L.checking : submitLabel}</span>
           </button>
           {website && (
             <p role="status" aria-live="polite" style={{ margin: "12px 0 0", fontSize: 13, lineHeight: 1.5, color: COLORS.gray, textAlign: "center" }}>
@@ -752,14 +735,16 @@ export function SerpForm({
       {checker && (
         <>
           {phase.kind === "done" ? (
-            <div style={{ maxWidth: 920, margin: "24px auto 0" }}>
+            <div ref={resultsRef} style={{ maxWidth: 920, margin: "24px auto 0", scrollMarginTop: 110 }}>
               <CheckerReport
-                keywords={[{ keyword: phase.keyword, rows: phase.result.competitors, features: phase.result.features, difficulty: phase.result.difficulty }]}
+                // The API sends Google's absolute position (AI Overview, People also ask,
+                // Local pack… count as slots), so the first organic result could read #7.
+                // Number organic results 1, 2, 3 like the other result views here.
+                keywords={[{ keyword: phase.keyword, rows: phase.result.competitors.map((r, i) => ({ ...r, position: i + 1 })), features: phase.result.features, difficulty: phase.result.difficulty }]}
                 country={phase.result.country}
                 device={phase.result.device}
                 checkedAt={phase.result.checkedAt}
                 domain={phase.domain}
-                competitor={competitor}
                 footer={<CheckerFooter phase={phase} onReset={reset} />}
               />
             </div>
