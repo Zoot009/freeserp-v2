@@ -227,6 +227,12 @@ export const TOOLS: Tool[] = [
     ],
     cost: "From 105 credits an audit",
     href: "/aeo-geo-audit",
+    shot: {
+      src: "/shots/aeo-geo-audit.png",
+      width: 2240,
+      height: 1680,
+      alt: "FreeSERP AEO & GEO audit: an AEO score of 80 and a GEO score of 76, grades for crawl access, rendering, structured data, content structure, entity & trust, freshness and technical basics, and the fixes ranked by impact against effort",
+    },
   },
   {
     label: "Maps Audit",
@@ -240,6 +246,12 @@ export const TOOLS: Tool[] = [
     ],
     cost: "95 credits an audit",
     href: "/google-maps-audit",
+    shot: {
+      src: "/shots/maps-audit.png",
+      width: 2240,
+      height: 1680,
+      alt: "FreeSERP Google Maps audit: a Business Profile with a profile health score of 59, owner reply rate, rank for its keyword, grid visibility, issues found and a 3×3 local rank grid around the business",
+    },
   },
   {
     label: "Keyword Research",
