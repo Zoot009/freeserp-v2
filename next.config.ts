@@ -9,6 +9,9 @@ const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://app.freeserp.com").
 const NOINDEX_PATHS = ["/team-b4ada0c0962365f0cd6a669c", "/ai-chat/build", "/s"];
 
 const nextConfig: NextConfig = {
+  // A self-contained server (.next/standalone) for our own VPS; Vercel ignores it.
+  output: "standalone",
+
   async headers() {
     return NOINDEX_PATHS.map((p) => ({
       source: `${p}/:path*`,
