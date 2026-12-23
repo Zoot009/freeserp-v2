@@ -6,7 +6,7 @@ export default function SerpCheckLayout({ children }: { children: React.ReactNod
     <>
       <Nav currentNav="Free SERP Checker" solid />
       <main style={{ background: "#f5f6f8", minHeight: "80vh", padding: "140px 20px 64px" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>{children}</div>
+        {children}
       </main>
       <Footer />
     </>

@@ -6,6 +6,8 @@ import { BACKEND_URL, COLORS } from "@/components/site/constants";
 import { POPULAR_LOCATIONS, OTHER_LOCATIONS, flagFor, countryName } from "@/components/site/locations";
 import { LockIcon } from "@/components/site/icons";
 import { pushDataLayer } from "@/lib/gtm";
+import { useAppUrl } from "@/lib/useAppUrl";
+import { useSession } from "@/lib/useSession";
 import { track } from "@/lib/analytics";
 import { getTurnstileToken, turnstileHeaders } from "@/lib/turnstile";
 import { TrackKeyword } from "./TrackKeyword";
@@ -22,7 +24,8 @@ type Device = "desktop" | "mobile";
 export type CheckQuery = { keyword: string; country: string; device: Device; domain: string; from: string };
 
 type Row = { position: number; title: string; url: string };
-type Result = { rows: Row[]; country: string; device: Device; checkedAt: string };
+// remaining: free checks left today, from the RateLimit header (absent when the server sent none).
+type Result = { rows: Row[]; country: string; device: Device; checkedAt: string; remaining?: number };
 
 type State =
   | { kind: "loading" }
@@ -88,6 +91,7 @@ export function SerpResults({ q }: { q: CheckQuery }) {
           country: data.country ?? q.country,
           device: data.device ?? q.device,
           checkedAt: data.checkedAt ?? new Date().toISOString(),
+          remaining: readQuota(res)?.remaining,
         };
         sessionStorage.setItem(cacheKey, JSON.stringify(result));
         setState({ kind: "done", result });
@@ -119,6 +123,7 @@ export function SerpResults({ q }: { q: CheckQuery }) {
 
   return (
     <>
+      <SearchesLeft remaining={state.kind === "done" ? state.result.remaining : state.kind === "ratelimit" ? 0 : undefined} />
       <LookupForm q={q} />
       {!q.keyword ? (
         <p style={{ marginTop: 28, fontSize: 15, color: COLORS.gray }}>Enter a keyword above to see who ranks on Google.</p>
@@ -142,6 +147,23 @@ export function SerpResults({ q }: { q: CheckQuery }) {
         </div>
       )}
     </>
+  );
+}
+
+/** Full-width bar under the nav: free checks left today + Sign Up. Hidden for signed-in visitors. */
+function SearchesLeft({ remaining }: { remaining?: number }) {
+  const appUrl = useAppUrl();
+  const { authed } = useSession();
+  if (remaining == null || authed) return null;
+  return (
+    <div style={{ margin: "-24px -20px 24px", padding: "8px 20px", background: COLORS.amber, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "6px 12px", fontSize: 15, color: COLORS.black, textAlign: "center" }}>
+      <span>
+        <strong>{remaining} search{remaining === 1 ? "" : "es"} left</strong> · Get unlimited checks and daily SERP tracking
+      </span>
+      <a href={appUrl("/signup")} onClick={() => track("serp_tracker_click", { placement: "searches_left_bar" })} style={{ padding: "6px 12px", borderRadius: 8, background: "#fff", color: COLORS.black, fontSize: 14, fontWeight: 600, textDecoration: "none" }}>
+        Sign Up
+      </a>
+    </div>
   );
 }
 
