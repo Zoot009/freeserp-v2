@@ -963,7 +963,7 @@ function SignupTeaserModal({ keyword, domain, country, device, onClose }: { keyw
           <LockIcon size={22} />
         </span>
         <h3 style={{ margin: "0 0 8px", fontSize: 19, fontWeight: 700, color: COLORS.black, letterSpacing: "-.2px" }}>
-          You&apos;ve used today&apos;s 2 free checks
+          You&apos;ve used today&apos;s {GUEST_CHECKS_PER_DAY} free checks
         </h3>
         <p style={{ margin: "0 0 22px", fontSize: 13.5, lineHeight: 1.55, color: COLORS.gray }}>
           Sign up free to unlock this full report and get <strong style={{ color: COLORS.black }}>100 credits a month for 3 months</strong> —

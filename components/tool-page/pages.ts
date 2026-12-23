@@ -34,7 +34,7 @@ const tracker = (kicker: string) => TRACKERS.find((t) => t.kicker === kicker)!;
 const COMMON_FAQS = [
   {
     q: "Is there a free plan?",
-    a: "Yes. The free plan covers Google rank tracking with 100 credits a month for your first 3 months, with no credit card. The SERP checker on freeserp.com needs no account at all (2 free checks a day). Every other tool comes with any paid plan, from $9/month.",
+    a: "Yes. The free plan covers Google rank tracking with 100 credits a month for your first 3 months, with no credit card. The SERP checker on freeserp.com needs no account at all (3 free checks a day). Every other tool comes with any paid plan, from $9/month.",
   },
   {
     q: "Do I need a separate subscription for this tool?",

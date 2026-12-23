@@ -6,7 +6,7 @@ import { ALL_LOCATIONS } from "@/components/site/locations";
  * /api/check depth (10) in freeserp-backend-v2: change them together. The live
  * counter under the form reads the real numbers from the RateLimit header.
  */
-export const GUEST_CHECKS_PER_DAY = 2;
+export const GUEST_CHECKS_PER_DAY = 3;
 export const GUEST_RESULTS = 10;
 /** Countries in the location menu, each validated against the backend's SUPPORTED_LOCATIONS. */
 export const COUNTRY_COUNT = ALL_LOCATIONS.length;

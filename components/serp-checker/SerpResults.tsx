@@ -150,18 +150,18 @@ export function SerpResults({ q }: { q: CheckQuery }) {
   );
 }
 
-/** Full-width bar under the nav: free checks left today + Sign Up. Hidden for signed-in visitors. */
+/** Full-width bar under the nav: free checks left today + Sign Up (dashboard when signed in: /api/check limits them too). */
 function SearchesLeft({ remaining }: { remaining?: number }) {
   const appUrl = useAppUrl();
   const { authed } = useSession();
-  if (remaining == null || authed) return null;
+  if (remaining == null) return null;
   return (
     <div style={{ margin: "-24px -20px 24px", padding: "8px 20px", background: COLORS.amber, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "6px 12px", fontSize: 15, color: COLORS.black, textAlign: "center" }}>
       <span>
         <strong>{remaining} search{remaining === 1 ? "" : "es"} left</strong> · Get unlimited checks and daily SERP tracking
       </span>
-      <a href={appUrl("/signup")} onClick={() => track("serp_tracker_click", { placement: "searches_left_bar" })} style={{ padding: "6px 12px", borderRadius: 8, background: "#fff", color: COLORS.black, fontSize: 14, fontWeight: 600, textDecoration: "none" }}>
-        Sign Up
+      <a href={appUrl(authed ? "/dashboard" : "/signup")} onClick={() => track("serp_tracker_click", { placement: "searches_left_bar" })} style={{ padding: "6px 12px", borderRadius: 8, background: "#fff", color: COLORS.black, fontSize: 14, fontWeight: 600, textDecoration: "none" }}>
+        {authed ? "Go to dashboard" : "Sign Up"}
       </a>
     </div>
   );
@@ -355,8 +355,9 @@ export function ResultsSkeleton({ keyword }: { keyword?: string }) {
       ) : (
         <div className="fs-skel" style={{ width: 320, maxWidth: "80%", height: 32 }} />
       )}
-      <p style={{ margin: "10px 0 0", fontSize: 14, color: COLORS.gray }}>
-        {keyword ? "Checking Google now… this can take 20–30 seconds." : <span className="fs-skel" style={{ display: "block", width: 260, height: 16 }} />}
+      <p style={{ margin: "10px 0 0", display: "flex", alignItems: "center", gap: 8, fontSize: 14, color: COLORS.gray }}>
+        <span className="fs-spin" aria-hidden="true" />
+        {keyword ? "Checking Google now… this can take 20–30 seconds." : "Loading results…"}
       </p>
       <div style={{ marginTop: 18, background: "#fff", borderRadius: 14, border: `1px solid ${COLORS.border}`, overflow: "hidden" }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: 14, borderBottom: `1px solid ${COLORS.border}` }}>
