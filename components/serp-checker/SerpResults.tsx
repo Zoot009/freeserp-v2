@@ -11,6 +11,7 @@ import { useSession } from "@/lib/useSession";
 import { track } from "@/lib/analytics";
 import { getTurnstileToken, turnstileHeaders } from "@/lib/turnstile";
 import { TrackKeyword } from "./TrackKeyword";
+import { GUEST_CHECKS_PER_DAY } from "./data";
 import { hostMatches, normalizeHost } from "./CheckerReport";
 import { CHECK_TIMEOUT_MS, MapsSuggestion, looksLikeUrl, readQuota, resetIn, timeAgo } from "./SerpForm";
 
@@ -150,15 +151,18 @@ export function SerpResults({ q }: { q: CheckQuery }) {
   );
 }
 
-/** Full-width bar under the nav: free checks left today + Sign Up (dashboard when signed in: /api/check limits them too). */
-function SearchesLeft({ remaining }: { remaining?: number }) {
+/**
+ * Full-width bar under the nav, shown from the first paint: the daily allowance
+ * until a check reports how many are left, then that count. Sign Up (dashboard
+ * when signed in: /api/check limits them too).
+ */
+export function SearchesLeft({ remaining }: { remaining?: number }) {
   const appUrl = useAppUrl();
   const { authed } = useSession();
-  if (remaining == null) return null;
   return (
     <div style={{ margin: "-24px -20px 24px", padding: "8px 20px", background: COLORS.amber, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "6px 12px", fontSize: 15, color: COLORS.black, textAlign: "center" }}>
       <span>
-        <strong>{remaining} search{remaining === 1 ? "" : "es"} left</strong> · Get unlimited checks and daily SERP tracking
+        <strong>{remaining == null ? `${GUEST_CHECKS_PER_DAY} free searches a day` : `${remaining} search${remaining === 1 ? "" : "es"} left`}</strong> · Get unlimited checks and daily SERP tracking
       </span>
       <a href={appUrl(authed ? "/dashboard" : "/signup")} onClick={() => track("serp_tracker_click", { placement: "searches_left_bar" })} style={{ padding: "6px 12px", borderRadius: 8, background: "#fff", color: COLORS.black, fontSize: 14, fontWeight: 600, textDecoration: "none" }}>
         {authed ? "Go to dashboard" : "Sign Up"}
