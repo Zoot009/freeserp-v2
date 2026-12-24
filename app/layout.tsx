@@ -7,6 +7,7 @@ import { SessionReplay } from "@/components/site/SessionReplay";
 import { CookieNotice } from "@/components/site/CookieNotice";
 import { GoogleOneTap } from "@/components/site/GoogleOneTap";
 import { AeoJsonLd } from "@/components/site/AeoJsonLd";
+import { ChristmasEggs } from "@/components/site/Christmas";
 import { getAeoPublished } from "@/lib/aeo";
 import "./globals.css";
 
@@ -144,6 +145,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <SessionReplay />
         <CookieNotice />
         <GoogleOneTap />
+        <ChristmasEggs />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/site/Reveal";
+import { Garland, HeroSnow } from "@/components/site/Christmas";
 import { SerpForm } from "./SerpForm";
 import { COUNTRY_COUNT, GUEST_RESULTS } from "./data";
 
@@ -13,6 +14,8 @@ export function Hero() {
         position: "relative",
       }}
     >
+      <HeroSnow />
+      <Garland />
       <div className="fs-serp-hero-inner" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px", position: "relative", zIndex: 1 }}>
         <Reveal>
           <h1
@@ -53,6 +56,7 @@ export function Hero() {
               keywordHint: "The search you want to see on Google.",
               keywordIsUrl: "That's a website. Type what people search for instead, e.g. “running shoes”.",
               keywordRequired: "Enter a keyword to check, e.g. “running shoes”.",
+              sitTight: "🎅 Santa’s elves are reading Google’s results for “{keyword}”… this can take ~20–30 seconds.",
             }}
           />
         </Reveal>

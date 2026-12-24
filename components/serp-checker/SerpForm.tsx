@@ -11,6 +11,7 @@ import { track } from "@/lib/analytics";
 import { trackLanding } from "@/components/landing/track";
 import { TrackKeyword } from "./TrackKeyword";
 import { featureLabels, type ReportFeatures } from "./CheckerReport";
+import { FIRST_GIFT_IDEA, useGiftIdeas } from "@/components/site/Christmas";
 import { COUNTRY_COUNT, GUEST_CHECKS_PER_DAY } from "./data";
 import { isCity, localIntent } from "./localIntent";
 import { getTurnstileToken, turnstileHeaders } from "@/lib/turnstile";
@@ -426,6 +427,8 @@ export function SerpForm({
   useEffect(() => {
     if (phase.kind === "done" || phase.kind === "ratelimit") resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [phase.kind]);
+  // Christmas: festive example keywords typed into the placeholder.
+  useGiftIdeas(keywordRef, checker);
   // A URL as the keyword checks nothing useful (and costs a check), so it is
   // refused with an explanation under the field instead.
   const keywordIsUrl = looksLikeUrl(keyword.trim());
@@ -495,7 +498,7 @@ export function SerpForm({
                   e.preventDefault();
                   setDomain(pasted);
                 }}
-                placeholder={L.keywordPlaceholder}
+                placeholder={checker ? FIRST_GIFT_IDEA : L.keywordPlaceholder}
                 disabled={isChecking}
                 aria-invalid={keywordError || keywordIsUrl || undefined}
                 aria-describedby="fs-keyword-note"

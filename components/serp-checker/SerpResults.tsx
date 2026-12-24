@@ -13,6 +13,7 @@ import { getTurnstileToken, turnstileHeaders } from "@/lib/turnstile";
 import { TrackKeyword } from "./TrackKeyword";
 import { GUEST_CHECKS_PER_DAY } from "./data";
 import { hostMatches, normalizeHost } from "./CheckerReport";
+import { celebrate } from "@/components/site/Christmas";
 import { CHECK_TIMEOUT_MS, MapsSuggestion, looksLikeUrl, readQuota, resetIn, timeAgo } from "./SerpForm";
 
 /**
@@ -96,6 +97,8 @@ export function SerpResults({ q }: { q: CheckQuery }) {
         };
         sessionStorage.setItem(cacheKey, JSON.stringify(result));
         setState({ kind: "done", result });
+        // Christmas: confetti for a fresh SERP checker result (not a cached reload or Back).
+        if (tool === "checker" && result.rows.length) celebrate(`Unwrapped! Google’s top ${result.rows.length} for “${q.keyword}”.`);
 
         const found = data.position != null;
         pushDataLayer({ event: "serp_check_completed" });

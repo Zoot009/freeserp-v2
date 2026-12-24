@@ -6,6 +6,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { COLORS } from "@/components/site/constants";
 import { pushDataLayer } from "@/lib/gtm";
 import { PopCard } from "@/components/home/InsideApp";
+import { Garland, HeroSnow } from "@/components/site/Christmas";
 
 export function Hero() {
   return (
@@ -23,6 +24,8 @@ export function Hero() {
         overflow: "hidden",
       }}
     >
+      <HeroSnow />
+      <Garland />
       <div style={{ position: "relative", zIndex: 1 }}>
         <div style={{ padding: "0 24px", marginBottom: 28 }}>
           <div
@@ -33,7 +36,7 @@ export function Hero() {
               flexWrap: "wrap",
               justifyContent: "center",
               maxWidth: "100%",
-              background: COLORS.blue,
+              background: "#c8102e", // Christmas red; was COLORS.blue
               color: "#fff",
               padding: "9px 18px 9px 10px",
               borderRadius: 100,

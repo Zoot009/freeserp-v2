@@ -1,0 +1,184 @@
+/* ─── Christmas decorations (motion lives in components/site/Christmas.tsx) ─── */
+
+/* Snow behind a hero's content; fades in once anime.js starts it. */
+.fs-hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.fs-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  transform: translateY(-40px);
+  background: radial-gradient(circle, #fff 0 35%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0) 72%);
+}
+.fs-flake-0 { opacity: 0.4; filter: blur(0.6px); }
+.fs-flake-1 { opacity: 0.7; }
+.fs-flake-2 { opacity: 0.95; }
+.fs-flake-crystal {
+  background: none;
+  border-radius: 0;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+}
+.fs-flake svg { display: block; }
+
+/* Garland draped under the nav, across the top of a hero. */
+.fs-garland {
+  position: absolute;
+  top: calc(var(--banner-h, 0px) + 74px);
+  left: 0;
+  width: 100%;
+  height: 90px;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.fs-bulb { transform-origin: 0 0; }
+
+/* Santa hat perched on the nav logo. */
+.fs-hat-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.fs-santa-hat {
+  position: absolute;
+  top: -14px;
+  left: -9px;
+  width: 26px;
+  transform: rotate(-18deg);
+  transform-origin: 30% 90%;
+  pointer-events: none;
+}
+
+/* ─── SERP checker (/serp-checker) ──────────────────────────────── */
+/* A drift of snow settled on the form card. */
+#checker > .fs-serp-card::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 34px;
+  border-radius: 20px 20px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 34' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 34V20C40 12 75 6 115 9S175 3 225 4s70 10 120 8 75-10 130-9 80 10 130 8 80-9 140-7 80 11 130 8 85-4 125 6V34Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+#checker > .fs-serp-halo {
+  background: radial-gradient(closest-side, rgba(255, 70, 70, 0.45), rgba(46, 230, 122, 0.25) 55%, rgba(4, 84, 255, 0) 75%);
+}
+/* Candy-cane progress bar while a check runs (checker and rank tracker forms). */
+.fs-serp-progress {
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 10px, rgba(212, 36, 38, 0.5) 10px 20px);
+  animation: fs-serp-progress 20s cubic-bezier(0.15, 0.75, 0.3, 1) forwards, fs-candy 0.8s linear infinite;
+}
+@keyframes fs-candy {
+  to { background-position: 28.28px 0; } /* one stripe period at 45° */
+}
+
+/* ─── one-off effects (created and animated by Christmas.tsx) ───── */
+.fs-xmas-toast {
+  position: fixed;
+  top: calc(var(--banner-h, 0px) + 92px);
+  left: 0;
+  right: 0;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 7px 18px 7px 7px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 18px 44px rgba(8, 32, 96, 0.25), 0 0 0 1px rgba(8, 32, 96, 0.06);
+  color: #0b1020;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+.fs-xmas-toast-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff0f1, #ffd9dd);
+  font-size: 15px;
+}
+
+.fs-sleigh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 48;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5)) drop-shadow(0 3px 8px rgba(8, 32, 96, 0.35));
+}
+.fs-sleigh svg { display: block; }
+.fs-spark {
+  position: fixed;
+  z-index: 47;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, #ffd166 45%, rgba(255, 209, 102, 0) 72%);
+  pointer-events: none;
+}
+
+.fs-confetti {
+  position: fixed;
+  z-index: 49; /* under the nav */
+  width: 0;
+  height: 0;
+  perspective: 600px;
+  pointer-events: none;
+}
+.fs-confetti-bit {
+  position: absolute;
+  width: 9px;
+  height: 5px;
+  margin: -2.5px 0 0 -4.5px;
+  border-radius: 1.5px;
+}
+.fs-confetti-bit.is-round {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.fs-blizzard {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fs-blizzard-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 1px 3px rgba(8, 32, 96, 0.25);
+  transform: translateY(-30px);
+}
+
+@media (max-width: 768px) {
+  /* smaller and higher, clear of the mobile heading */
+  .fs-garland { top: calc(var(--banner-h, 0px) + 58px); height: 56px; }
+  .fs-flake:nth-child(2n) { display: none; }
+  .fs-sleigh svg { width: 170px; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-hero-snow { display: none; }
+  .fs-serp-progress {
+    animation: fs-serp-progress 20s cubic-bezier(0.15, 0.75, 0.3, 1) forwards;
+  }
+}
