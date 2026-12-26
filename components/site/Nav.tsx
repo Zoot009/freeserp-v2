@@ -10,7 +10,6 @@ import { pushDataLayer } from "@/lib/gtm";
 import { useAppUrl } from "@/lib/useAppUrl";
 import { useSession } from "@/lib/useSession";
 import { CountryBanner } from "./CountryBanner";
-import { SantaHat } from "./Christmas";
 
 /** `solid` keeps the dark bar from the top, for pages whose hero is light — white links would vanish on it. */
 export function Nav({ currentNav, solid = false }: { currentNav?: NavItem; solid?: boolean }) {
@@ -70,18 +69,15 @@ export function Nav({ currentNav, solid = false }: { currentNav?: NavItem; solid
               textDecoration: "none",
             }}
           >
-            <span className="fs-hat-wrap">
-              <Image
-                src="https://framerusercontent.com/images/kq857rH86cqGviBRliG7ERQy3MU.png"
-                alt="FreeSerp"
-                title="FreeSerp"
-                width={28}
-                height={28}
-                priority
-                style={{ display: "block", borderRadius: 6 }}
-              />
-              <SantaHat />
-            </span>
+            <Image
+              src="https://framerusercontent.com/images/kq857rH86cqGviBRliG7ERQy3MU.png"
+              alt="FreeSerp"
+              title="FreeSerp"
+              width={28}
+              height={28}
+              priority
+              style={{ display: "block", borderRadius: 6 }}
+            />
             FreeSerp
           </Link>
 
